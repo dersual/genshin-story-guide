@@ -77,6 +77,28 @@ export function selectEras(
   };
 }
 
+/** Narrow active Era selection when choosing Updates so Era + Update filters never contradict. */
+export function selectUpdates(
+  current: FilterState,
+  nextUpdates: string[],
+  metadata: Metadata,
+): FilterState {
+  if (nextUpdates.length === 0 || current.eras.length === 0) {
+    return { ...current, updates: nextUpdates };
+  }
+  const eraByUpdate = new Map(metadata.updates.map((u) => [u.id, u.era]));
+  const neededEras = new Set(current.eras);
+  for (const updId of nextUpdates) {
+    const era = eraByUpdate.get(updId);
+    if (era) neededEras.add(era);
+  }
+  return {
+    ...current,
+    eras: metadata.eras.filter((e) => neededEras.has(e.id)).map((e) => e.id),
+    updates: nextUpdates,
+  };
+}
+
 /** OR within a facet, AND across facets, case-insensitive substring search. */
 export function filterEntries(
   entries: readonly StoryEntry[],

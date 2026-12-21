@@ -1,4 +1,5 @@
 import type { ProgressExport, StoredProgress } from "../types/story";
+import { isPlainObject } from "./validateData";
 
 export const STORAGE_KEY = "genshin-story-guide-progress";
 export const MAX_IMPORT_BYTES = 1024 * 1024;
@@ -32,23 +33,34 @@ export interface FailedImport {
 
 export type ImportParseResult = ParsedImport | FailedImport;
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
 function isValidIsoTimestamp(value: unknown): value is string {
   if (typeof value !== "string" || value.trim().length === 0) return false;
   return Number.isFinite(Date.parse(value));
 }
 
+function resolveStorage(explicit?: Storage | null): { storage: Storage | null; error: boolean } {
+  if (explicit !== undefined) {
+    return { storage: explicit, error: false };
+  }
+  try {
+    if (typeof window === "undefined") return { storage: null, error: false };
+    return { storage: window.localStorage, error: false };
+  } catch {
+    return { storage: null, error: true };
+  }
+}
+
 export function loadProgress(
   validIds: ReadonlySet<string>,
-  storage: Storage | null = typeof window !== "undefined" ? window.localStorage : null,
+  explicitStorage?: Storage | null,
 ): LoadProgressResult {
-  if (!storage) {
+  const { storage, error } = resolveStorage(explicitStorage);
+  if (error || !storage) {
     return {
       completedIds: new Set(),
-      warning: "Browser storage is unavailable. Progress will only stay for this session.",
+      warning: error
+        ? "Browser storage access is blocked. Progress will only stay for this session."
+        : "Browser storage is unavailable. Progress will only stay for this session.",
       corruptRawPresent: false,
     };
   }
@@ -74,7 +86,8 @@ export function loadProgress(
   } catch {
     return {
       completedIds: new Set(),
-      warning: "Saved progress in browser storage could not be parsed. Existing raw data was preserved.",
+      warning:
+        "Saved progress in browser storage could not be parsed. Raw data is preserved and new changes will not overwrite it until you clear it.",
       corruptRawPresent: true,
     };
   }
@@ -88,7 +101,8 @@ export function loadProgress(
   ) {
     return {
       completedIds: new Set(),
-      warning: "Saved progress format is unrecognized. Existing raw data was preserved.",
+      warning:
+        "Saved progress format is unrecognized. Raw data is preserved and new changes will not overwrite it until you clear it.",
       corruptRawPresent: true,
     };
   }
@@ -104,12 +118,15 @@ export function loadProgress(
 
 export function saveProgress(
   completedIds: ReadonlySet<string>,
-  storage: Storage | null = typeof window !== "undefined" ? window.localStorage : null,
+  explicitStorage?: Storage | null,
 ): SaveProgressResult {
-  if (!storage) {
+  const { storage, error } = resolveStorage(explicitStorage);
+  if (error || !storage) {
     return {
       ok: false,
-      warning: "Browser storage is unavailable. Progress changes were not saved.",
+      warning: error
+        ? "Browser storage access is blocked. Progress changes were not saved."
+        : "Browser storage is unavailable. Progress changes were not saved.",
     };
   }
 
@@ -127,6 +144,19 @@ export function saveProgress(
       ok: false,
       warning: "Could not save progress to browser storage (storage may be full or blocked).",
     };
+  }
+}
+
+export function clearCorruptProgress(explicitStorage?: Storage | null): SaveProgressResult {
+  const { storage, error } = resolveStorage(explicitStorage);
+  if (error || !storage) {
+    return { ok: false, warning: "Could not access browser storage to clear saved data." };
+  }
+  try {
+    storage.removeItem(STORAGE_KEY);
+    return { ok: true, warning: null };
+  } catch {
+    return { ok: false, warning: "Could not clear saved data from browser storage." };
   }
 }
 
@@ -160,7 +190,10 @@ export function parseProgressImport(
     return { ok: false, error: "Import root must be a JSON object." };
   }
   if (parsed.schemaVersion !== 1) {
-    return { ok: false, error: `Unsupported schemaVersion (${String(parsed.schemaVersion)}). Expected 1.` };
+    return {
+      ok: false,
+      error: `Unsupported schemaVersion (${String(parsed.schemaVersion)}). Expected 1.`,
+    };
   }
   if (!isValidIsoTimestamp(parsed.exportedAt)) {
     return { ok: false, error: "Import must include a valid ISO-8601 exportedAt timestamp." };

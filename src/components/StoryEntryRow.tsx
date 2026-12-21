@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, ExternalLink, Info } from "lucide-react";
+import { AlertTriangle, Check, ExternalLink, Info, Play } from "lucide-react";
 import type { StoryEntry } from "../types/story";
 import { safeHttpUrl } from "../lib/urls";
 import {
@@ -7,6 +7,7 @@ import {
   IMPORTANCE_LABELS,
   IMPORTANCE_STYLES,
   QUEST_TYPE_LABELS,
+  QUEST_TYPE_SHORT,
   QUEST_TYPE_STYLES,
   REGION_ACCENTS,
   REGION_LABELS,
@@ -27,13 +28,89 @@ export function StoryEntryRow({ entry, completed, compact, onToggle }: StoryEntr
     })
     .filter((v): v is NonNullable<typeof v> => v !== null);
 
+  // Compact mode: true single-line scannable checklist row (~36px high)
+  if (compact) {
+    const firstLink = safeLinks[0];
+    return (
+      <article
+        className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-1.5 transition ${
+          completed
+            ? "border-slate-800/40 bg-slate-950/30 opacity-60"
+            : "border-slate-800/70 bg-slate-900/50 hover:border-slate-700"
+        }`}
+      >
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={completed}
+          aria-label={`Mark "${entry.title}" as ${completed ? "incomplete" : "complete"}`}
+          onClick={() => onToggle(entry.id)}
+          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition ${
+            completed
+              ? "border-emerald-400 bg-emerald-500 text-slate-950"
+              : "border-slate-600 bg-slate-950 text-transparent hover:border-amber-400"
+          }`}
+        >
+          <Check className="h-3 w-3 stroke-[3]" />
+        </button>
+
+        <span className="w-8 shrink-0 font-mono text-[11px] text-slate-500">
+          {String(entry.order).padStart(3, "0")}
+        </span>
+
+        <span
+          title={QUEST_TYPE_LABELS[entry.type]}
+          className={`w-7 shrink-0 rounded border py-0.5 text-center text-[10px] font-semibold ${QUEST_TYPE_STYLES[entry.type]}`}
+        >
+          {QUEST_TYPE_SHORT[entry.type]}
+        </span>
+
+        <span
+          className={`min-w-0 flex-1 truncate text-[13px] ${
+            completed ? "text-slate-400 line-through" : "text-slate-100"
+          }`}
+        >
+          {entry.title}
+        </span>
+
+        {entry.availability === "limited-event" && (
+          <span className="hidden shrink-0 rounded bg-rose-950/70 px-1.5 py-0.5 text-[10px] text-rose-300 sm:inline">
+            Limited
+          </span>
+        )}
+        {entry.conflictSummary && (
+          <span title={entry.conflictSummary} className="shrink-0 text-orange-300">
+            <AlertTriangle className="h-3.5 w-3.5" />
+          </span>
+        )}
+        {firstLink && (
+          <a
+            href={firstLink.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Watch video for ${entry.title}`}
+            className="shrink-0 rounded p-0.5 text-sky-400 hover:bg-slate-800 hover:text-sky-200"
+          >
+            <Play className="h-3.5 w-3.5" />
+          </a>
+        )}
+        <span
+          className={`hidden w-20 shrink-0 text-right text-[11px] font-medium md:inline ${REGION_ACCENTS[entry.region]}`}
+        >
+          {REGION_LABELS[entry.region]}
+        </span>
+      </article>
+    );
+  }
+
+  // Detailed mode: full card with metadata badges, notes, conflict alerts, and video links
   return (
     <article
-      className={`group rounded-xl border transition ${
+      className={`rounded-xl border p-3.5 transition ${
         completed
           ? "border-slate-800/60 bg-slate-950/40 opacity-70"
-          : "border-slate-800/90 bg-slate-900/60 hover:border-slate-700"
-      } ${compact ? "px-3 py-2" : "p-3.5"}`}
+          : "border-slate-800/90 bg-slate-900/65 hover:border-slate-700"
+      }`}
     >
       <div className="flex items-start gap-3">
         <button
@@ -54,9 +131,9 @@ export function StoryEntryRow({ entry, completed, compact, onToggle }: StoryEntr
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h4
-              className={`font-medium leading-snug ${
+              className={`text-[15px] font-medium leading-snug ${
                 completed ? "text-slate-400 line-through" : "text-slate-100"
-              } ${compact ? "text-sm" : "text-[15px]"}`}
+              }`}
             >
               <span className="mr-2 font-mono text-xs text-slate-500">
                 #{String(entry.order).padStart(3, "0")}
@@ -90,16 +167,13 @@ export function StoryEntryRow({ entry, completed, compact, onToggle }: StoryEntr
             )}
 
             <span
-              title={
-                entry.importanceSource === "inferred"
-                  ? "Proposed importance rating (6.x Nod-Krai has no spreadsheet color legend; editable in data/overrides.json)"
-                  : "Importance rating from spreadsheet color legend"
-              }
-              className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[11px] ${IMPORTANCE_STYLES[entry.importance]}`}
+              className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] ${IMPORTANCE_STYLES[entry.importance]}`}
             >
               {IMPORTANCE_LABELS[entry.importance]}
               {entry.importanceSource === "inferred" && (
-                <span className="ml-1 text-[10px] opacity-75">*</span>
+                <span className="rounded bg-indigo-950/80 px-1 text-[9px] font-semibold uppercase tracking-wide text-indigo-200">
+                  Proposed
+                </span>
               )}
             </span>
 
@@ -108,7 +182,7 @@ export function StoryEntryRow({ entry, completed, compact, onToggle }: StoryEntr
             )}
           </div>
 
-          {!compact && (entry.notes || entry.placementNote || entry.conflictSummary || safeLinks.length > 0) && (
+          {(entry.notes || entry.placementNote || entry.conflictSummary || safeLinks.length > 0) && (
             <div className="mt-2.5 space-y-1.5 text-xs text-slate-300">
               {entry.notes && <p className="leading-relaxed text-slate-300/90">{entry.notes}</p>}
 

@@ -4,7 +4,6 @@ import type {
   Importance,
   ImportanceSource,
   Metadata,
-  OverridesFile,
   QuestType,
   Region,
   StoryEntry,
@@ -40,13 +39,20 @@ const REGIONS = new Set<string>([
 ]);
 const DATA_SOURCES = new Set<string>(["xlsx", "google-site"]);
 const VIDEO_POVS = new Set<string>(["aether", "lumine", "neutral"]);
+const OPTIONAL_STRING_FIELDS = [
+  "subtype",
+  "character",
+  "notes",
+  "placementNote",
+  "conflictSummary",
+] as const;
 
 export interface ValidationResult {
   valid: boolean;
   errors: string[];
 }
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
+export function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -54,18 +60,18 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-function isDenseOrderSequence(orders: number[], label: string, errors: string[]): void {
+function isDenseOrderSequence(orders: unknown[], label: string, errors: string[]): void {
   const seen = new Set<number>();
-  for (const num of orders) {
-    if (!Number.isInteger(num) || num < 1) {
-      errors.push(`${label}: order must be a positive integer (got ${String(num)})`);
+  for (const raw of orders) {
+    if (typeof raw !== "number" || !Number.isInteger(raw) || raw < 1) {
+      errors.push(`${label}: order must be a positive integer (got ${typeof raw}:${String(raw)})`);
       return;
     }
-    if (seen.has(num)) {
-      errors.push(`${label}: duplicate order value ${num}`);
+    if (seen.has(raw)) {
+      errors.push(`${label}: duplicate order value ${raw}`);
       return;
     }
-    seen.add(num);
+    seen.add(raw);
   }
   for (let i = 1; i <= orders.length; i += 1) {
     if (!seen.has(i)) {
@@ -75,7 +81,11 @@ function isDenseOrderSequence(orders: number[], label: string, errors: string[])
   }
 }
 
-export function validateMetadata(raw: unknown): { errors: string[]; eraIds: Set<string>; updateLabels: Map<string, { era: string; label: string }> } {
+export function validateMetadata(raw: unknown): {
+  errors: string[];
+  eraIds: Set<string>;
+  updateLabels: Map<string, { era: string; label: string }>;
+} {
   const errors: string[] = [];
   const eraIds = new Set<string>();
   const updateLabels = new Map<string, { era: string; label: string }>();
@@ -86,13 +96,11 @@ export function validateMetadata(raw: unknown): { errors: string[]; eraIds: Set<
   if (raw.schemaVersion !== 1) {
     errors.push(`metadata.schemaVersion: expected 1, got ${String(raw.schemaVersion)}`);
   }
-  if (!isNonEmptyString(raw.cutoffUpdate)) {
-    errors.push("metadata.cutoffUpdate: must be a non-empty string");
-  }
+
   if (!Array.isArray(raw.eras) || raw.eras.length === 0) {
     errors.push("metadata.eras: must be a non-empty array");
   } else {
-    const eraOrders: number[] = [];
+    const eraOrders: unknown[] = [];
     raw.eras.forEach((era, idx) => {
       if (!isPlainObject(era)) {
         errors.push(`metadata.eras[${idx}]: must be an object`);
@@ -111,7 +119,7 @@ export function validateMetadata(raw: unknown): { errors: string[]; eraIds: Set<
       if (!isNonEmptyString(era.regionSummary)) {
         errors.push(`metadata.eras[${idx}].regionSummary: required non-empty string`);
       }
-      eraOrders.push(Number(era.order));
+      eraOrders.push(era.order);
     });
     isDenseOrderSequence(eraOrders, "metadata.eras", errors);
   }
@@ -119,7 +127,7 @@ export function validateMetadata(raw: unknown): { errors: string[]; eraIds: Set<
   if (!Array.isArray(raw.updates) || raw.updates.length === 0) {
     errors.push("metadata.updates: must be a non-empty array");
   } else {
-    const updateOrders: number[] = [];
+    const updateOrders: unknown[] = [];
     raw.updates.forEach((upd, idx) => {
       if (!isPlainObject(upd)) {
         errors.push(`metadata.updates[${idx}]: must be an object`);
@@ -139,12 +147,21 @@ export function validateMetadata(raw: unknown): { errors: string[]; eraIds: Set<
       if (!isNonEmptyString(label)) {
         errors.push(`metadata.updates[${idx}].label: required non-empty string`);
       }
+      if (upd.chapterRef !== undefined && typeof upd.chapterRef !== "string") {
+        errors.push(`metadata.updates[${idx}].chapterRef: must be a string when present`);
+      }
       if (isNonEmptyString(id) && isNonEmptyString(era) && isNonEmptyString(label)) {
         updateLabels.set(id, { era, label });
       }
-      updateOrders.push(Number(upd.order));
+      updateOrders.push(upd.order);
     });
     isDenseOrderSequence(updateOrders, "metadata.updates", errors);
+  }
+
+  if (!isNonEmptyString(raw.cutoffUpdate)) {
+    errors.push("metadata.cutoffUpdate: must be a non-empty string");
+  } else if (!updateLabels.has(raw.cutoffUpdate)) {
+    errors.push(`metadata.cutoffUpdate: "${raw.cutoffUpdate}" not found in metadata.updates`);
   }
 
   return { errors, eraIds, updateLabels };
@@ -163,7 +180,7 @@ export function validateDataset(
   }
 
   const entryIds = new Set<string>();
-  const orders: number[] = [];
+  const orders: unknown[] = [];
 
   rawEntries.forEach((item, idx) => {
     const prefix = `entries[${idx}]`;
@@ -183,7 +200,7 @@ export function validateDataset(
       entryIds.add(id);
     }
 
-    orders.push(Number(item.order));
+    orders.push(item.order);
 
     const era = item.era;
     const update = item.update;
@@ -224,6 +241,13 @@ export function validateDataset(
     }
     if (typeof item.importanceSource !== "string" || !IMPORTANCE_SOURCES.has(item.importanceSource)) {
       errors.push(`${prefix}.importanceSource: invalid value "${String(item.importanceSource)}"`);
+    }
+
+    for (const field of OPTIONAL_STRING_FIELDS) {
+      const val = item[field];
+      if (val !== undefined && typeof val !== "string") {
+        errors.push(`${prefix}.${field}: must be a string when present`);
+      }
     }
 
     if (!Array.isArray(item.sources) || item.sources.length === 0) {
@@ -275,18 +299,25 @@ export function validateDataset(
     if (!isPlainObject(rawOverrides)) {
       errors.push("overrides: root must be a plain object");
     } else {
-      const ov = rawOverrides as Partial<OverridesFile>;
-      if (!isPlainObject(ov.idAliases) || !isPlainObject(ov.entries) || !isPlainObject(ov.pairingOverrides)) {
+      const { idAliases, entries: ovEntries, pairingOverrides } = rawOverrides;
+      if (!isPlainObject(idAliases) || !isPlainObject(ovEntries) || !isPlainObject(pairingOverrides)) {
         errors.push("overrides: idAliases, entries, and pairingOverrides must be plain objects");
       } else {
-        for (const [oldId, newId] of Object.entries(ov.idAliases)) {
+        for (const [oldId, newId] of Object.entries(idAliases)) {
           if (typeof newId !== "string" || !entryIds.has(newId)) {
             errors.push(`overrides.idAliases["${oldId}"]: target "${String(newId)}" not found in entries`);
           }
         }
-        for (const key of Object.keys(ov.entries)) {
+        for (const [key, patch] of Object.entries(ovEntries)) {
           if (!entryIds.has(key)) {
             errors.push(`overrides.entries["${key}"]: id not found in entries`);
+          } else if (!isPlainObject(patch)) {
+            errors.push(`overrides.entries["${key}"]: patch must be a plain object`);
+          }
+        }
+        for (const [siteKey, xlsxKey] of Object.entries(pairingOverrides)) {
+          if (!isNonEmptyString(xlsxKey)) {
+            errors.push(`overrides.pairingOverrides["${siteKey}"]: value must be a non-empty string`);
           }
         }
       }

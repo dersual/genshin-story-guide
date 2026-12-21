@@ -57,4 +57,4 @@ Evaluated during `/code-review` across five mandatory dimensions:
 
 - TypeScript `strict: true` and `noUncheckedIndexedAccess: true`.
 - Keep the repository pure TypeScript + React + Vite (one-off Python data extraction helpers stay outside the repo).
-- Run `npm run validate:data` (`src/lib/validateData.ts`) against `src/data/*.json` before every build.
+- Run `npm run validate:data` (`scripts/validate-data.ts`, backed by `src/lib/validateData.ts`) against `src/data/*.json` before every build.

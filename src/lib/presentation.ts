@@ -8,6 +8,14 @@ export const QUEST_TYPE_LABELS: Record<QuestType, string> = {
   event: "Event",
 };
 
+export const QUEST_TYPE_SHORT: Record<QuestType, string> = {
+  archon: "AQ",
+  story: "SQ",
+  hangout: "H",
+  world: "WQ",
+  event: "EV",
+};
+
 export const QUEST_TYPE_STYLES: Record<QuestType, string> = {
   archon: "bg-amber-500/15 text-amber-200 border-amber-400/40",
   story: "bg-sky-500/15 text-sky-200 border-sky-400/35",

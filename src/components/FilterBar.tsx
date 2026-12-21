@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Filter, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import type { Metadata } from "../types/story";
 import {
   EMPTY_FILTERS,
   hasActiveFilters,
   selectEras,
+  selectUpdates,
   type FilterState,
   type ProgressFilter,
 } from "../lib/filters";
@@ -27,8 +28,58 @@ interface FilterBarProps {
   totalCount: number;
 }
 
+const PROGRESS_MODES = ["all", "remaining", "completed"] as const satisfies readonly ProgressFilter[];
+
 function toggleValue<T extends string>(list: readonly T[], value: T): T[] {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
+}
+
+interface ChipGroupProps<T extends string> {
+  label: string;
+  items: readonly T[];
+  selected: readonly T[];
+  getLabel: (item: T) => string;
+  activeClass: string;
+  onToggle: (item: T) => void;
+  scroll?: boolean;
+}
+
+function ChipGroup<T extends string>({
+  label,
+  items,
+  selected,
+  getLabel,
+  activeClass,
+  onToggle,
+  scroll,
+}: ChipGroupProps<T>) {
+  return (
+    <div className="space-y-1.5">
+      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        {label}
+      </div>
+      <div className={`flex flex-wrap gap-1.5 ${scroll ? "max-h-24 overflow-y-auto pr-1" : ""}`}>
+        {items.map((item) => {
+          const isActive = selected.includes(item);
+          return (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => onToggle(item)}
+              className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                isActive
+                  ? activeClass
+                  : "border-slate-800/90 bg-slate-950/70 text-slate-300 hover:border-slate-600 hover:text-white"
+              }`}
+            >
+              {getLabel(item)}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 export function FilterBar({
@@ -56,7 +107,7 @@ export function FilterBar({
   return (
     <section
       aria-label="Filters"
-      className="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-4 backdrop-blur"
+      className="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-4"
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <div className="relative flex-1">
@@ -66,7 +117,7 @@ export function FilterBar({
             value={filters.search}
             onChange={(e) => onChange({ ...filters, search: e.target.value })}
             placeholder="Search quest title, character, note, or patch (e.g. Luna I, Furina, Aranyaka)..."
-            className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2 pl-9 pr-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+            className="w-full rounded-xl border border-slate-700/80 bg-slate-950 py-2 pl-9 pr-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-400/70 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
           />
           {filters.search && (
             <button
@@ -83,6 +134,7 @@ export function FilterBar({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            aria-expanded={expanded}
             onClick={() => setExpanded((v) => !v)}
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${
               expanded || secondaryCount > 0
@@ -106,203 +158,99 @@ export function FilterBar({
           )}
 
           <span className="ml-auto text-xs text-slate-400 md:ml-1">
-            Showing <strong className="text-slate-100">{matchedCount}</strong> / {totalCount}
+            <strong className="text-slate-100">{matchedCount}</strong> / {totalCount}
           </span>
         </div>
       </div>
 
-      {/* Primary quick rows: Era + Quest Type */}
-      <div className="mt-3 flex flex-col gap-2.5 border-t border-slate-800/80 pt-3">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            <Filter className="h-3 w-3" /> Era
-          </span>
-          {metadata.eras.map((era) => {
-            const selected = filters.eras.includes(era.id);
-            return (
-              <button
-                key={era.id}
-                type="button"
-                onClick={() =>
-                  onChange(selectEras(filters, toggleValue(filters.eras, era.id), metadata))
-                }
-                className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
-                  selected
-                    ? "border-indigo-400/60 bg-indigo-500/20 text-indigo-100"
-                    : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700 hover:text-white"
-                }`}
-              >
-                {era.id}
-              </button>
-            );
-          })}
-        </div>
+      {/* Primary compact facet strip */}
+      <div className="mt-3 grid gap-3 border-t border-slate-800/80 pt-3 md:grid-cols-2">
+        <ChipGroup
+          label="Era"
+          items={metadata.eras.map((e) => e.id)}
+          selected={filters.eras}
+          getLabel={(id) => id}
+          activeClass="border-indigo-400/60 bg-indigo-500/20 text-indigo-100"
+          onToggle={(eraId) =>
+            onChange(selectEras(filters, toggleValue(filters.eras, eraId), metadata))
+          }
+        />
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Type
-          </span>
-          {ALL_QUEST_TYPES.map((qt) => {
-            const selected = filters.types.includes(qt);
-            return (
-              <button
-                key={qt}
-                type="button"
-                onClick={() => onChange({ ...filters, types: toggleValue(filters.types, qt) })}
-                className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
-                  selected
-                    ? "border-amber-400/60 bg-amber-500/20 text-amber-100"
-                    : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700 hover:text-white"
-                }`}
-              >
-                {QUEST_TYPE_LABELS[qt]}
-              </button>
-            );
-          })}
-        </div>
+        <ChipGroup
+          label="Quest Type"
+          items={ALL_QUEST_TYPES}
+          selected={filters.types}
+          getLabel={(qt) => QUEST_TYPE_LABELS[qt]}
+          activeClass="border-amber-400/60 bg-amber-500/20 text-amber-100"
+          onToggle={(qt) => onChange({ ...filters, types: toggleValue(filters.types, qt) })}
+        />
       </div>
 
-      {/* Expanded secondary facets */}
+      {/* Expandable secondary facets */}
       {expanded && (
         <div className="mt-3 space-y-3 border-t border-slate-800/80 pt-3">
-          <div>
-            <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Update / Patch {filters.eras.length > 0 ? `(within ${filters.eras.join(", ")})` : ""}
-            </div>
-            <div className="flex max-h-28 flex-wrap gap-1.5 overflow-y-auto pr-1">
-              {visibleUpdates.map((upd) => {
-                const selected = filters.updates.includes(upd.id);
-                return (
-                  <button
-                    key={upd.id}
-                    type="button"
-                    onClick={() =>
-                      onChange({ ...filters, updates: toggleValue(filters.updates, upd.id) })
-                    }
-                    className={`rounded-md border px-2 py-0.5 text-xs transition ${
-                      selected
-                        ? "border-indigo-400/60 bg-indigo-500/25 text-indigo-100"
-                        : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
-                    }`}
-                  >
-                    {upd.label}
-                  </button>
-                );
-              })}
-            </div>
+          <ChipGroup
+            label={`Update / Patch${filters.eras.length > 0 ? ` (${filters.eras.join(", ")})` : ""}`}
+            items={visibleUpdates.map((u) => u.id)}
+            selected={filters.updates}
+            getLabel={(id) => visibleUpdates.find((u) => u.id === id)?.label ?? id}
+            activeClass="border-indigo-400/60 bg-indigo-500/25 text-indigo-100"
+            onToggle={(updId) =>
+              onChange(selectUpdates(filters, toggleValue(filters.updates, updId), metadata))
+            }
+            scroll
+          />
+
+          <div className="grid gap-3 md:grid-cols-2">
+            <ChipGroup
+              label="Region"
+              items={ALL_REGIONS}
+              selected={filters.regions}
+              getLabel={(reg) => REGION_LABELS[reg]}
+              activeClass="border-sky-400/60 bg-sky-500/20 text-sky-100"
+              onToggle={(reg) =>
+                onChange({ ...filters, regions: toggleValue(filters.regions, reg) })
+              }
+            />
+
+            <ChipGroup
+              label="Availability"
+              items={ALL_AVAILABILITIES}
+              selected={filters.availabilities}
+              getLabel={(av) => AVAILABILITY_LABELS[av]}
+              activeClass="border-rose-400/60 bg-rose-500/20 text-rose-100"
+              onToggle={(av) =>
+                onChange({
+                  ...filters,
+                  availabilities: toggleValue(filters.availabilities, av),
+                })
+              }
+            />
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">
-            <div>
-              <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Region
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {ALL_REGIONS.map((reg) => {
-                  const selected = filters.regions.includes(reg);
-                  return (
-                    <button
-                      key={reg}
-                      type="button"
-                      onClick={() =>
-                        onChange({ ...filters, regions: toggleValue(filters.regions, reg) })
-                      }
-                      className={`rounded-md border px-2 py-0.5 text-xs transition ${
-                        selected
-                          ? "border-sky-400/60 bg-sky-500/20 text-sky-100"
-                          : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
-                      }`}
-                    >
-                      {REGION_LABELS[reg]}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <ChipGroup
+              label="Importance"
+              items={ALL_IMPORTANCES}
+              selected={filters.importances}
+              getLabel={(imp) => IMPORTANCE_LABELS[imp]}
+              activeClass="border-cyan-400/60 bg-cyan-500/20 text-cyan-100"
+              onToggle={(imp) =>
+                onChange({
+                  ...filters,
+                  importances: toggleValue(filters.importances, imp),
+                })
+              }
+            />
 
-            <div>
-              <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Availability
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {ALL_AVAILABILITIES.map((av) => {
-                  const selected = filters.availabilities.includes(av);
-                  return (
-                    <button
-                      key={av}
-                      type="button"
-                      onClick={() =>
-                        onChange({
-                          ...filters,
-                          availabilities: toggleValue(filters.availabilities, av),
-                        })
-                      }
-                      className={`rounded-md border px-2 py-0.5 text-xs transition ${
-                        selected
-                          ? "border-rose-400/60 bg-rose-500/20 text-rose-100"
-                          : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
-                      }`}
-                    >
-                      {AVAILABILITY_LABELS[av]}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-3 md:grid-cols-2">
-            <div>
-              <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Importance
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {ALL_IMPORTANCES.map((imp) => {
-                  const selected = filters.importances.includes(imp);
-                  return (
-                    <button
-                      key={imp}
-                      type="button"
-                      onClick={() =>
-                        onChange({
-                          ...filters,
-                          importances: toggleValue(filters.importances, imp),
-                        })
-                      }
-                      className={`rounded-md border px-2 py-0.5 text-xs transition ${
-                        selected
-                          ? "border-cyan-400/60 bg-cyan-500/20 text-cyan-100"
-                          : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
-                      }`}
-                    >
-                      {IMPORTANCE_LABELS[imp]}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Progress
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {(["all", "remaining", "completed"] as ProgressFilter[]).map((mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => onChange({ ...filters, progress: mode })}
-                    className={`rounded-md border px-2.5 py-0.5 text-xs capitalize transition ${
-                      filters.progress === mode
-                        ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-100"
-                        : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
-                    }`}
-                  >
-                    {mode}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <ChipGroup
+              label="Progress"
+              items={PROGRESS_MODES}
+              selected={[filters.progress]}
+              getLabel={(m) => m.charAt(0).toUpperCase() + m.slice(1)}
+              activeClass="border-emerald-400/60 bg-emerald-500/20 text-emerald-100"
+              onToggle={(m) => onChange({ ...filters, progress: m })}
+            />
           </div>
         </div>
       )}
