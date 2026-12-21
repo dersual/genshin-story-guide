@@ -29,7 +29,7 @@ A story-relevance rating derived from the spreadsheet's color legend (`core`, `v
 _Avoid_: Priority, Rank, Weight
 
 **Conflict Report**:
-The review document listing disagreements between the spreadsheet (`1.x`–`5.x`) and the Google Site (`1.x`–`6.7 / Luna VIII`), plus inferred Nod-Krai Importance ratings.
+The [source notes](docs/source-conflicts.md) record disagreements between the spreadsheet and the Google Site and explain how the guide handles inferred Nod-Krai Importance ratings.
 _Avoid_: Diff dump, Error log
 
 **Progress State**:

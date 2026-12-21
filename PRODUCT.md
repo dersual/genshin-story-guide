@@ -27,4 +27,4 @@ The guide must work on phones and desktop browsers. Players may switch between t
 
 ## Evidence on Hand
 
-The bundled dataset covers Version 1.0 through Version 6.7 / Luna VIII. See [the handoff](docs/handoff.md) for its sources and [the glossary](GLOSSARY.md) for domain terms.
+The bundled dataset covers Version 1.0 through Version 6.7 / Luna VIII. See the [source list](README.md#sources-and-credits) and [glossary](GLOSSARY.md).
