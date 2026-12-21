@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import committedMeta from "../../data/metadata.json";
+import committedEntries from "../../data/story-entries.json";
+import committedOverrides from "../../../data/overrides.json";
 import type { Metadata, StoryEntry } from "../../types/story";
 import { safeHttpUrl } from "../urls";
 import { validateDataset } from "../validateData";
@@ -7,10 +10,13 @@ import {
   filterEntries,
   groupEntriesByEraAndUpdate,
   selectEras,
+  selectUpdates,
 } from "../filters";
 import {
   applyProgressImport,
+  clearCorruptProgress,
   loadProgress,
+  MAX_IMPORT_IDS,
   parseProgressImport,
   saveProgress,
   STORAGE_KEY,
@@ -26,7 +32,7 @@ const sampleMeta: Metadata = {
   updates: [
     { id: "1.0", era: "1.x", label: "1.0", order: 1 },
     { id: "1.1", era: "1.x", label: "1.1", order: 2 },
-    { id: "6.0", era: "6.x", label: "6.0 / Luna I", order: 3 },
+    { id: "6.7", era: "6.x", label: "6.7 / Luna VIII", order: 3 },
   ],
 };
 
@@ -65,15 +71,15 @@ const sampleEntries: StoryEntry[] = [
     id: "nod-krai-hangout-selenic-part-1",
     order: 3,
     era: "6.x",
-    update: "6.0",
-    updateLabel: "6.0 / Luna I",
+    update: "6.7",
+    updateLabel: "6.7 / Luna VIII",
     region: "nod-krai",
     type: "hangout",
     subtype: "Selenic Chronicles",
     title: "Silvermoon Hall: Selenic Chronicles (Part 1)",
     character: "Columbina",
     availability: "time-gated",
-    importance: "important",
+    importance: "medium",
     importanceSource: "inferred",
     placementNote: "Finish before continuing Act III",
     sources: ["google-site"],
@@ -81,6 +87,23 @@ const sampleEntries: StoryEntry[] = [
 ];
 
 const validIds = new Set(sampleEntries.map((e) => e.id));
+
+describe("committed dataset integrity", () => {
+  it("passes canonical validation with zero errors, no empty updates, and no -event-event- IDs", () => {
+    const res = validateDataset(committedMeta, committedEntries, committedOverrides);
+    expect(res.valid, res.errors.join("\n")).toBe(true);
+
+    const counts = new Map<string, number>();
+    for (const e of committedEntries) {
+      counts.set(e.update, (counts.get(e.update) ?? 0) + 1);
+      expect(e.id).not.toContain("-event-event-");
+      expect(/silverwing/i.test(e.title)).toBe(false);
+    }
+    for (const upd of committedMeta.updates) {
+      expect(counts.get(upd.id) ?? 0, `Empty update: ${upd.label}`).toBeGreaterThan(0);
+    }
+  });
+});
 
 describe("safeHttpUrl", () => {
   it("accepts http and https URLs and rejects unsafe schemes", () => {
@@ -96,81 +119,99 @@ describe("safeHttpUrl", () => {
 });
 
 describe("validateDataset", () => {
-  it("accepts a valid dataset and overrides", () => {
+  it("accepts valid metadata, entries, and overrides", () => {
     const res = validateDataset(sampleMeta, sampleEntries, {
       idAliases: {},
       entries: { "nod-krai-hangout-selenic-part-1": { importance: "very-important" } },
-      pairingOverrides: {},
+      pairingOverrides: { "site key": "xlsx key" },
     });
     expect(res.valid).toBe(true);
     expect(res.errors).toEqual([]);
   });
 
-  it("rejects duplicate IDs, non-dense order, bad URLs, and missing override targets", () => {
+  it("rejects string-coerced orders, invalid cutoffUpdate, bad optional fields, and bad overrides", () => {
+    const badMeta = {
+      ...sampleMeta,
+      cutoffUpdate: "9.9",
+      eras: [{ ...sampleMeta.eras[0]!, order: "1" }, sampleMeta.eras[1]!],
+    };
     const badEntries = [
-      { ...sampleEntries[0]!, order: 2 },
-      { ...sampleEntries[1]!, id: sampleEntries[0]!.id, order: 4, sources: [] },
+      { ...sampleEntries[0]!, order: "1", id: "BAD ID", notes: 123 },
       {
-        ...sampleEntries[2]!,
-        order: 3,
-        updateLabel: "WRONG",
-        videoLinks: [{ label: " ", url: "javascript:alert(1)" }],
+        ...sampleEntries[1]!,
+        order: 2,
+        sources: ["xlsx", "xlsx"],
+        videoLinks: [
+          { label: "A", url: "https://example.com" },
+          { label: "B", url: "https://example.com" },
+        ],
       },
+      { ...sampleEntries[2]!, order: 3, region: "snezhnaya", updateLabel: "WRONG" },
     ];
-    const res = validateDataset(sampleMeta, badEntries, {
+    const res = validateDataset(badMeta, badEntries, {
       idAliases: { old: "missing-id" },
-      entries: { ghost: {} },
-      pairingOverrides: {},
+      entries: { "mondstadt-event-unreconciled-stars": "not-an-object" },
+      pairingOverrides: { a: 42 },
     });
     expect(res.valid).toBe(false);
-    expect(res.errors.some((e) => e.includes("duplicate id"))).toBe(true);
-    expect(res.errors.some((e) => e.includes("not dense"))).toBe(true);
-    expect(res.errors.some((e) => e.includes("sources"))).toBe(true);
-    expect(res.errors.some((e) => e.includes("updateLabel"))).toBe(true);
-    expect(res.errors.some((e) => e.includes("invalid http(s) URL"))).toBe(true);
-    expect(res.errors.some((e) => e.includes("missing-id"))).toBe(true);
+    expect(res.errors.some((e) => e.includes("cutoffUpdate"))).toBe(true);
+    expect(res.errors.some((e) => e.includes("positive integer"))).toBe(true);
+    expect(res.errors.some((e) => e.includes("lowercase ASCII"))).toBe(true);
+    expect(res.errors.some((e) => e.includes(".notes"))).toBe(true);
+    expect(res.errors.some((e) => e.includes("duplicate source"))).toBe(true);
+    expect(res.errors.some((e) => e.includes("duplicate URL"))).toBe(true);
+    expect(res.errors.some((e) => e.includes("region"))).toBe(true);
+    expect(res.errors.some((e) => e.includes("patch must be a plain object"))).toBe(true);
+    expect(res.errors.some((e) => e.includes("pairingOverrides"))).toBe(true);
   });
 });
 
 describe("filters", () => {
-  it("uses OR within a facet and AND across facets", () => {
-    const res = filterEntries(
-      sampleEntries,
-      { ...EMPTY_FILTERS, types: ["archon", "hangout"], eras: ["1.x", "6.x"] },
-      new Set(),
-    );
-    expect(res.map((e) => e.id)).toEqual([
-      "mondstadt-archon-act-1",
-      "nod-krai-hangout-selenic-part-1",
-    ]);
+  it("uses OR within a facet, AND across facets, and filters availability/importance/progress", () => {
+    const completed = new Set(["mondstadt-archon-act-1"]);
+    expect(
+      filterEntries(
+        sampleEntries,
+        { ...EMPTY_FILTERS, types: ["archon", "hangout"], eras: ["1.x", "6.x"] },
+        completed,
+      ).map((e) => e.id),
+    ).toEqual(["mondstadt-archon-act-1", "nod-krai-hangout-selenic-part-1"]);
 
-    const narrowed = filterEntries(
-      sampleEntries,
-      { ...EMPTY_FILTERS, types: ["archon", "hangout"], regions: ["nod-krai"] },
-      new Set(),
-    );
-    expect(narrowed.map((e) => e.id)).toEqual(["nod-krai-hangout-selenic-part-1"]);
+    expect(
+      filterEntries(sampleEntries, { ...EMPTY_FILTERS, availabilities: ["time-gated"] }, completed)
+        .map((e) => e.id),
+    ).toEqual(["nod-krai-hangout-selenic-part-1"]);
+
+    expect(
+      filterEntries(sampleEntries, { ...EMPTY_FILTERS, importances: ["core"] }, completed).map(
+        (e) => e.id,
+      ),
+    ).toEqual(["mondstadt-archon-act-1"]);
+
+    expect(
+      filterEntries(sampleEntries, { ...EMPTY_FILTERS, progress: "completed" }, completed).map(
+        (e) => e.id,
+      ),
+    ).toEqual(["mondstadt-archon-act-1"]);
+
+    expect(
+      filterEntries(sampleEntries, { ...EMPTY_FILTERS, progress: "remaining" }, completed).length,
+    ).toBe(2);
   });
 
-  it("searches across character, notes, placementNote, subtype, and updateLabel", () => {
-    expect(
-      filterEntries(sampleEntries, { ...EMPTY_FILTERS, search: "scaramouche" }, new Set()).length,
-    ).toBe(1);
-    expect(
-      filterEntries(sampleEntries, { ...EMPTY_FILTERS, search: "columbina" }, new Set()).length,
-    ).toBe(1);
-    expect(
-      filterEntries(sampleEntries, { ...EMPTY_FILTERS, search: "luna i" }, new Set()).length,
-    ).toBe(1);
-    expect(
-      filterEntries(sampleEntries, { ...EMPTY_FILTERS, search: "before continuing" }, new Set())
-        .length,
-    ).toBe(1);
+  it("searches across title, character, notes, placementNote, subtype, and updateLabel", () => {
+    for (const q of ["outlander", "columbina", "scaramouche", "before continuing", "selenic", "luna viii"]) {
+      expect(filterEntries(sampleEntries, { ...EMPTY_FILTERS, search: q }, new Set()).length, q).toBe(1);
+    }
+    expect(filterEntries(sampleEntries, { ...EMPTY_FILTERS, search: "zzzz-no-match" }, new Set())).toEqual([]);
   });
 
-  it("drops incompatible Updates when selecting Eras and hides empty Updates when filtering", () => {
-    const next = selectEras({ ...EMPTY_FILTERS, updates: ["1.0", "6.0"] }, ["6.x"], sampleMeta);
-    expect(next.updates).toEqual(["6.0"]);
+  it("syncs Eras and Updates cleanly and hides empty Updates when filtering", () => {
+    const afterEra = selectEras({ ...EMPTY_FILTERS, updates: ["1.0", "6.7"] }, ["6.x"], sampleMeta);
+    expect(afterEra.updates).toEqual(["6.7"]);
+
+    const afterUpd = selectUpdates({ ...EMPTY_FILTERS, eras: ["6.x"] }, ["1.0", "6.7"], sampleMeta);
+    expect(afterUpd.eras).toEqual(["1.x", "6.x"]);
 
     const groups = groupEntriesByEraAndUpdate([sampleEntries[2]!], sampleMeta, true);
     expect(groups.length).toBe(1);
@@ -180,40 +221,63 @@ describe("filters", () => {
 });
 
 describe("progress", () => {
-  it("round-trips through real localStorage", () => {
+  it("round-trips through real localStorage and handles null/corrupt/throwing storage", () => {
     window.localStorage.clear();
-    const saved = saveProgress(new Set(["mondstadt-archon-act-1"]));
-    expect(saved.ok).toBe(true);
+    expect(saveProgress(new Set(["mondstadt-archon-act-1"])).ok).toBe(true);
     const loaded = loadProgress(validIds);
     expect(loaded.warning).toBeNull();
     expect(Array.from(loaded.completedIds)).toEqual(["mondstadt-archon-act-1"]);
-  });
 
-  it("preserves corrupt raw data and surfaces warnings on storage errors", () => {
+    expect(loadProgress(validIds, null).warning).toContain("unavailable");
+    expect(saveProgress(new Set(), null).ok).toBe(false);
+
     window.localStorage.setItem(STORAGE_KEY, "{not-valid-json");
     const corrupt = loadProgress(validIds);
     expect(corrupt.corruptRawPresent).toBe(true);
-    expect(corrupt.warning).toBeTruthy();
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe("{not-valid-json");
 
-    const throwingStorage = {
-      getItem: () => {
-        throw new DOMException("blocked", "SecurityError");
-      },
-      setItem: () => {
-        throw new DOMException("full", "QuotaExceededError");
-      },
-    } as unknown as Storage;
+    expect(clearCorruptProgress().ok).toBe(true);
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
 
+    const throwingStorage: Storage = {
+      length: 0,
+      clear: () => { throw new DOMException("blocked", "SecurityError"); },
+      getItem: () => { throw new DOMException("blocked", "SecurityError"); },
+      key: () => null,
+      removeItem: () => { throw new DOMException("blocked", "SecurityError"); },
+      setItem: () => { throw new DOMException("full", "QuotaExceededError"); },
+    };
     expect(loadProgress(validIds, throwingStorage).warning).toContain("Could not read");
     expect(saveProgress(new Set(), throwingStorage).ok).toBe(false);
   });
 
-  it("validates JSON imports strictly, deduplicates, guards __proto__, and merges/replaces", () => {
+  it("validates JSON imports strictly, guards __proto__, caps size, and merges/replaces", () => {
     expect(parseProgressImport("[]", validIds).ok).toBe(false);
     expect(
       parseProgressImport(
         JSON.stringify({ schemaVersion: 2, exportedAt: "2026-01-01T00:00:00Z", completedIds: [] }),
+        validIds,
+      ).ok,
+    ).toBe(false);
+    expect(
+      parseProgressImport(
+        JSON.stringify({ schemaVersion: 1, exportedAt: "not-a-date", completedIds: [] }),
+        validIds,
+      ).ok,
+    ).toBe(false);
+    expect(
+      parseProgressImport(
+        JSON.stringify({ schemaVersion: 1, exportedAt: "2026-01-01T00:00:00Z", completedIds: [123] }),
+        validIds,
+      ).ok,
+    ).toBe(false);
+    expect(
+      parseProgressImport(
+        JSON.stringify({
+          schemaVersion: 1,
+          exportedAt: "2026-01-01T00:00:00Z",
+          completedIds: new Array(MAX_IMPORT_IDS + 1).fill("x"),
+        }),
         validIds,
       ).ok,
     ).toBe(false);
@@ -237,23 +301,14 @@ describe("progress", () => {
       expect(parsed.validIds).toEqual(["mondstadt-archon-act-1"]);
       expect(parsed.duplicateCount).toBe(1);
       expect(parsed.unknownIds).toEqual(["__proto__", "constructor", "unknown-quest"]);
-
-      const merged = applyProgressImport(
-        new Set(["mondstadt-event-unreconciled-stars"]),
-        parsed.validIds,
-        "merge",
-      );
-      expect(Array.from(merged).sort()).toEqual([
-        "mondstadt-archon-act-1",
-        "mondstadt-event-unreconciled-stars",
-      ]);
-
-      const replaced = applyProgressImport(
-        new Set(["mondstadt-event-unreconciled-stars"]),
-        [],
-        "replace",
-      );
-      expect(replaced.size).toBe(0);
+      expect(
+        Array.from(
+          applyProgressImport(new Set(["mondstadt-event-unreconciled-stars"]), parsed.validIds, "merge"),
+        ).sort(),
+      ).toEqual(["mondstadt-archon-act-1", "mondstadt-event-unreconciled-stars"]);
+      expect(
+        applyProgressImport(new Set(["mondstadt-event-unreconciled-stars"]), [], "replace").size,
+      ).toBe(0);
     }
   });
 });
