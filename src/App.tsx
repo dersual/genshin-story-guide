@@ -1,4 +1,4 @@
-﻿import { useMemo, useState, useEffect, type ReactNode } from "react";
+﻿import { useCallback, useMemo, useState, useEffect, type ReactNode } from "react";
 import { AlertTriangle, ChevronDown, Compass, ArrowUp } from "lucide-react";
 import metadataJson from "./data/metadata.json";
 import entriesJson from "./data/story-entries.json";
@@ -123,31 +123,51 @@ export function App() {
   );
 
   const eraGroups = useMemo(
-    () => groupEntriesByEraAndUpdate(filteredEntries, metadata, activeFilters),
-    [filteredEntries, activeFilters],
+    () =>
+      groupEntriesByEraAndUpdate(filteredEntries, metadata, activeFilters).map((group) => {
+        const updates = group.updates.map((update) => ({
+          ...update,
+          done: update.entries.reduce(
+            (count, entry) => count + Number(completedIds.has(entry.id)),
+            0,
+          ),
+        }));
+        return { ...group, updates, done: updates.reduce((sum, update) => sum + update.done, 0) };
+      }),
+    [filteredEntries, activeFilters, completedIds],
   );
 
-  function persist(next: Set<string>) {
-    if (corruptRawPresent) {
-      // Never silently overwrite unreadable raw storage until the user explicitly clears it.
-      return;
-    }
-    const res = saveProgress(next);
-    setStorageWarning(res.warning);
-  }
-
-  function handleToggleEntry(id: string) {
-    setCompletedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
+  const persist = useCallback(
+    (next: Set<string>) => {
+      if (corruptRawPresent) {
+        // Never silently overwrite unreadable raw storage until the user explicitly clears it.
+        return;
       }
-      persist(next);
-      return next;
-    });
-  }
+      const res = saveProgress(next);
+      setStorageWarning(res.warning);
+    },
+    [corruptRawPresent],
+  );
+
+  const handleToggleEntry = useCallback(
+    (id: string) => {
+      setCompletedIds((prev) => {
+        const next = new Set(prev);
+        if (next.has(id)) {
+          next.delete(id);
+        } else {
+          next.add(id);
+        }
+        persist(next);
+        return next;
+      });
+    },
+    [persist],
+  );
+
+  const handleExpandEntry = useCallback((id: string) => {
+    setExpandedEntries((previous) => toggleInSet(previous, id));
+  }, []);
 
   function handleApplyImport(ids: readonly string[], mode: ImportMode) {
     setCompletedIds((prev) => {
@@ -232,13 +252,8 @@ export function App() {
   );
   const timeline = eraGroups.length ? (
     <div className="timeline">
-      {eraGroups.map(({ era, updates, totalCount }) => {
+      {eraGroups.map(({ era, updates, totalCount, done }) => {
         const open = !collapsedEras.has(era.id);
-        const done = updates.reduce(
-          (count, update) =>
-            count + update.entries.filter((entry) => completedIds.has(entry.id)).length,
-          0,
-        );
         return (
           <section
             className="era"
@@ -267,7 +282,7 @@ export function App() {
               </p>
             )}
             {open &&
-              updates.map(({ update, entries: updateEntries }) => {
+              updates.map(({ update, entries: updateEntries, done: updateDone }) => {
                 const updateOpen = !collapsedUpdates.has(update.id);
                 return (
                   <section
@@ -288,8 +303,7 @@ export function App() {
                           {update.chapterRef && <small>{update.chapterRef}</small>}
                         </span>
                         <span className="section-count">
-                          {updateEntries.filter((entry) => completedIds.has(entry.id)).length}/
-                          {updateEntries.length} done
+                          {updateDone}/{updateEntries.length} done
                         </span>
                       </ToggleButton>
                     </h3>
@@ -302,10 +316,8 @@ export function App() {
                             entry={entry}
                             completed={completedIds.has(entry.id)}
                             expanded={expandedEntries.has(entry.id)}
-                            onToggle={() => handleToggleEntry(entry.id)}
-                            onExpand={() =>
-                              setExpandedEntries((previous) => toggleInSet(previous, entry.id))
-                            }
+                            onToggle={handleToggleEntry}
+                            onExpand={handleExpandEntry}
                           />
                         ))}
                       </ul>
@@ -360,7 +372,7 @@ export function App() {
               <button
                 type="button"
                 onClick={handleClearCorrupt}
-                className="shrink-0 rounded-lg border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 font-medium text-amber-100 hover:bg-amber-200"
+                className="shrink-0 rounded-lg border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 font-medium text-amber-950 hover:bg-amber-200"
               >
                 Clear raw data & save current
               </button>

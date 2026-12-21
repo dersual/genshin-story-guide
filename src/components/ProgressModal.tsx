@@ -230,7 +230,7 @@ export function ProgressModal({
                 onClick={handleConfirmApply}
                 className={`rounded-lg px-3 py-1.5 font-medium transition ${
                   mode === "replace" && confirmReplace
-                    ? "bg-rose-500 text-[#233e34] hover:bg-rose-400"
+                    ? "bg-rose-800 text-white hover:bg-rose-900"
                     : "bg-amber-400 text-slate-950 hover:bg-amber-300"
                 }`}
               >

@@ -1,4 +1,5 @@
-import { AlertTriangle, ArrowUpRight, ChevronDown, Play } from "lucide-react";
+import { memo } from "react";
+import { AlertTriangle, ArrowUpRight, ChevronDown } from "lucide-react";
 import { safeHttpUrl } from "../lib/urls";
 import {
   AVAILABILITY_LABELS,
@@ -7,7 +8,7 @@ import {
   REGION_LABELS,
 } from "../lib/presentation";
 import type { StoryEntry } from "../types/story";
-export function StoryEntryRow({
+export const StoryEntryRow = memo(function StoryEntryRow({
   entry,
   compact,
   completed,
@@ -19,15 +20,11 @@ export function StoryEntryRow({
   compact: boolean;
   completed: boolean;
   expanded: boolean;
-  onToggle: () => void;
-  onExpand: () => void;
+  onToggle: (id: string) => void;
+  onExpand: (id: string) => void;
 }) {
   const availability =
     entry.availability === "permanent" ? "" : AVAILABILITY_LABELS[entry.availability];
-  const videoLinks = entry.videoLinks?.flatMap((link) => {
-    const href = safeHttpUrl(link.url);
-    return href ? [{ label: link.label, href }] : [];
-  });
   return (
     <li className="entry" data-completed={completed}>
       <div className="entry-line">
@@ -35,7 +32,7 @@ export function StoryEntryRow({
           <input
             type="checkbox"
             checked={completed}
-            onChange={onToggle}
+            onChange={() => onToggle(entry.id)}
             aria-label={`Complete ${entry.title}`}
           />
         </label>
@@ -43,7 +40,7 @@ export function StoryEntryRow({
           className="entry-summary"
           aria-expanded={expanded}
           aria-controls={expanded ? `detail-${entry.id}` : undefined}
-          onClick={onExpand}
+          onClick={() => onExpand(entry.id)}
         >
           <span className="entry-title" title={entry.title}>
             {compact && <small>#{entry.order} </small>}
@@ -62,17 +59,6 @@ export function StoryEntryRow({
             <AlertTriangle size={15} aria-label="Source conflict" />
           </span>
         )}
-        {compact && videoLinks?.[0] && (
-          <a
-            className="compact-action"
-            href={videoLinks[0].href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Watch video for ${entry.title}`}
-          >
-            <Play size={16} />
-          </a>
-        )}
       </div>
       {expanded && (
         <div className="entry-detail" id={`detail-${entry.id}`}>
@@ -88,13 +74,17 @@ export function StoryEntryRow({
               <strong>Source conflict</strong> · {entry.conflictSummary}
             </p>
           )}
-          {videoLinks?.map((link) => (
-            <a key={`${link.href}${link.label}`} href={link.href} target="_blank" rel="noreferrer">
-              {link.label} <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          ))}
+          {entry.videoLinks?.map((link) => {
+            const href = safeHttpUrl(link.url);
+            if (!href) return null;
+            return (
+              <a key={`${href}${link.label}`} href={href} target="_blank" rel="noreferrer">
+                {link.label} <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            );
+          })}
         </div>
       )}
     </li>
   );
-}
+});
