@@ -66,4 +66,4 @@ In GitHub, open **Settings > Pages > Build and deployment > Source** and select 
 This guide combines and reorganizes data from two sources:
 
 - The [Genshin Impact Story Guide](https://sites.google.com/view/genshin-impact-story-guide/home) Google Site
-- The *Genshin Story & Quest Order Guide* spreadsheet (kept out of this repo because of its 405 MB file size)
+- The [Genshin Story & Quest Order Guide](https://docs.google.com/spreadsheets/d/19KYfTSNpTNXCvwbcPeN3T9Cylc0AaOIqwNysmFqOmWY/edit?gid=0#gid=0) Google Sheet (the local `.xlsx` export is kept out of this repo because of its 405 MB file size)

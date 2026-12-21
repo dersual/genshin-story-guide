@@ -7,8 +7,9 @@ node_modules/
 dist/
 .vite/
 
-# Local extraction cache / raw scraped HTML
+# Local extraction cache / raw scraped HTML / scratch notes
 data-raw/
+.scratch/
 *.tmp
 
 # OS / editor noise
