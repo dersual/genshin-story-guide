@@ -9,7 +9,7 @@ It lists 344 quests and events across 6 major version cycles (`1.x` to `6.x`, ca
 ## Features
 
 - Filter entries by major version cycle (`1.x` to `6.x`), update (`1.0` to `6.7`), quest type, region, availability, importance, progress, or search text.
-- Switch between a compact single-line view and a detailed card view with badges, notes, conflict alerts, and YouTube links.
+- Switch between compact and detailed timeline rows. Open a quest title to read its notes, source conflicts, and video links.
 - Expand or collapse each version cycle and update section.
 - Check off completed quests. Progress saves in your browser's `localStorage` with no account or server.
 - Export and import progress as JSON. Imports merge with your current list by default, and replacing your list asks for confirmation first.
@@ -62,6 +62,8 @@ Every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deplo
 In GitHub, open **Settings > Pages > Build and deployment > Source** and select **GitHub Actions**.
 
 ## Data sources
+
+The field guide header shows Mondstadt in *Genshin Impact*. [Image source, Windows Central](https://www.windowscentral.com/gaming/genshin-impact-is-now-on-xbox-with-xbox-player-bonus-items).
 
 This guide combines and reorganizes data from two sources:
 

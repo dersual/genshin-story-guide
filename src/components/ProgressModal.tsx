@@ -99,18 +99,18 @@ export function ProgressModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="progress-modal-title"
     >
-      <div className="w-full max-w-lg rounded-2xl border border-slate-700/80 bg-slate-900 p-5 shadow-2xl">
+      <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#bbc7b6] bg-[#f4f1e5] p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id="progress-modal-title" className="text-lg font-semibold text-white">
+            <h2 id="progress-modal-title" className="text-lg font-semibold text-[#233e34]">
               Export / Import Progress
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-[#4c6054]">
               Your checkmarks stay in this browser. Export a JSON file to back up or move devices.
             </p>
           </div>
@@ -118,7 +118,7 @@ export function ProgressModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1 text-[#4c6054] hover:bg-[#e7ecde] hover:text-[#233e34]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -128,7 +128,7 @@ export function ProgressModal({
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-sm font-medium text-amber-100 transition hover:bg-amber-500/25"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-sm font-medium text-[#255c4a] transition hover:bg-amber-500/25"
           >
             <Download className="h-4 w-4" />
             Export JSON ({completedIds.size})
@@ -137,7 +137,7 @@ export function ProgressModal({
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-slate-500"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#bbc7b6] bg-[#fffcf2] px-4 py-2.5 text-sm font-medium text-[#233e34] transition hover:border-slate-500"
           >
             <Upload className="h-4 w-4" />
             Choose JSON File
@@ -152,36 +152,36 @@ export function ProgressModal({
         </div>
 
         {error && (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-950/40 p-3 text-xs text-rose-200">
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-50 p-3 text-xs text-rose-900">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-3 text-xs text-emerald-200">
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-500/40 bg-emerald-50 p-3 text-xs text-emerald-900">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {pending && (
-          <div className="mt-4 space-y-3 rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-xs">
-            <div className="space-y-1 text-slate-300">
+          <div className="mt-4 space-y-3 rounded-xl border border-[#bbc7b6] bg-[#fffcf2] p-4 text-xs">
+            <div className="space-y-1 text-[#354c40]">
               <p>
-                Found <strong className="text-white">{pending.validIds.length}</strong> valid
+                Found <strong className="text-[#233e34]">{pending.validIds.length}</strong> valid
                 completed entries (exported {pending.exportedAt.slice(0, 10)}).
               </p>
               {pending.duplicateCount > 0 && (
-                <p className="text-slate-400">Duplicates ignored: {pending.duplicateCount}</p>
+                <p className="text-[#4c6054]">Duplicates ignored: {pending.duplicateCount}</p>
               )}
               {pending.unknownIds.length > 0 && (
-                <p className="text-amber-300">Unknown IDs skipped: {pending.unknownIds.length}</p>
+                <p className="text-[#255c4a]">Unknown IDs skipped: {pending.unknownIds.length}</p>
               )}
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-800 p-2 hover:border-slate-600">
+              <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#bbc7b6] p-2 hover:border-slate-600">
                 <input
                   type="radio"
                   name="import-mode"
@@ -192,12 +192,12 @@ export function ProgressModal({
                   }}
                 />
                 <span>
-                  <strong className="text-slate-100">Merge (default)</strong> — keep your current{" "}
+                  <strong className="text-[#233e34]">Merge (default)</strong> — keep your current{" "}
                   {completedIds.size} checkmarks and add imported ones.
                 </span>
               </label>
 
-              <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-800 p-2 hover:border-slate-600">
+              <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#bbc7b6] p-2 hover:border-slate-600">
                 <input
                   type="radio"
                   name="import-mode"
@@ -208,7 +208,7 @@ export function ProgressModal({
                   }}
                 />
                 <span>
-                  <strong className="text-slate-100">Replace</strong> — clear your current{" "}
+                  <strong className="text-[#233e34]">Replace</strong> — clear your current{" "}
                   {completedIds.size} checkmarks and use only this file.
                 </span>
               </label>
@@ -221,7 +221,7 @@ export function ProgressModal({
                   setPending(null);
                   setConfirmReplace(false);
                 }}
-                className="rounded-lg border border-slate-700 px-3 py-1.5 text-slate-300 hover:text-white"
+                className="rounded-lg border border-[#bbc7b6] px-3 py-1.5 text-[#354c40] hover:text-[#233e34]"
               >
                 Cancel
               </button>
@@ -230,7 +230,7 @@ export function ProgressModal({
                 onClick={handleConfirmApply}
                 className={`rounded-lg px-3 py-1.5 font-medium transition ${
                   mode === "replace" && confirmReplace
-                    ? "bg-rose-500 text-white hover:bg-rose-400"
+                    ? "bg-rose-500 text-[#233e34] hover:bg-rose-400"
                     : "bg-amber-400 text-slate-950 hover:bg-amber-300"
                 }`}
               >

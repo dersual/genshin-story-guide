@@ -1,13 +1,5 @@
-import { useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  ChevronDown,
-  ChevronRight,
-  ChevronsDownUp,
-  ChevronsUpDown,
-  Download,
-  Sparkles,
-} from "lucide-react";
+﻿import { useMemo, useState, useEffect, type ReactNode } from "react";
+import { AlertTriangle, ChevronDown, Compass, ArrowUp } from "lucide-react";
 import metadataJson from "./data/metadata.json";
 import entriesJson from "./data/story-entries.json";
 import type { Metadata, StoryEntry } from "./types/story";
@@ -33,6 +25,82 @@ const metadata = metadataJson as Metadata;
 const allEntries = entriesJson as StoryEntry[];
 const validEntryIds = new Set(allEntries.map((e) => e.id));
 
+function ToggleButton({
+  open,
+  onClick,
+  children,
+}: {
+  open: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button className="section-toggle" aria-expanded={open} onClick={onClick}>
+      {children}
+      <ChevronDown size={17} aria-hidden="true" />
+    </button>
+  );
+}
+
+function toggleInSet(previous: Set<string>, key: string) {
+  const next = new Set(previous);
+  if (next.has(key)) next.delete(key);
+  else next.add(key);
+  return next;
+}
+
+function BulkToggle({
+  label,
+  ids,
+  collapsed,
+  onChange,
+}: {
+  label: "Eras" | "Updates";
+  ids: string[];
+  collapsed: Set<string>;
+  onChange: (next: Set<string>) => void;
+}) {
+  const expand = ids.every((id) => collapsed.has(id));
+  function toggle() {
+    const next = new Set(collapsed);
+    for (const id of ids) {
+      if (expand) next.delete(id);
+      else next.add(id);
+    }
+    onChange(next);
+  }
+  return (
+    <button type="button" aria-controls="timeline-start" disabled={!ids.length} onClick={toggle}>
+      {expand ? "Expand" : "Collapse"} {label}
+    </button>
+  );
+}
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const header = document.getElementById("field-guide-top");
+    if (!header) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(!entry?.isIntersecting));
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+  if (!visible) return null;
+  return (
+    <button
+      className="back-to-top"
+      type="button"
+      aria-label="Back to top"
+      onClick={() => {
+        document.getElementById("field-guide-top")?.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }}
+    >
+      <ArrowUp size={17} aria-hidden="true" /> Top
+    </button>
+  );
+}
+
 export function App() {
   const [initialLoad] = useState(() => loadProgress(validEntryIds));
   const [completedIds, setCompletedIds] = useState<Set<string>>(initialLoad.completedIds);
@@ -46,6 +114,7 @@ export function App() {
   const [collapsedEras, setCollapsedEras] = useState<Set<string>>(() => new Set());
   const [collapsedUpdates, setCollapsedUpdates] = useState<Set<string>>(() => new Set());
 
+  const [expandedEntries, setExpandedEntries] = useState(new Set<string>());
   const activeFilters = hasActiveFilters(filters);
 
   const filteredEntries = useMemo(
@@ -57,9 +126,6 @@ export function App() {
     () => groupEntriesByEraAndUpdate(filteredEntries, metadata, activeFilters),
     [filteredEntries, activeFilters],
   );
-
-  const overallPercent =
-    allEntries.length > 0 ? Math.round((completedIds.size / allEntries.length) * 100) : 0;
 
   function persist(next: Set<string>) {
     if (corruptRawPresent) {
@@ -102,120 +168,199 @@ export function App() {
     saveProgress(completedIds);
   }
 
-  function toggleEra(eraId: string) {
-    setCollapsedEras((prev) => {
-      const next = new Set(prev);
-      if (next.has(eraId)) next.delete(eraId);
-      else next.add(eraId);
-      return next;
-    });
-  }
-
-  function toggleUpdate(updateId: string) {
-    setCollapsedUpdates((prev) => {
-      const next = new Set(prev);
-      if (next.has(updateId)) next.delete(updateId);
-      else next.add(updateId);
-      return next;
-    });
-  }
-
-  function handleExpandAll() {
+  function updateFilters(next: FilterState) {
+    setFilters(next);
     setCollapsedEras(new Set());
     setCollapsedUpdates(new Set());
   }
 
-  function handleCollapseAllUpdates() {
-    setCollapsedUpdates(new Set(metadata.updates.map((u) => u.id)));
+  function jump(id: string, era: string) {
+    if (collapsedEras.has(era)) setCollapsedEras((previous) => toggleInSet(previous, era));
+    requestAnimationFrame(() => {
+      const heading = document.getElementById(id);
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: "start" });
+    });
   }
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/40 bg-amber-500/15 text-amber-300">
-              <Sparkles className="h-4.5 w-4.5" />
-            </div>
-            <div>
-              <h1 className="text-base font-semibold leading-tight text-white sm:text-lg">
-                Genshin Story Guide
-              </h1>
-              <p className="text-xs text-slate-400">
-                Version 1.0 → 6.7 / Luna VIII (End of Nod-Krai)
+  const progress = (
+    <div className="progress">
+      <progress value={completedIds.size} max={allEntries.length} aria-label="Overall completion" />
+      <span>
+        {completedIds.size}/{allEntries.length} done
+      </span>
+    </div>
+  );
+  const filtersPanel = (
+    <FilterBar
+      filters={filters}
+      onChange={updateFilters}
+      count={filteredEntries.length}
+      metadata={metadata}
+    />
+  );
+  const visibleUpdateIds = eraGroups
+    .filter(({ era }) => !collapsedEras.has(era.id))
+    .flatMap(({ updates }) => updates.map(({ update }) => update.id));
+  const navigation = (
+    <nav className="era-navigation" aria-label="Jump to Era">
+      {eraGroups.map(({ era }) => (
+        <div className="era-nav-item" data-era={era.order} key={era.id}>
+          <button className="era-link" onClick={() => jump("era-" + era.id, era.id)}>
+            <span className="era-version">{era.id}</span>
+            <span>{era.label.split(" — ")[1]?.split(" (")[0] ?? era.regionSummary}</span>
+          </button>
+        </div>
+      ))}
+    </nav>
+  );
+  const sectionActions = eraGroups.length > 0 && (
+    <div className="section-actions">
+      <BulkToggle
+        label="Eras"
+        ids={eraGroups.map(({ era }) => era.id)}
+        collapsed={collapsedEras}
+        onChange={setCollapsedEras}
+      />
+      <BulkToggle
+        label="Updates"
+        ids={visibleUpdateIds}
+        collapsed={collapsedUpdates}
+        onChange={setCollapsedUpdates}
+      />
+    </div>
+  );
+  const timeline = eraGroups.length ? (
+    <div className="timeline">
+      {eraGroups.map(({ era, updates, totalCount }) => {
+        const open = !collapsedEras.has(era.id);
+        const done = updates.reduce(
+          (count, update) =>
+            count + update.entries.filter((entry) => completedIds.has(entry.id)).length,
+          0,
+        );
+        return (
+          <section
+            className="era"
+            id={`era-${era.id}`}
+            key={era.id}
+            tabIndex={-1}
+            data-era={era.order}
+          >
+            <h2 className="era-heading">
+              <ToggleButton
+                open={open}
+                onClick={() => setCollapsedEras((previous) => toggleInSet(previous, era.id))}
+              >
+                <span className="era-heading-title">
+                  <span className="era-heading-version">{era.id}</span>{" "}
+                  {era.label.split(" — ")[1] ?? era.regionSummary}
+                </span>
+                <span className="section-count">
+                  {done}/{totalCount} done
+                </span>
+              </ToggleButton>
+            </h2>
+            {open && era.id === "6.x" && (
+              <p className="rating-note">
+                Nod-Krai Importance ratings marked “Proposed” are inferred from the story guide.
               </p>
-            </div>
-          </div>
+            )}
+            {open &&
+              updates.map(({ update, entries: updateEntries }) => {
+                const updateOpen = !collapsedUpdates.has(update.id);
+                return (
+                  <section
+                    className="update"
+                    key={update.id}
+                    id={`update-${update.id}`}
+                    tabIndex={-1}
+                  >
+                    <h3 className="update-heading">
+                      <ToggleButton
+                        open={updateOpen}
+                        onClick={() =>
+                          setCollapsedUpdates((previous) => toggleInSet(previous, update.id))
+                        }
+                      >
+                        <span>
+                          Update {update.label}
+                          {update.chapterRef && <small>{update.chapterRef}</small>}
+                        </span>
+                        <span className="section-count">
+                          {updateEntries.filter((entry) => completedIds.has(entry.id)).length}/
+                          {updateEntries.length} done
+                        </span>
+                      </ToggleButton>
+                    </h3>
+                    {updateOpen && (
+                      <ul className="entries">
+                        {updateEntries.map((entry) => (
+                          <StoryEntryRow
+                            key={entry.id}
+                            compact={compact}
+                            entry={entry}
+                            completed={completedIds.has(entry.id)}
+                            expanded={expandedEntries.has(entry.id)}
+                            onToggle={() => handleToggleEntry(entry.id)}
+                            onExpand={() =>
+                              setExpandedEntries((previous) => toggleInSet(previous, entry.id))
+                            }
+                          />
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                );
+              })}
+          </section>
+        );
+      })}
+    </div>
+  ) : (
+    <div className="empty">
+      <h2>No matching Story Entries</h2>
+      <button onClick={() => updateFilters(EMPTY_FILTERS)}>Clear filters</button>
+    </div>
+  );
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="hidden items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs sm:flex">
-              <span className="text-slate-400">Progress</span>
-              <div className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-800">
-                <div
-                  className="h-full rounded-full bg-emerald-400 transition-all"
-                  style={{ width: `${overallPercent}%` }}
-                />
-              </div>
-              <strong className="text-emerald-300">
-                {completedIds.size}/{allEntries.length}
-              </strong>
-            </div>
-
-            {/* Clear segmented density toggle showing current mode unambiguously */}
-            <div
-              role="group"
-              aria-label="View density"
-              className="inline-flex rounded-xl border border-slate-700/80 bg-slate-900 p-0.5 text-xs font-medium"
-            >
-              <button
-                type="button"
-                aria-pressed={compact}
-                onClick={() => setCompact(true)}
-                className={`rounded-lg px-2.5 py-1.5 transition ${
-                  compact ? "bg-slate-700 text-white" : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                Compact
-              </button>
-              <button
-                type="button"
-                aria-pressed={!compact}
-                onClick={() => setCompact(false)}
-                className={`rounded-lg px-2.5 py-1.5 transition ${
-                  !compact ? "bg-slate-700 text-white" : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                Detailed
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-xs font-medium text-amber-100 transition hover:bg-amber-500/25"
-            >
-              <Download className="h-3.5 w-3.5" />
-              Backup
+  return (
+    <div className={"field-guide" + (compact ? " compact" : "")}>
+      <a className="skip-link" href="#timeline-start">
+        Skip to timeline
+      </a>{" "}
+      <header className="field-header" id="field-guide-top" tabIndex={-1}>
+        <div className="shell field-header-inner">
+          <Compass size={34} aria-hidden="true" />
+          <h1>Genshin Story Guide</h1>
+          <p>Follow the story from Mondstadt to Nod-Krai.</p>
+          {progress}
+          <div className="guide-tools" role="group" aria-label="Guide controls">
+            <button aria-pressed={compact} onClick={() => setCompact(true)}>
+              Compact
             </button>
+            <button aria-pressed={!compact} onClick={() => setCompact(false)}>
+              Detailed
+            </button>
+            <button onClick={() => setModalOpen(true)}>Backup</button>
           </div>
         </div>
       </header>
-
-      <main className="mx-auto max-w-6xl space-y-5 px-4 py-5 sm:px-6">
+      <main className="shell field-main">
         {storageWarning && (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/40 bg-amber-950/40 px-4 py-3 text-xs text-amber-100"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/40 bg-amber-50 px-4 py-3 text-xs text-amber-950"
           >
             <div className="flex items-start gap-2">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" />
               <span>{storageWarning}</span>
             </div>
             {corruptRawPresent && (
               <button
                 type="button"
                 onClick={handleClearCorrupt}
-                className="shrink-0 rounded-lg border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 font-medium text-amber-100 hover:bg-amber-500/30"
+                className="shrink-0 rounded-lg border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 font-medium text-amber-100 hover:bg-amber-200"
               >
                 Clear raw data & save current
               </button>
@@ -223,184 +368,19 @@ export function App() {
           </div>
         )}
 
-        <FilterBar
-          metadata={metadata}
-          filters={filters}
-          onChange={setFilters}
-          matchedCount={filteredEntries.length}
-          totalCount={allEntries.length}
-        />
-
-        {/* Quick jump nav + Collapse/Expand all toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <nav aria-label="Jump to Era" className="flex flex-wrap gap-1.5">
-            {eraGroups.map((eg) => (
-              <a
-                key={eg.era.id}
-                href={`#era-${eg.era.id}`}
-                className="rounded-lg border border-slate-800 bg-slate-900/60 px-2.5 py-1 text-xs text-slate-300 transition hover:border-indigo-400/50 hover:text-white"
-              >
-                {eg.era.id} <span className="text-slate-500">({eg.totalCount})</span>
-              </a>
-            ))}
-          </nav>
-
-          {eraGroups.length > 0 && (
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleExpandAll}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/60 px-2 py-1 text-[11px] text-slate-400 hover:border-slate-700 hover:text-slate-200"
-              >
-                <ChevronsUpDown className="h-3 w-3" />
-                Expand all
-              </button>
-              <button
-                type="button"
-                onClick={handleCollapseAllUpdates}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/60 px-2 py-1 text-[11px] text-slate-400 hover:border-slate-700 hover:text-slate-200"
-              >
-                <ChevronsDownUp className="h-3 w-3" />
-                Collapse updates
-              </button>
-            </div>
-          )}
+        {navigation}
+        {filtersPanel}
+        {sectionActions}
+        <div id="timeline-start" tabIndex={-1}>
+          {timeline}
         </div>
-
-        {eraGroups.length === 0 ? (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-10 text-center">
-            <p className="text-sm text-slate-300">No Story Entries match the current filters.</p>
-            <button
-              type="button"
-              onClick={() => setFilters(EMPTY_FILTERS)}
-              className="mt-3 rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2 text-xs font-medium text-amber-100 hover:bg-amber-500/25"
-            >
-              Reset filters
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-6">
-            {eraGroups.map((eraGroup) => {
-              const eraCollapsed = collapsedEras.has(eraGroup.era.id);
-              const doneInEra = eraGroup.updates.reduce(
-                (sum, ug) => sum + ug.entries.filter((e) => completedIds.has(e.id)).length,
-                0,
-              );
-
-              return (
-                <section
-                  key={eraGroup.era.id}
-                  id={`era-${eraGroup.era.id}`}
-                  className="scroll-mt-24 space-y-3"
-                >
-                  <button
-                    type="button"
-                    aria-expanded={!eraCollapsed}
-                    onClick={() => toggleEra(eraGroup.era.id)}
-                    className="flex w-full items-center justify-between gap-2 border-b border-slate-800 pb-2 text-left transition hover:border-slate-700"
-                  >
-                    <div className="flex items-center gap-2">
-                      {eraCollapsed ? (
-                        <ChevronRight className="h-5 w-5 text-slate-400" />
-                      ) : (
-                        <ChevronDown className="h-5 w-5 text-slate-400" />
-                      )}
-                      <h2 className="text-lg font-bold tracking-tight text-white sm:text-xl">
-                        {eraGroup.era.label}
-                      </h2>
-                    </div>
-                    <span className="text-xs text-slate-400">
-                      {doneInEra}/{eraGroup.totalCount} done
-                    </span>
-                  </button>
-
-                  {!eraCollapsed && (
-                    <>
-                      {eraGroup.era.id === "6.x" && (
-                        <p className="text-xs text-indigo-200/80">
-                          Nod-Krai Importance badges marked{" "}
-                          <span className="rounded bg-indigo-950/80 px-1 py-0.5 text-[10px] font-semibold uppercase text-indigo-200">
-                            Proposed
-                          </span>{" "}
-                          are inferred (no spreadsheet colors for 6.x) and tracked in{" "}
-                          <code>docs/source-conflicts.md</code>.
-                        </p>
-                      )}
-
-                      <div className="space-y-2.5">
-                        {eraGroup.updates.map((ug) => {
-                          const isCollapsed = collapsedUpdates.has(ug.update.id);
-                          const doneInUpdate = ug.entries.filter((e) =>
-                            completedIds.has(e.id),
-                          ).length;
-
-                          return (
-                            <div
-                              key={ug.update.id}
-                              className="rounded-2xl border border-slate-800/80 bg-slate-900/35"
-                            >
-                              <button
-                                type="button"
-                                aria-expanded={!isCollapsed}
-                                onClick={() => toggleUpdate(ug.update.id)}
-                                className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition hover:bg-slate-900/70"
-                              >
-                                <div className="flex items-center gap-2">
-                                  {isCollapsed ? (
-                                    <ChevronRight className="h-4 w-4 text-slate-400" />
-                                  ) : (
-                                    <ChevronDown className="h-4 w-4 text-slate-400" />
-                                  )}
-                                  <h3 className="text-sm font-semibold text-slate-100">
-                                    Update {ug.update.label}
-                                  </h3>
-                                  {ug.update.chapterRef && (
-                                    <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">
-                                      {ug.update.chapterRef}
-                                    </span>
-                                  )}
-                                </div>
-                                <span className="text-xs text-slate-400">
-                                  {doneInUpdate}/{ug.entries.length} done
-                                </span>
-                              </button>
-
-                              {!isCollapsed && (
-                                <div
-                                  className={`border-t border-slate-800/70 ${
-                                    compact ? "space-y-1 p-2" : "space-y-2 p-3"
-                                  }`}
-                                >
-                                  {ug.entries.map((entry) => (
-                                    <StoryEntryRow
-                                      key={entry.id}
-                                      entry={entry}
-                                      completed={completedIds.has(entry.id)}
-                                      compact={compact}
-                                      onToggle={handleToggleEntry}
-                                    />
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </>
-                  )}
-                </section>
-              );
-            })}
-          </div>
-        )}
-
         <footer className="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
           Community story order compiled from the Genshin Impact Story Guide (1.0 – 6.7 / Luna
           VIII). Conflicts and proposed Nod-Krai ratings are tracked in{" "}
           <code>docs/source-conflicts.md</code>.
         </footer>
       </main>
-
+      <BackToTop />{" "}
       <ProgressModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
