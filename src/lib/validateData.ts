@@ -91,7 +91,11 @@ export function validateMetadata(raw: unknown): {
   const updateLabels = new Map<string, { era: string; label: string }>();
 
   if (!isPlainObject(raw)) {
-    return { errors: ["metadata: root must be a plain object"], eraIds, updateLabels };
+    return {
+      errors: ["metadata: root must be a plain object"],
+      eraIds,
+      updateLabels,
+    };
   }
   if (raw.schemaVersion !== 1) {
     errors.push(`metadata.schemaVersion: expected 1, got ${String(raw.schemaVersion)}`);
@@ -216,10 +220,14 @@ export function validateDataset(
         errors.push(`${prefix}.update: "${update}" not in metadata.updates`);
       } else {
         if (meta.era !== era) {
-          errors.push(`${prefix}: update "${update}" belongs to era "${meta.era}", got "${String(era)}"`);
+          errors.push(
+            `${prefix}: update "${update}" belongs to era "${meta.era}", got "${String(era)}"`,
+          );
         }
         if (meta.label !== updateLabel) {
-          errors.push(`${prefix}.updateLabel: expected "${meta.label}", got "${String(updateLabel)}"`);
+          errors.push(
+            `${prefix}.updateLabel: expected "${meta.label}", got "${String(updateLabel)}"`,
+          );
         }
       }
     }
@@ -239,7 +247,10 @@ export function validateDataset(
     if (typeof item.importance !== "string" || !IMPORTANCES.has(item.importance)) {
       errors.push(`${prefix}.importance: invalid value "${String(item.importance)}"`);
     }
-    if (typeof item.importanceSource !== "string" || !IMPORTANCE_SOURCES.has(item.importanceSource)) {
+    if (
+      typeof item.importanceSource !== "string" ||
+      !IMPORTANCE_SOURCES.has(item.importanceSource)
+    ) {
       errors.push(`${prefix}.importanceSource: invalid value "${String(item.importanceSource)}"`);
     }
 
@@ -279,7 +290,9 @@ export function validateDataset(
             errors.push(`${prefix}.videoLinks[${vIdx}].label: must be a trimmed non-empty string`);
           }
           if (typeof vl.url !== "string" || safeHttpUrl(vl.url) === null) {
-            errors.push(`${prefix}.videoLinks[${vIdx}].url: invalid http(s) URL "${String(vl.url)}"`);
+            errors.push(
+              `${prefix}.videoLinks[${vIdx}].url: invalid http(s) URL "${String(vl.url)}"`,
+            );
           } else if (seenUrls.has(vl.url)) {
             errors.push(`${prefix}.videoLinks[${vIdx}].url: duplicate URL "${vl.url}"`);
           } else {
@@ -300,12 +313,18 @@ export function validateDataset(
       errors.push("overrides: root must be a plain object");
     } else {
       const { idAliases, entries: ovEntries, pairingOverrides } = rawOverrides;
-      if (!isPlainObject(idAliases) || !isPlainObject(ovEntries) || !isPlainObject(pairingOverrides)) {
+      if (
+        !isPlainObject(idAliases) ||
+        !isPlainObject(ovEntries) ||
+        !isPlainObject(pairingOverrides)
+      ) {
         errors.push("overrides: idAliases, entries, and pairingOverrides must be plain objects");
       } else {
         for (const [oldId, newId] of Object.entries(idAliases)) {
           if (typeof newId !== "string" || !entryIds.has(newId)) {
-            errors.push(`overrides.idAliases["${oldId}"]: target "${String(newId)}" not found in entries`);
+            errors.push(
+              `overrides.idAliases["${oldId}"]: target "${String(newId)}" not found in entries`,
+            );
           }
         }
         for (const [key, patch] of Object.entries(ovEntries)) {
@@ -317,7 +336,9 @@ export function validateDataset(
         }
         for (const [siteKey, xlsxKey] of Object.entries(pairingOverrides)) {
           if (!isNonEmptyString(xlsxKey)) {
-            errors.push(`overrides.pairingOverrides["${siteKey}"]: value must be a non-empty string`);
+            errors.push(
+              `overrides.pairingOverrides["${siteKey}"]: value must be a non-empty string`,
+            );
           }
         }
       }

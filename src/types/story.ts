@@ -1,19 +1,9 @@
 export type QuestType = "archon" | "story" | "hangout" | "world" | "event";
 
 export type Availability =
-  | "permanent"
-  | "limited-event"
-  | "time-gated"
-  | "integrated-in-aq"
-  | "missable";
+  "permanent" | "limited-event" | "time-gated" | "integrated-in-aq" | "missable";
 
-export type Importance =
-  | "core"
-  | "very-important"
-  | "important"
-  | "medium"
-  | "low"
-  | "filler";
+export type Importance = "core" | "very-important" | "important" | "medium" | "low" | "filler";
 
 export type ImportanceSource = "spreadsheet" | "inferred";
 

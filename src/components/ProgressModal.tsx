@@ -35,7 +35,9 @@ export function ProgressModal({
 
   function handleDownload() {
     const payload = buildProgressExport(completedIds);
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json",
+    });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -56,7 +58,9 @@ export function ProgressModal({
     const file = event.target.files?.[0];
     if (!file) return;
     if (file.size > MAX_IMPORT_BYTES) {
-      setError(`File is too large (${(file.size / 1024 / 1024).toFixed(2)} MB). Max allowed is 1 MB.`);
+      setError(
+        `File is too large (${(file.size / 1024 / 1024).toFixed(2)} MB). Max allowed is 1 MB.`,
+      );
       event.target.value = "";
       return;
     }
@@ -169,14 +173,10 @@ export function ProgressModal({
                 completed entries (exported {pending.exportedAt.slice(0, 10)}).
               </p>
               {pending.duplicateCount > 0 && (
-                <p className="text-slate-400">
-                  Duplicates ignored: {pending.duplicateCount}
-                </p>
+                <p className="text-slate-400">Duplicates ignored: {pending.duplicateCount}</p>
               )}
               {pending.unknownIds.length > 0 && (
-                <p className="text-amber-300">
-                  Unknown IDs skipped: {pending.unknownIds.length}
-                </p>
+                <p className="text-amber-300">Unknown IDs skipped: {pending.unknownIds.length}</p>
               )}
             </div>
 

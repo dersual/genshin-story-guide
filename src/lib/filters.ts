@@ -67,9 +67,7 @@ export function selectEras(
     return { ...current, eras: [] };
   }
   const eraSet = new Set(nextEras);
-  const validUpdates = new Set(
-    metadata.updates.filter((u) => eraSet.has(u.era)).map((u) => u.id),
-  );
+  const validUpdates = new Set(metadata.updates.filter((u) => eraSet.has(u.era)).map((u) => u.id));
   return {
     ...current,
     eras: nextEras,

@@ -38,7 +38,10 @@ function isValidIsoTimestamp(value: unknown): value is string {
   return Number.isFinite(Date.parse(value));
 }
 
-function resolveStorage(explicit?: Storage | null): { storage: Storage | null; error: boolean } {
+function resolveStorage(explicit?: Storage | null): {
+  storage: Storage | null;
+  error: boolean;
+} {
   if (explicit !== undefined) {
     return { storage: explicit, error: false };
   }
@@ -150,13 +153,19 @@ export function saveProgress(
 export function clearCorruptProgress(explicitStorage?: Storage | null): SaveProgressResult {
   const { storage, error } = resolveStorage(explicitStorage);
   if (error || !storage) {
-    return { ok: false, warning: "Could not access browser storage to clear saved data." };
+    return {
+      ok: false,
+      warning: "Could not access browser storage to clear saved data.",
+    };
   }
   try {
     storage.removeItem(STORAGE_KEY);
     return { ok: true, warning: null };
   } catch {
-    return { ok: false, warning: "Could not clear saved data from browser storage." };
+    return {
+      ok: false,
+      warning: "Could not clear saved data from browser storage.",
+    };
   }
 }
 
@@ -196,13 +205,22 @@ export function parseProgressImport(
     };
   }
   if (!isValidIsoTimestamp(parsed.exportedAt)) {
-    return { ok: false, error: "Import must include a valid ISO-8601 exportedAt timestamp." };
+    return {
+      ok: false,
+      error: "Import must include a valid ISO-8601 exportedAt timestamp.",
+    };
   }
   if (!Array.isArray(parsed.completedIds)) {
-    return { ok: false, error: "Import completedIds must be an array of strings." };
+    return {
+      ok: false,
+      error: "Import completedIds must be an array of strings.",
+    };
   }
   if (parsed.completedIds.length > MAX_IMPORT_IDS) {
-    return { ok: false, error: `Import contains too many entries (max ${MAX_IMPORT_IDS}).` };
+    return {
+      ok: false,
+      error: `Import contains too many entries (max ${MAX_IMPORT_IDS}).`,
+    };
   }
 
   const seen = new Set<string>();
@@ -212,7 +230,10 @@ export function parseProgressImport(
 
   for (const item of parsed.completedIds) {
     if (typeof item !== "string") {
-      return { ok: false, error: "Every item in completedIds must be a string." };
+      return {
+        ok: false,
+        error: "Every item in completedIds must be a string.",
+      };
     }
     if (seen.has(item)) {
       duplicateCount += 1;

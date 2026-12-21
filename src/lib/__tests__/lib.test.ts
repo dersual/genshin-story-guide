@@ -26,7 +26,12 @@ const sampleMeta: Metadata = {
   schemaVersion: 1,
   cutoffUpdate: "6.7",
   eras: [
-    { id: "1.x", label: "1.x — Mondstadt", order: 1, regionSummary: "Mondstadt" },
+    {
+      id: "1.x",
+      label: "1.x — Mondstadt",
+      order: 1,
+      regionSummary: "Mondstadt",
+    },
     { id: "6.x", label: "6.x — Nod-Krai", order: 2, regionSummary: "Nod-Krai" },
   ],
   updates: [
@@ -64,7 +69,13 @@ const sampleEntries: StoryEntry[] = [
     importance: "important",
     importanceSource: "spreadsheet",
     notes: "Scaramouche introduction",
-    videoLinks: [{ label: "Aether", pov: "aether", url: "https://www.youtube.com/watch?v=abc" }],
+    videoLinks: [
+      {
+        label: "Aether",
+        pov: "aether",
+        url: "https://www.youtube.com/watch?v=abc",
+      },
+    ],
     sources: ["xlsx", "google-site"],
   },
   {
@@ -122,7 +133,9 @@ describe("validateDataset", () => {
   it("accepts valid metadata, entries, and overrides", () => {
     const res = validateDataset(sampleMeta, sampleEntries, {
       idAliases: {},
-      entries: { "nod-krai-hangout-selenic-part-1": { importance: "very-important" } },
+      entries: {
+        "nod-krai-hangout-selenic-part-1": { importance: "very-important" },
+      },
       pairingOverrides: { "site key": "xlsx key" },
     });
     expect(res.valid).toBe(true);
@@ -146,7 +159,12 @@ describe("validateDataset", () => {
           { label: "B", url: "https://example.com" },
         ],
       },
-      { ...sampleEntries[2]!, order: 3, region: "snezhnaya", updateLabel: "WRONG" },
+      {
+        ...sampleEntries[2]!,
+        order: 3,
+        region: "snezhnaya",
+        updateLabel: "WRONG",
+      },
     ];
     const res = validateDataset(badMeta, badEntries, {
       idAliases: { old: "missing-id" },
@@ -172,14 +190,21 @@ describe("filters", () => {
     expect(
       filterEntries(
         sampleEntries,
-        { ...EMPTY_FILTERS, types: ["archon", "hangout"], eras: ["1.x", "6.x"] },
+        {
+          ...EMPTY_FILTERS,
+          types: ["archon", "hangout"],
+          eras: ["1.x", "6.x"],
+        },
         completed,
       ).map((e) => e.id),
     ).toEqual(["mondstadt-archon-act-1", "nod-krai-hangout-selenic-part-1"]);
 
     expect(
-      filterEntries(sampleEntries, { ...EMPTY_FILTERS, availabilities: ["time-gated"] }, completed)
-        .map((e) => e.id),
+      filterEntries(
+        sampleEntries,
+        { ...EMPTY_FILTERS, availabilities: ["time-gated"] },
+        completed,
+      ).map((e) => e.id),
     ).toEqual(["nod-krai-hangout-selenic-part-1"]);
 
     expect(
@@ -200,10 +225,22 @@ describe("filters", () => {
   });
 
   it("searches across title, character, notes, placementNote, subtype, and updateLabel", () => {
-    for (const q of ["outlander", "columbina", "scaramouche", "before continuing", "selenic", "luna viii"]) {
-      expect(filterEntries(sampleEntries, { ...EMPTY_FILTERS, search: q }, new Set()).length, q).toBe(1);
+    for (const q of [
+      "outlander",
+      "columbina",
+      "scaramouche",
+      "before continuing",
+      "selenic",
+      "luna viii",
+    ]) {
+      expect(
+        filterEntries(sampleEntries, { ...EMPTY_FILTERS, search: q }, new Set()).length,
+        q,
+      ).toBe(1);
     }
-    expect(filterEntries(sampleEntries, { ...EMPTY_FILTERS, search: "zzzz-no-match" }, new Set())).toEqual([]);
+    expect(
+      filterEntries(sampleEntries, { ...EMPTY_FILTERS, search: "zzzz-no-match" }, new Set()),
+    ).toEqual([]);
   });
 
   it("syncs Eras and Updates cleanly and hides empty Updates when filtering", () => {
@@ -241,11 +278,19 @@ describe("progress", () => {
 
     const throwingStorage: Storage = {
       length: 0,
-      clear: () => { throw new DOMException("blocked", "SecurityError"); },
-      getItem: () => { throw new DOMException("blocked", "SecurityError"); },
+      clear: () => {
+        throw new DOMException("blocked", "SecurityError");
+      },
+      getItem: () => {
+        throw new DOMException("blocked", "SecurityError");
+      },
       key: () => null,
-      removeItem: () => { throw new DOMException("blocked", "SecurityError"); },
-      setItem: () => { throw new DOMException("full", "QuotaExceededError"); },
+      removeItem: () => {
+        throw new DOMException("blocked", "SecurityError");
+      },
+      setItem: () => {
+        throw new DOMException("full", "QuotaExceededError");
+      },
     };
     expect(loadProgress(validIds, throwingStorage).warning).toContain("Could not read");
     expect(saveProgress(new Set(), throwingStorage).ok).toBe(false);
@@ -255,19 +300,31 @@ describe("progress", () => {
     expect(parseProgressImport("[]", validIds).ok).toBe(false);
     expect(
       parseProgressImport(
-        JSON.stringify({ schemaVersion: 2, exportedAt: "2026-01-01T00:00:00Z", completedIds: [] }),
+        JSON.stringify({
+          schemaVersion: 2,
+          exportedAt: "2026-01-01T00:00:00Z",
+          completedIds: [],
+        }),
         validIds,
       ).ok,
     ).toBe(false);
     expect(
       parseProgressImport(
-        JSON.stringify({ schemaVersion: 1, exportedAt: "not-a-date", completedIds: [] }),
+        JSON.stringify({
+          schemaVersion: 1,
+          exportedAt: "not-a-date",
+          completedIds: [],
+        }),
         validIds,
       ).ok,
     ).toBe(false);
     expect(
       parseProgressImport(
-        JSON.stringify({ schemaVersion: 1, exportedAt: "2026-01-01T00:00:00Z", completedIds: [123] }),
+        JSON.stringify({
+          schemaVersion: 1,
+          exportedAt: "2026-01-01T00:00:00Z",
+          completedIds: [123],
+        }),
         validIds,
       ).ok,
     ).toBe(false);
@@ -303,7 +360,11 @@ describe("progress", () => {
       expect(parsed.unknownIds).toEqual(["__proto__", "constructor", "unknown-quest"]);
       expect(
         Array.from(
-          applyProgressImport(new Set(["mondstadt-event-unreconciled-stars"]), parsed.validIds, "merge"),
+          applyProgressImport(
+            new Set(["mondstadt-event-unreconciled-stars"]),
+            parsed.validIds,
+            "merge",
+          ),
         ).sort(),
       ).toEqual(["mondstadt-archon-act-1", "mondstadt-event-unreconciled-stars"]);
       expect(

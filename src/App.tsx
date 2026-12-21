@@ -37,7 +37,9 @@ export function App() {
   const [initialLoad] = useState(() => loadProgress(validEntryIds));
   const [completedIds, setCompletedIds] = useState<Set<string>>(initialLoad.completedIds);
   const [storageWarning, setStorageWarning] = useState<string | null>(initialLoad.warning);
-  const [corruptRawPresent, setCorruptRawPresent] = useState<boolean>(initialLoad.corruptRawPresent);
+  const [corruptRawPresent, setCorruptRawPresent] = useState<boolean>(
+    initialLoad.corruptRawPresent,
+  );
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [compact, setCompact] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);

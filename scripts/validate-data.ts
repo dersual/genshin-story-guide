@@ -4,7 +4,9 @@ import { validateDataset } from "../src/lib/validateData";
 
 const root = resolve(import.meta.dirname, "..");
 const metadata: unknown = JSON.parse(readFileSync(resolve(root, "src/data/metadata.json"), "utf8"));
-const entries: unknown = JSON.parse(readFileSync(resolve(root, "src/data/story-entries.json"), "utf8"));
+const entries: unknown = JSON.parse(
+  readFileSync(resolve(root, "src/data/story-entries.json"), "utf8"),
+);
 const overrides: unknown = JSON.parse(readFileSync(resolve(root, "data/overrides.json"), "utf8"));
 
 const result = validateDataset(metadata, entries, overrides);

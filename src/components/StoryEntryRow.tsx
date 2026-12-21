@@ -182,7 +182,10 @@ export function StoryEntryRow({ entry, completed, compact, onToggle }: StoryEntr
             )}
           </div>
 
-          {(entry.notes || entry.placementNote || entry.conflictSummary || safeLinks.length > 0) && (
+          {(entry.notes ||
+            entry.placementNote ||
+            entry.conflictSummary ||
+            safeLinks.length > 0) && (
             <div className="mt-2.5 space-y-1.5 text-xs text-slate-300">
               {entry.notes && <p className="leading-relaxed text-slate-300/90">{entry.notes}</p>}
 

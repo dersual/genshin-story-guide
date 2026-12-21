@@ -28,7 +28,11 @@ interface FilterBarProps {
   totalCount: number;
 }
 
-const PROGRESS_MODES = ["all", "remaining", "completed"] as const satisfies readonly ProgressFilter[];
+const PROGRESS_MODES = [
+  "all",
+  "remaining",
+  "completed",
+] as const satisfies readonly ProgressFilter[];
 
 function toggleValue<T extends string>(list: readonly T[], value: T): T[] {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
@@ -209,7 +213,10 @@ export function FilterBar({
               getLabel={(reg) => REGION_LABELS[reg]}
               activeClass="border-sky-400/60 bg-sky-500/20 text-sky-100"
               onToggle={(reg) =>
-                onChange({ ...filters, regions: toggleValue(filters.regions, reg) })
+                onChange({
+                  ...filters,
+                  regions: toggleValue(filters.regions, reg),
+                })
               }
             />
 
