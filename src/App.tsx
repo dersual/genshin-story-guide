@@ -276,11 +276,6 @@ export function App() {
                 </span>
               </ToggleButton>
             </h2>
-            {open && era.id === "6.x" && (
-              <p className="rating-note">
-                Nod-Krai Importance ratings marked “Proposed” are inferred from the story guide.
-              </p>
-            )}
             {open &&
               updates.map(({ update, entries: updateEntries, done: updateDone }) => {
                 const updateOpen = !collapsedUpdates.has(update.id);
@@ -387,9 +382,14 @@ export function App() {
           {timeline}
         </div>
         <footer className="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
-          Community story order compiled from the Genshin Impact Story Guide (1.0 – 6.7 / Luna
-          VIII). Conflicts and proposed Nod-Krai ratings are tracked in{" "}
-          <code>docs/source-conflicts.md</code>.
+          Story order based on the{" "}
+          <a
+            className="underline underline-offset-2"
+            href="https://sites.google.com/view/genshin-impact-story-guide/home"
+          >
+            Genshin Impact Story Guide
+          </a>{" "}
+          (1.0–6.7 / Luna VIII).
         </footer>
       </main>
       <BackToTop />{" "}

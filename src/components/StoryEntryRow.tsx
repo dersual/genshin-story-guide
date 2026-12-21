@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { AlertTriangle, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { safeHttpUrl } from "../lib/urls";
 import {
   AVAILABILITY_LABELS,
@@ -49,16 +49,10 @@ export const StoryEntryRow = memo(function StoryEntryRow({
           <span className="entry-type">{QUEST_TYPE_LABELS[entry.type]}</span>
           <span className="entry-importance" data-importance={entry.importance}>
             {IMPORTANCE_LABELS[entry.importance]}
-            {entry.importanceSource === "inferred" && <small> · Proposed</small>}
           </span>
           <span className="entry-availability">{availability}</span>
           <ChevronDown className="entry-chevron" size={17} aria-hidden="true" />
         </button>
-        {compact && entry.conflictSummary && (
-          <span className="compact-action" title={entry.conflictSummary}>
-            <AlertTriangle size={15} aria-label="Source conflict" />
-          </span>
-        )}
       </div>
       {expanded && (
         <div className="entry-detail" id={`detail-${entry.id}`}>
@@ -69,11 +63,8 @@ export const StoryEntryRow = memo(function StoryEntryRow({
           </p>
           {entry.notes && <p>{entry.notes}</p>}
           {entry.placementNote && <p>{entry.placementNote}</p>}
-          {entry.conflictSummary && (
-            <p>
-              <strong>Source conflict</strong> · {entry.conflictSummary}
-            </p>
-          )}
+          {entry.conflictSummary && <p>{entry.conflictSummary}</p>}
+          {entry.importanceSource === "inferred" && <p>The importance rating is an estimate.</p>}
           {entry.videoLinks?.map((link) => {
             const href = safeHttpUrl(link.url);
             if (!href) return null;

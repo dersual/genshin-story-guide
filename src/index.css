@@ -711,17 +711,6 @@ summary::-webkit-details-marker {
   min-height: 36px;
   padding-block: 4px;
 }
-.compact-action {
-  display: grid;
-  place-items: center;
-  padding: 0 6px;
-  color: var(--accent);
-}
-.rating-note {
-  margin: 10px 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
 .compact .entry-title {
   white-space: nowrap;
   overflow: hidden;
