@@ -1,0 +1,6538 @@
+[
+  {
+    "order": 1,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "archon",
+    "title": "Mondstadt Archon Quest Act I: The Outlander Who Caught the Wind",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-archon-mondstadt-archon-quest-act-i-the-outlander-who-caught-the-wind"
+  },
+  {
+    "order": 2,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Kaeya • Secret Pirate Treasure",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Kaeya",
+    "id": "mondstadt-story-sq-kaeya-secret-pirate-treasure"
+  },
+  {
+    "order": 3,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Amber • Wind, Courage, and Wings",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Amber",
+    "id": "mondstadt-story-sq-amber-wind-courage-and-wings"
+  },
+  {
+    "order": 4,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "archon",
+    "title": "Act II: For a Tomorrow Without Tears",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-archon-act-ii-for-a-tomorrow-without-tears"
+  },
+  {
+    "order": 5,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Break the Sword Cemetery Seal",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-break-the-sword-cemetery-seal"
+  },
+  {
+    "order": 6,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Every Day a New Adventure",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-every-day-a-new-adventure"
+  },
+  {
+    "order": 7,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Not to be Missed",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-not-to-be-missed"
+  },
+  {
+    "order": 8,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Xiangling • Mondstadt Gastronomy Trip",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Xiangling",
+    "id": "mondstadt-story-sq-xiangling-mondstadt-gastronomy-trip"
+  },
+  {
+    "order": 9,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Lisa • Troublesome Work",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Lisa",
+    "id": "mondstadt-story-sq-lisa-troublesome-work"
+  },
+  {
+    "order": 10,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "archon",
+    "title": "Act III: Song of the Dragon and Freedom",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-archon-act-iii-song-of-the-dragon-and-freedom"
+  },
+  {
+    "order": 11,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: ??? • Darknight Hero",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-story-sq-darknight-hero"
+  },
+  {
+    "order": 12,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Razor • The Meaning of Lupical",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Razor",
+    "id": "mondstadt-story-sq-razor-the-meaning-of-lupical"
+  },
+  {
+    "order": 13,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Time and Wind",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-time-and-wind"
+  },
+  {
+    "order": 14,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: New Horizons of Adventure",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-new-horizons-of-adventure"
+  },
+  {
+    "order": 15,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: The Call of Mystical Martial Arts",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-the-call-of-mystical-martial-arts"
+  },
+  {
+    "order": 16,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Perfect Shot",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-perfect-shot"
+  },
+  {
+    "order": 17,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: The Long-Failed \"Graph Adversarial Technology\"...",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-the-long-failed-graph-adversarial-technology"
+  },
+  {
+    "order": 18,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "liyue",
+    "type": "archon",
+    "title": "Liyue Archon Quest Act I: Of the Land Amidst Monoliths",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-archon-liyue-archon-quest-act-i-of-the-land-amidst-monoliths"
+  },
+  {
+    "order": 19,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Knight of the Realm",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-knight-of-the-realm"
+  },
+  {
+    "order": 20,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Adventure Ascension Rank 1",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-adventure-ascension-rank-1"
+  },
+  {
+    "order": 21,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Snapshots",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-snapshots"
+  },
+  {
+    "order": 22,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: No Restoring This Past Land of Beauty",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-no-restoring-this-past-land-of-beauty"
+  },
+  {
+    "order": 23,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "archon",
+    "title": "Act II: Farewell, Archaic Lord",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-archon-act-ii-farewell-archaic-lord"
+  },
+  {
+    "order": 24,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Ministry Missions",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-ministry-missions"
+  },
+  {
+    "order": 25,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "archon",
+    "title": "Act III: A New Star Approaches",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-archon-act-iii-a-new-star-approaches"
+  },
+  {
+    "order": 26,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: The Many Matters Learned in One's Travels",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-the-many-matters-learned-in-one-s-travels"
+  },
+  {
+    "order": 27,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Words Worth Their Weight in Mora",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-words-worth-their-weight-in-mora"
+  },
+  {
+    "order": 28,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "liyue",
+    "type": "story",
+    "title": "SQ: Xingqiu • Bookworm Swordsman",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Xingqiu",
+    "id": "liyue-story-sq-xingqiu-bookworm-swordsman"
+  },
+  {
+    "order": 29,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "liyue",
+    "type": "world",
+    "title": "WQ: The Chi of Yore",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-world-wq-the-chi-of-yore"
+  },
+  {
+    "order": 30,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "liyue",
+    "type": "event",
+    "title": "Event: Wishful Drops",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-event-event-wishful-drops"
+  },
+  {
+    "order": 31,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "liyue",
+    "type": "world",
+    "title": "WQ: A Quiet Day in Liyue Harbor",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-world-wq-a-quiet-day-in-liyue-harbor"
+  },
+  {
+    "order": 32,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Pressing Deadlines",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-pressing-deadlines"
+  },
+  {
+    "order": 33,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Necessary Procedures",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-necessary-procedures"
+  },
+  {
+    "order": 34,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "liyue",
+    "type": "world",
+    "title": "WQ: The Secret of Nantianmen",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-world-wq-the-secret-of-nantianmen"
+  },
+  {
+    "order": 35,
+    "era": "1.x",
+    "update": "1.0",
+    "updateLabel": "1.0",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Will of Stone",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-will-of-stone"
+  },
+  {
+    "order": 36,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "story",
+    "title": "SQ: Yanfei • A Teapot to Call Home",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-story-sq-yanfei-a-teapot-to-call-home"
+  },
+  {
+    "order": 37,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Garcia's Paean",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-garcia-s-paean"
+  },
+  {
+    "order": 38,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: A Dish Beyond Mortal Ken",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-a-dish-beyond-mortal-ken"
+  },
+  {
+    "order": 39,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: The Adventurers' Guild's Affairs",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-the-adventurers-guild-s-affairs"
+  },
+  {
+    "order": 40,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: ...What Do Adventurers Do Again?",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-what-do-adventurers-do-again"
+  },
+  {
+    "order": 41,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "world",
+    "title": "WQ: Tianqiu Treasure Trail",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-world-wq-tianqiu-treasure-trail"
+  },
+  {
+    "order": 42,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Exploding Population",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-exploding-population"
+  },
+  {
+    "order": 43,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "hangout",
+    "title": "H: Diona • The Cat and the Cocktail",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Diona",
+    "id": "mondstadt-hangout-h-diona-the-cat-and-the-cocktail"
+  },
+  {
+    "order": 44,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "hangout",
+    "title": "H: Noelle • Chivalric Training",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Noelle",
+    "id": "mondstadt-hangout-h-noelle-chivalric-training"
+  },
+  {
+    "order": 45,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Klee • True Treasure",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Klee",
+    "id": "mondstadt-story-sq-klee-true-treasure"
+  },
+  {
+    "order": 46,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Battlefield of Dice, Cats, and Cards",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-battlefield-of-dice-cats-and-cards"
+  },
+  {
+    "order": 47,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "world",
+    "title": "WQ: A Guest From Liyue",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-world-wq-a-guest-from-liyue"
+  },
+  {
+    "order": 48,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Jean • Master's Day Off",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Jean",
+    "id": "mondstadt-story-sq-jean-master-s-day-off"
+  },
+  {
+    "order": 49,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Unbegun, Unending Story",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-unbegun-unending-story"
+  },
+  {
+    "order": 50,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Venti - Should You Be Trapped in a Windless Land",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Venti",
+    "id": "mondstadt-story-sq-venti-should-you-be-trapped-in-a-windless-land"
+  },
+  {
+    "order": 51,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Mondstadt and Its Archon",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-mondstadt-and-its-archon"
+  },
+  {
+    "order": 52,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: To the Winds of Freedom",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-to-the-winds-of-freedom"
+  },
+  {
+    "order": 53,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: And This Treasure Goes To...",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-and-this-treasure-goes-to"
+  },
+  {
+    "order": 54,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Endless Research",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-endless-research"
+  },
+  {
+    "order": 55,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Treasure Lost, Treasure Found",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-treasure-lost-treasure-found"
+  },
+  {
+    "order": 56,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "world",
+    "title": "WQ: The Yaksha's Wish",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-world-wq-the-yaksha-s-wish"
+  },
+  {
+    "order": 57,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "world",
+    "title": "WQ: An Adeptal Summons",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-world-wq-an-adeptal-summons"
+  },
+  {
+    "order": 58,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "world",
+    "title": "The Nameless Treasures of Liyue",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-world-the-nameless-treasures-of-liyue"
+  },
+  {
+    "order": 59,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "A Disciple's Ruin Treasures",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-a-disciple-s-ruin-treasures"
+  },
+  {
+    "order": 60,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: The Tree who Stands Alone",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-the-tree-who-stands-alone"
+  },
+  {
+    "order": 61,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: The Ocean Pearl",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-the-ocean-pearl"
+  },
+  {
+    "order": 62,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "world",
+    "title": "WQ: A Lone Ship in Guyun",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-world-wq-a-lone-ship-in-guyun"
+  },
+  {
+    "order": 63,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "world",
+    "title": "WQ: Nine Pillars of Peace",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "liyue-world-wq-nine-pillars-of-peace"
+  },
+  {
+    "order": 64,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "event",
+    "title": "Event: Unreconciled Stars",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-event-event-unreconciled-stars"
+  },
+  {
+    "order": 65,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Mona • Beyond This World's Stars",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Mona",
+    "id": "mondstadt-story-sq-mona-beyond-this-world-s-stars"
+  },
+  {
+    "order": 66,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Albedo - Traveler Observation Report",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Albedo",
+    "id": "mondstadt-story-sq-albedo-traveler-observation-report"
+  },
+  {
+    "order": 67,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "event",
+    "title": "Event: The Chalk Prince and the Dragon",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Male Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=ekDlPqRpoGk"
+      },
+      {
+        "label": "Female Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=u7-bd8KASfk"
+      }
+    ],
+    "id": "mondstadt-event-event-the-chalk-prince-and-the-dragon"
+  },
+  {
+    "order": 68,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "story",
+    "title": "SQ: Zhongli Act I • Sal Flore",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Zhongli",
+    "id": "liyue-story-sq-zhongli-act-i-sal-flore"
+  },
+  {
+    "order": 69,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "story",
+    "title": "SQ: Childe • Mighty Cyclops' Adventure!",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Childe",
+    "id": "liyue-story-sq-childe-mighty-cyclops-adventure"
+  },
+  {
+    "order": 70,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "story",
+    "title": "SQ: Ganyu • Sea of Clouds, Sea of People",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Ganyu",
+    "id": "liyue-story-sq-ganyu-sea-of-clouds-sea-of-people"
+  },
+  {
+    "order": 71,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "story",
+    "title": "SQ: Xiao • Butterfly's Dream",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Xiao",
+    "id": "liyue-story-sq-xiao-butterfly-s-dream"
+  },
+  {
+    "order": 72,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "story",
+    "title": "SQ: Hu Tao • Yet the Butterfly Flutters Away",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Hu Tao",
+    "id": "liyue-story-sq-hu-tao-yet-the-butterfly-flutters-away"
+  },
+  {
+    "order": 73,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "liyue",
+    "type": "event",
+    "title": "Event: Lantern Rite • All That Glitters",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Male Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=5jtgo_8R3AA"
+      },
+      {
+        "label": "Female Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=YfKX4vHATJ0"
+      }
+    ],
+    "id": "liyue-event-event-lantern-rite-all-that-glitters"
+  },
+  {
+    "order": 74,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: Hereafter",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-hereafter"
+  },
+  {
+    "order": 75,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "hangout",
+    "title": "H: Chongyun • Signs of Evil",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Chongyun",
+    "id": "mondstadt-hangout-h-chongyun-signs-of-evil"
+  },
+  {
+    "order": 76,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "hangout",
+    "title": "H: Noelle II • Knightly Exam Prep",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Noelle II",
+    "id": "mondstadt-hangout-h-noelle-ii-knightly-exam-prep"
+  },
+  {
+    "order": 77,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "archon",
+    "title": "World Quest (?): Archon Quest Act IV Prelude: Bough Keeper Dainsleif",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-archon-world-quest-archon-quest-act-iv-prelude-bough-keeper-dainsleif"
+  },
+  {
+    "order": 78,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "event",
+    "title": "Event: Invitation of Windblume",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Male Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=iUtx7mCJGyI"
+      },
+      {
+        "label": "Female Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=D4f6HU2w1iQ"
+      }
+    ],
+    "id": "mondstadt-event-event-invitation-of-windblume"
+  },
+  {
+    "order": 79,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "hangout",
+    "title": "H: Bennett • Fantastic Voyage",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Bennett",
+    "id": "mondstadt-hangout-h-bennett-fantastic-voyage"
+  },
+  {
+    "order": 80,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "hangout",
+    "title": "H: Barbara • Wellspring of Healing",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Barbara",
+    "id": "mondstadt-hangout-h-barbara-wellspring-of-healing"
+  },
+  {
+    "order": 81,
+    "era": "1.x",
+    "update": "1.5",
+    "updateLabel": "1.5",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "SQ: Eula • The Spindrift Shall Never Return to the Sea",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Eula",
+    "id": "mondstadt-story-sq-eula-the-spindrift-shall-never-return-to-the-sea"
+  },
+  {
+    "order": 82,
+    "era": "1.x",
+    "update": "1.6",
+    "updateLabel": "1.6",
+    "region": "mondstadt",
+    "type": "event",
+    "title": "Event: Midsummer Island Adventure",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://youtu.be/NdmYekx5n0c"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=ocm8jf6vvMo"
+      }
+    ],
+    "id": "mondstadt-event-event-midsummer-island-adventure"
+  },
+  {
+    "order": 83,
+    "era": "1.x",
+    "update": "1.6",
+    "updateLabel": "1.6",
+    "region": "mondstadt",
+    "type": "event",
+    "title": "Event: Mimi Tomo",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-event-event-mimi-tomo"
+  },
+  {
+    "order": 84,
+    "era": "1.x",
+    "update": "1.6",
+    "updateLabel": "1.6",
+    "region": "mondstadt",
+    "type": "archon",
+    "title": "Archon Quest Chapter I: Act IV - We Will Be Reunited.",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-archon-archon-quest-chapter-i-act-iv-we-will-be-reunited"
+  },
+  {
+    "order": 85,
+    "era": "1.x",
+    "update": "1.6",
+    "updateLabel": "1.6",
+    "region": "liyue",
+    "type": "story",
+    "title": "SQ: Zhongli Act II • No Mere Stone",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Zhongli",
+    "id": "liyue-story-sq-zhongli-act-ii-no-mere-stone"
+  },
+  {
+    "order": 86,
+    "era": "1.x",
+    "update": "1.6",
+    "updateLabel": "1.6",
+    "region": "mondstadt",
+    "type": "archon",
+    "title": "Inazuma Archon Quest Prologue: Autumn Winds, Scarlet Leaves",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-archon-inazuma-archon-quest-prologue-autumn-winds-scarlet-leaves"
+  },
+  {
+    "order": 87,
+    "era": "1.x",
+    "update": "1.6",
+    "updateLabel": "1.6",
+    "region": "mondstadt",
+    "type": "event",
+    "title": "Event: Moonchase Festival • Moonlight Merriment",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://youtu.be/dcDIaFkup40"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=AQfmjTAKm24"
+      }
+    ],
+    "id": "mondstadt-event-event-moonchase-festival-moonlight-merriment"
+  },
+  {
+    "order": 88,
+    "era": "2.x",
+    "update": "2.0",
+    "updateLabel": "2.0",
+    "region": "inazuma",
+    "type": "archon",
+    "title": "Inazuma Archon Quest Act I: The Immovable God and the Eternal Euthymia",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-archon-inazuma-archon-quest-act-i-the-immovable-god-and-the-eternal-eut"
+  },
+  {
+    "order": 89,
+    "era": "2.x",
+    "update": "2.0",
+    "updateLabel": "2.0",
+    "region": "inazuma",
+    "type": "story",
+    "title": "SQ: Ayaka • The Whispers of the Crane and the White Rabbit",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Ayaka",
+    "id": "inazuma-story-sq-ayaka-the-whispers-of-the-crane-and-the-white-rabbit"
+  },
+  {
+    "order": 90,
+    "era": "2.x",
+    "update": "2.0",
+    "updateLabel": "2.0",
+    "region": "inazuma",
+    "type": "story",
+    "title": "SQ: Yoimiya Act I • Dreamlike Timelessness",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Yoimiya",
+    "id": "inazuma-story-sq-yoimiya-act-i-dreamlike-timelessness"
+  },
+  {
+    "order": 91,
+    "era": "2.x",
+    "update": "2.0",
+    "updateLabel": "2.0",
+    "region": "inazuma",
+    "type": "archon",
+    "title": "Act II: Stillness, the Sublimation of Shadow",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-archon-act-ii-stillness-the-sublimation-of-shadow"
+  },
+  {
+    "order": 92,
+    "era": "2.x",
+    "update": "2.0",
+    "updateLabel": "2.0",
+    "region": "inazuma",
+    "type": "archon",
+    "title": "Act III: Omnipresence Over Mortals",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-archon-act-iii-omnipresence-over-mortals"
+  },
+  {
+    "order": 93,
+    "era": "2.x",
+    "update": "2.0",
+    "updateLabel": "2.0",
+    "region": "inazuma",
+    "type": "hangout",
+    "title": "H: Thoma • A Housekeeper's Daily Chores",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Thoma",
+    "id": "inazuma-hangout-h-thoma-a-housekeeper-s-daily-chores"
+  },
+  {
+    "order": 94,
+    "era": "2.x",
+    "update": "2.0",
+    "updateLabel": "2.0",
+    "region": "inazuma",
+    "type": "hangout",
+    "title": "H: Sayu • Yoohoo Art: Seichou no Jutsu",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Sayu",
+    "id": "inazuma-hangout-h-sayu-yoohoo-art-seichou-no-jutsu"
+  },
+  {
+    "order": 95,
+    "era": "2.x",
+    "update": "2.1",
+    "updateLabel": "2.1",
+    "region": "inazuma",
+    "type": "story",
+    "title": "SQ: Raiden Shogun Act I • Reflections of Mortality",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Raiden Shogun",
+    "id": "inazuma-story-sq-raiden-shogun-act-i-reflections-of-mortality"
+  },
+  {
+    "order": 96,
+    "era": "2.x",
+    "update": "2.1",
+    "updateLabel": "2.1",
+    "region": "inazuma",
+    "type": "story",
+    "title": "SQ: Kokomi • Warriors' Dreams Like Spring Grass Renewing",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Kokomi",
+    "id": "inazuma-story-sq-kokomi-warriors-dreams-like-spring-grass-renewing"
+  },
+  {
+    "order": 97,
+    "era": "2.x",
+    "update": "2.2",
+    "updateLabel": "2.2",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Labyrinth Warriors",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://youtu.be/3H1AHW0x9ck"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=_7JNo0WCP8U"
+      }
+    ],
+    "id": "inazuma-event-event-labyrinth-warriors"
+  },
+  {
+    "order": 98,
+    "era": "2.x",
+    "update": "2.2",
+    "updateLabel": "2.2",
+    "region": "inazuma",
+    "type": "story",
+    "title": "SQ: Arataki Itto • Rise Up, Golden Soul",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Arataki Itto",
+    "id": "inazuma-story-sq-arataki-itto-rise-up-golden-soul"
+  },
+  {
+    "order": 99,
+    "era": "2.x",
+    "update": "2.2",
+    "updateLabel": "2.2",
+    "region": "inazuma",
+    "type": "hangout",
+    "title": "H: Gorou • The Canine General's Special Operations",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Gorou",
+    "id": "inazuma-hangout-h-gorou-the-canine-general-s-special-operations"
+  },
+  {
+    "order": 100,
+    "era": "2.x",
+    "update": "2.2",
+    "updateLabel": "2.2",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Bantan Sango Case Files: The Warrior Dog",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-event-event-bantan-sango-case-files-the-warrior-dog"
+  },
+  {
+    "order": 101,
+    "era": "2.x",
+    "update": "2.2",
+    "updateLabel": "2.2",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Shadow of the Ancients",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-event-event-shadow-of-the-ancients"
+  },
+  {
+    "order": 102,
+    "era": "2.x",
+    "update": "2.2",
+    "updateLabel": "2.2",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Lunar Realm",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-event-event-lunar-realm"
+  },
+  {
+    "order": 103,
+    "era": "2.x",
+    "update": "2.2",
+    "updateLabel": "2.2",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Eight Locales Over Mountains and Seas",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-event-event-eight-locales-over-mountains-and-seas"
+  },
+  {
+    "order": 104,
+    "era": "2.x",
+    "update": "2.2",
+    "updateLabel": "2.2",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Tuned to the World's Sounds",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-event-event-tuned-to-the-world-s-sounds"
+  },
+  {
+    "order": 105,
+    "era": "2.x",
+    "update": "2.3",
+    "updateLabel": "2.3",
+    "region": "mondstadt",
+    "type": "event",
+    "title": "Event: Shadows Amidst Snowstorms",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=U_970OxeFBU"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=o2E43BX69x0"
+      }
+    ],
+    "id": "mondstadt-event-event-shadows-amidst-snowstorms"
+  },
+  {
+    "order": 106,
+    "era": "2.x",
+    "update": "2.3",
+    "updateLabel": "2.3",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: A Study in Potions",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=GuMNr9O70GA"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=nv-1KDjkt3Q"
+      }
+    ],
+    "id": "inazuma-event-event-a-study-in-potions"
+  },
+  {
+    "order": 107,
+    "era": "2.x",
+    "update": "2.3",
+    "updateLabel": "2.3",
+    "region": "inazuma",
+    "type": "archon",
+    "title": "Archon Quest Interlude Act I: The Crane Returns on the Wind",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Interlude",
+    "id": "inazuma-archon-archon-quest-interlude-act-i-the-crane-returns-on-the-wind"
+  },
+  {
+    "order": 108,
+    "era": "2.x",
+    "update": "2.3",
+    "updateLabel": "2.3",
+    "region": "inazuma",
+    "type": "story",
+    "title": "SQ: Ganyu • Sea of Clouds, Sea of People",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Ganyu",
+    "id": "inazuma-story-sq-ganyu-sea-of-clouds-sea-of-people"
+  },
+  {
+    "order": 109,
+    "era": "2.x",
+    "update": "2.3",
+    "updateLabel": "2.3",
+    "region": "inazuma",
+    "type": "hangout",
+    "title": "H: Beidou • When the Crux Shines Bright",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Beidou",
+    "id": "inazuma-hangout-h-beidou-when-the-crux-shines-bright"
+  },
+  {
+    "order": 110,
+    "era": "2.x",
+    "update": "2.3",
+    "updateLabel": "2.3",
+    "region": "inazuma",
+    "type": "hangout",
+    "title": "H: Ningguang • The Jade Chamber's Returning Guest",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Ningguang",
+    "id": "inazuma-hangout-h-ningguang-the-jade-chamber-s-returning-guest"
+  },
+  {
+    "order": 111,
+    "era": "2.x",
+    "update": "2.4",
+    "updateLabel": "2.4",
+    "region": "liyue",
+    "type": "event",
+    "title": "Event: Lantern Rite • Fleeting Colors in Flight",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Male Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=5jtgo_8R3AA"
+      },
+      {
+        "label": "Female Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=YfKX4vHATJ0"
+      }
+    ],
+    "id": "liyue-event-event-lantern-rite-fleeting-colors-in-flight"
+  },
+  {
+    "order": 112,
+    "era": "2.x",
+    "update": "2.4",
+    "updateLabel": "2.4",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Three Realms Gateway Offering",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-event-event-three-realms-gateway-offering"
+  },
+  {
+    "order": 113,
+    "era": "2.x",
+    "update": "2.4",
+    "updateLabel": "2.4",
+    "region": "inazuma",
+    "type": "story",
+    "title": "SQ: Kamisato Ayato • The Firmiana Leaf Falls",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Kamisato Ayato",
+    "id": "inazuma-story-sq-kamisato-ayato-the-firmiana-leaf-falls"
+  },
+  {
+    "order": 114,
+    "era": "2.x",
+    "update": "2.4",
+    "updateLabel": "2.4",
+    "region": "inazuma",
+    "type": "story",
+    "title": "SQ: Raiden Shogun Act II • Transient Dreams",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Raiden Shogun",
+    "id": "inazuma-story-sq-raiden-shogun-act-ii-transient-dreams"
+  },
+  {
+    "order": 115,
+    "era": "2.x",
+    "update": "2.4",
+    "updateLabel": "2.4",
+    "region": "inazuma",
+    "type": "story",
+    "title": "SQ: Yae Miko - The Great Narukami Offering",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Yae Miko",
+    "id": "inazuma-story-sq-yae-miko-the-great-narukami-offering"
+  },
+  {
+    "order": 116,
+    "era": "2.x",
+    "update": "2.6",
+    "updateLabel": "2.6",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Irodori Festival • Hues of the Violet Garden",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-event-event-irodori-festival-hues-of-the-violet-garden"
+  },
+  {
+    "order": 117,
+    "era": "2.x",
+    "update": "2.6",
+    "updateLabel": "2.6",
+    "region": "inazuma",
+    "type": "archon",
+    "title": "Archon Quest Chapter 2 Act IV: Requiem of the Echoing Depths",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "inazuma-archon-archon-quest-chapter-2-act-iv-requiem-of-the-echoing-depths"
+  },
+  {
+    "order": 118,
+    "era": "2.x",
+    "update": "2.7",
+    "updateLabel": "2.7",
+    "region": "liyue",
+    "type": "archon",
+    "title": "Archon Quest Interlude Act II: Perilous Trail",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Interlude",
+    "id": "liyue-archon-archon-quest-interlude-act-ii-perilous-trail"
+  },
+  {
+    "order": 119,
+    "era": "2.x",
+    "update": "2.7",
+    "updateLabel": "2.7",
+    "region": "liyue",
+    "type": "hangout",
+    "title": "H: Yun Jin • A Song That Knows Grace",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Yun Jin",
+    "id": "liyue-hangout-h-yun-jin-a-song-that-knows-grace"
+  },
+  {
+    "order": 120,
+    "era": "2.x",
+    "update": "2.7",
+    "updateLabel": "2.7",
+    "region": "inazuma",
+    "type": "hangout",
+    "title": "H: Kuki Shinobu • The Gang's Daily Deeds",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Kuki Shinobu",
+    "id": "inazuma-hangout-h-kuki-shinobu-the-gang-s-daily-deeds"
+  },
+  {
+    "order": 121,
+    "era": "2.x",
+    "update": "2.7",
+    "updateLabel": "2.7",
+    "region": "inazuma",
+    "type": "hangout",
+    "title": "H: Shikanoin Heizou • Trap 'Em by Storm",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Shikanoin Heizou",
+    "id": "inazuma-hangout-h-shikanoin-heizou-trap-em-by-storm"
+  },
+  {
+    "order": 122,
+    "era": "2.x",
+    "update": "2.7",
+    "updateLabel": "2.7",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: The Almighty Arataki Great and Glorious Drumalong Festival!",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=SK6m_tTvXfA"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=D8qrfjuRzqQ"
+      }
+    ],
+    "id": "inazuma-event-event-the-almighty-arataki-great-and-glorious-drumalong-festival"
+  },
+  {
+    "order": 123,
+    "era": "2.x",
+    "update": "2.7",
+    "updateLabel": "2.7",
+    "region": "inazuma",
+    "type": "story",
+    "title": "SQ: Yumemizuki Mizuki • Dream Eater's Melancholia",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Yumemizuki Mizuki",
+    "id": "inazuma-story-sq-yumemizuki-mizuki-dream-eater-s-melancholia"
+  },
+  {
+    "order": 124,
+    "era": "2.x",
+    "update": "2.7",
+    "updateLabel": "2.7",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Of Drink-A-Dreaming",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=jXSwFG9IcPE"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=KfwGI9ocrWM"
+      }
+    ],
+    "id": "inazuma-event-event-of-drink-a-dreaming"
+  },
+  {
+    "order": 125,
+    "era": "2.x",
+    "update": "2.7",
+    "updateLabel": "2.7",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Hidden Strife",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=L8ysHicROi8"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=em0wi9pPMeQ"
+      }
+    ],
+    "id": "inazuma-event-event-hidden-strife"
+  },
+  {
+    "order": 126,
+    "era": "2.x",
+    "update": "2.8",
+    "updateLabel": "2.8",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Summertime Odyssey",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=B4Zkp_WA3Bo"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=KH3_OLV-Bik"
+      }
+    ],
+    "id": "inazuma-event-event-summertime-odyssey"
+  },
+  {
+    "order": 127,
+    "era": "2.x",
+    "update": "2.8",
+    "updateLabel": "2.8",
+    "region": "liyue",
+    "type": "story",
+    "title": "SQ: Yelan • Calculated Gambit",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Yelan",
+    "id": "liyue-story-sq-yelan-calculated-gambit"
+  },
+  {
+    "order": 128,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "archon",
+    "title": "Sumeru Archon Quest Act I: Through Mists of Smoke and Forests Dark First Half",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-archon-sumeru-archon-quest-act-i-through-mists-of-smoke-and-forests-dar"
+  },
+  {
+    "order": 129,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Aranyaka",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-aranyaka"
+  },
+  {
+    "order": 130,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Aranyaka Part I: Woodland Encounter",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-aranyaka-part-i-woodland-encounter"
+  },
+  {
+    "order": 131,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Aranyaka Part II: Dream Nursery • Encounter in the Woods",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-aranyaka-part-ii-dream-nursery-encounter-in-the-woods"
+  },
+  {
+    "order": 132,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "archon",
+    "title": "Sumeru Archon Quest Act I: Through Mists of Smoke and Forests Dark Second Half",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-archon-sumeru-archon-quest-act-i-through-mists-of-smoke-and-forests-dar-3-0"
+  },
+  {
+    "order": 133,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Graven Innocence",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=XevCY5Ic3YQ"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=ou6xQkMDg_8"
+      }
+    ],
+    "id": "sumeru-event-event-graven-innocence"
+  },
+  {
+    "order": 134,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "archon",
+    "title": "Act II: The Morn a Thousand Roses Brings",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-archon-act-ii-the-morn-a-thousand-roses-brings"
+  },
+  {
+    "order": 135,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "story",
+    "title": "SQ: Tighnari • The Unanswerable Problems",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Tighnari",
+    "id": "sumeru-story-sq-tighnari-the-unanswerable-problems"
+  },
+  {
+    "order": 136,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "story",
+    "title": "SQ: Nilou • To the Wise",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Nilou",
+    "id": "sumeru-story-sq-nilou-to-the-wise"
+  },
+  {
+    "order": 137,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Aranyaka Part II: Dream Nursery",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-aranyaka-part-ii-dream-nursery"
+  },
+  {
+    "order": 138,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Aranyaka Part III: Nursery of Lost Dreams",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-aranyaka-part-iii-nursery-of-lost-dreams"
+  },
+  {
+    "order": 139,
+    "era": "3.x",
+    "update": "3.0",
+    "updateLabel": "3.0",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Aranyaka Part IV: In the End, the Forest Will Remember",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-aranyaka-part-iv-in-the-end-the-forest-will-remember"
+  },
+  {
+    "order": 140,
+    "era": "3.x",
+    "update": "3.1",
+    "updateLabel": "3.1",
+    "region": "sumeru",
+    "type": "archon",
+    "title": "Act III-IV: Dreams, Emptiness, Deception & King Deshret and the Three Magi",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-archon-act-iii-iv-dreams-emptiness-deception-king-deshret-and-the-three"
+  },
+  {
+    "order": 141,
+    "era": "3.x",
+    "update": "3.1",
+    "updateLabel": "3.1",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: The Exile",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-the-exile"
+  },
+  {
+    "order": 142,
+    "era": "3.x",
+    "update": "3.1",
+    "updateLabel": "3.1",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: A Gifted Rose",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-a-gifted-rose"
+  },
+  {
+    "order": 143,
+    "era": "3.x",
+    "update": "3.1",
+    "updateLabel": "3.1",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Outside the Canvas, Inside the Lens: Greenery Chapter",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-event-event-outside-the-canvas-inside-the-lens-greenery-chapter"
+  },
+  {
+    "order": 144,
+    "era": "3.x",
+    "update": "3.2",
+    "updateLabel": "3.2",
+    "region": "sumeru",
+    "type": "archon",
+    "title": "Act V: Akasha Pulses, the Kalpa Flame Rises",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-archon-act-v-akasha-pulses-the-kalpa-flame-rises"
+  },
+  {
+    "order": 145,
+    "era": "3.x",
+    "update": "3.2",
+    "updateLabel": "3.2",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Fabulous Fungus Frenzy",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=eCdxxLa8ZOY"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=h82xQoIrH38&t=12s"
+      }
+    ],
+    "id": "sumeru-event-event-fabulous-fungus-frenzy"
+  },
+  {
+    "order": 146,
+    "era": "3.x",
+    "update": "3.2",
+    "updateLabel": "3.2",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Golden Slumber",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-golden-slumber"
+  },
+  {
+    "order": 147,
+    "era": "3.x",
+    "update": "3.2",
+    "updateLabel": "3.2",
+    "region": "sumeru",
+    "type": "world",
+    "title": "🌲 This quest changes the environment. Spoiler how below, click on the field to read it.",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-this-quest-changes-the-environment-spoiler-how-below-click-on-th"
+  },
+  {
+    "order": 148,
+    "era": "3.x",
+    "update": "3.2",
+    "updateLabel": "3.2",
+    "region": "sumeru",
+    "type": "world",
+    "title": "The other sequel quest, Old Notes and New Friends: Dual Evidence, turns off the giant red sandstorm. If you don't want to do this yet, teleport out when you reach the top of the big pyramid. Place a temporary teleport there before you do this and refresh it when it almost expires.",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-the-other-sequel-quest-old-notes-and-new-friends-dual-evidence-t"
+  },
+  {
+    "order": 149,
+    "era": "3.x",
+    "update": "3.2",
+    "updateLabel": "3.2",
+    "region": "sumeru",
+    "type": "story",
+    "title": "SQ: Nahida • Lingering Warmth",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Nahida",
+    "id": "sumeru-story-sq-nahida-lingering-warmth"
+  },
+  {
+    "order": 150,
+    "era": "3.x",
+    "update": "3.2",
+    "updateLabel": "3.2",
+    "region": "sumeru",
+    "type": "hangout",
+    "title": "H: Layla • Ever Silent Stars",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Layla",
+    "id": "sumeru-hangout-h-layla-ever-silent-stars"
+  },
+  {
+    "order": 151,
+    "era": "3.x",
+    "update": "3.2",
+    "updateLabel": "3.2",
+    "region": "sumeru",
+    "type": "story",
+    "title": "SQ: Cyno • Sands of Solitude",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Cyno",
+    "id": "sumeru-story-sq-cyno-sands-of-solitude"
+  },
+  {
+    "order": 152,
+    "era": "3.x",
+    "update": "3.2",
+    "updateLabel": "3.2",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Weinlesefest • Of Ballads and Brews",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=D2PJe8Y0BME"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=xLOvkC7Q1aw&t=12s"
+      }
+    ],
+    "id": "sumeru-event-event-weinlesefest-of-ballads-and-brews"
+  },
+  {
+    "order": 153,
+    "era": "3.x",
+    "update": "3.2",
+    "updateLabel": "3.2",
+    "region": "sumeru",
+    "type": "story",
+    "title": "SQ: Kaedehara Kazuha • A Strange and Friendless Road",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Kaedehara Kazuha",
+    "id": "sumeru-story-sq-kaedehara-kazuha-a-strange-and-friendless-road"
+  },
+  {
+    "order": 154,
+    "era": "3.x",
+    "update": "3.3",
+    "updateLabel": "3.3",
+    "region": "sumeru",
+    "type": "archon",
+    "title": "Archon Quest Interlude Act III: Inversion of Genesis",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Interlude",
+    "id": "sumeru-archon-archon-quest-interlude-act-iii-inversion-of-genesis"
+  },
+  {
+    "order": 155,
+    "era": "3.x",
+    "update": "3.3",
+    "updateLabel": "3.3",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Akitsu Kimodameshi",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=gHcL71RGIgc"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=bGYSUBiBAZU"
+      }
+    ],
+    "id": "sumeru-event-event-akitsu-kimodameshi"
+  },
+  {
+    "order": 156,
+    "era": "3.x",
+    "update": "3.3",
+    "updateLabel": "3.3",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Warrior's Spirit",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=Fh1IU3_VWTk"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=kzz3RNXlIbg"
+      }
+    ],
+    "id": "sumeru-event-event-warrior-s-spirit"
+  },
+  {
+    "order": 157,
+    "era": "3.x",
+    "update": "3.3",
+    "updateLabel": "3.3",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Almighty Arataki Extraordinary and Exhilarating Extreme Beetle Brawl!",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=VnfTug0ExpI"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=8cbnpkE6TkA"
+      }
+    ],
+    "id": "sumeru-event-event-almighty-arataki-extraordinary-and-exhilarating-extreme-be"
+  },
+  {
+    "order": 158,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "liyue",
+    "type": "event",
+    "title": "Event: Lantern Rite • The Exquisite Night Chimes",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Male Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=5jtgo_8R3AA"
+      },
+      {
+        "label": "Female Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=YfKX4vHATJ0"
+      }
+    ],
+    "id": "liyue-event-event-lantern-rite-the-exquisite-night-chimes"
+  },
+  {
+    "order": 159,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "sumeru",
+    "type": "story",
+    "title": "SQ: Alhaitham • The Illusions of the Mob",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Alhaitham",
+    "id": "sumeru-story-sq-alhaitham-the-illusions-of-the-mob"
+  },
+  {
+    "order": 160,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "sumeru",
+    "type": "story",
+    "title": "SQ: Dehya • Lionsblood",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Dehya",
+    "id": "sumeru-story-sq-dehya-lionsblood"
+  },
+  {
+    "order": 161,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Old Notes and New Friends",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-old-notes-and-new-friends"
+  },
+  {
+    "order": 162,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Afratu's Dilemma",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-afratu-s-dilemma"
+  },
+  {
+    "order": 163,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Dirge of Bilqis",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-dirge-of-bilqis"
+  },
+  {
+    "order": 164,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "sumeru",
+    "type": "world",
+    "title": "Followed immediately by:",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-followed-immediately-by"
+  },
+  {
+    "order": 165,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Tadhla the Falcon",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-tadhla-the-falcon"
+  },
+  {
+    "order": 166,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Apocalypse Lost",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-apocalypse-lost"
+  },
+  {
+    "order": 167,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Memories of Gurabad",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-memories-of-gurabad"
+  },
+  {
+    "order": 168,
+    "era": "3.x",
+    "update": "3.4",
+    "updateLabel": "3.4",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Her Foes Rage Like Great Waters...",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-her-foes-rage-like-great-waters"
+  },
+  {
+    "order": 169,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Duel! The Summoners' Summit!",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=rtNGGUQRR0E"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=puY4C9KmkzE"
+      }
+    ],
+    "id": "sumeru-event-event-duel-the-summoners-summit"
+  },
+  {
+    "order": 170,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Second Blooming",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=SlVdMYsDDb4"
+      },
+      {
+        "label": "Extra Interactions",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=AeTj1ADxI6A"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=vLpyLI8D_ws"
+      },
+      {
+        "label": "Extra Interactions",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=3r2jc0yTGEY"
+      }
+    ],
+    "id": "sumeru-event-event-second-blooming"
+  },
+  {
+    "order": 171,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "archon",
+    "title": "Act VI: Caribert",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-archon-act-vi-caribert"
+  },
+  {
+    "order": 172,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "mondstadt",
+    "type": "event",
+    "title": "Event: Windblume's Breath",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=0mIOI1cumoY"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=_bGkv_eMrMk"
+      }
+    ],
+    "id": "mondstadt-event-event-windblume-s-breath"
+  },
+  {
+    "order": 173,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: A Parade of Providence",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=7edQHyr4M1g"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=uUop05yCUM4"
+      }
+    ],
+    "id": "sumeru-event-event-a-parade-of-providence"
+  },
+  {
+    "order": 174,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "hangout",
+    "title": "H: Kaveh • The Pendulum of Weal and Woe",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Kaveh",
+    "id": "sumeru-hangout-h-kaveh-the-pendulum-of-weal-and-woe"
+  },
+  {
+    "order": 175,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "hangout",
+    "title": "H: Faruzan • A Confounding Conundrum",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Faruzan",
+    "id": "sumeru-hangout-h-faruzan-a-confounding-conundrum"
+  },
+  {
+    "order": 176,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "story",
+    "title": "SQ: Nahida Act II • Homecoming",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Nahida",
+    "id": "sumeru-story-sq-nahida-act-ii-homecoming"
+  },
+  {
+    "order": 177,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Another Home There May Yet Be",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-another-home-there-may-yet-be"
+  },
+  {
+    "order": 178,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "story",
+    "title": "SQ: Yoimiya Act II • Star-Pickers' Passage",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Yoimiya",
+    "id": "sumeru-story-sq-yoimiya-act-ii-star-pickers-passage"
+  },
+  {
+    "order": 179,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Khvarena of Good and Evil",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-khvarena-of-good-and-evil"
+  },
+  {
+    "order": 180,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "world",
+    "title": "We eliminate the drippy creepy thing from the sky and it gets replaced by a tree (of sorts), and the area around the hole changes visually to something completely different.",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-we-eliminate-the-drippy-creepy-thing-from-the-sky-and-it-gets-re"
+  },
+  {
+    "order": 181,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: An Artist Adrift",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-an-artist-adrift"
+  },
+  {
+    "order": 182,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Monumental Study",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-monumental-study"
+  },
+  {
+    "order": 183,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Lightcall Resonance",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-lightcall-resonance"
+  },
+  {
+    "order": 184,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: The Recollector's Path",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-event-event-the-recollector-s-path"
+  },
+  {
+    "order": 185,
+    "era": "3.x",
+    "update": "3.7",
+    "updateLabel": "3.7",
+    "region": "sumeru",
+    "type": "story",
+    "title": "SQ: Baizhu • The Heart of Healing",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Baizhu",
+    "id": "sumeru-story-sq-baizhu-the-heart-of-healing"
+  },
+  {
+    "order": 186,
+    "era": "3.x",
+    "update": "3.8",
+    "updateLabel": "3.8",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Secret Summer Paradise",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=dVqvARUjv_Y"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=ZKI-b-HuoOc"
+      }
+    ],
+    "id": "sumeru-event-event-secret-summer-paradise"
+  },
+  {
+    "order": 187,
+    "era": "3.x",
+    "update": "3.8",
+    "updateLabel": "3.8",
+    "region": "sumeru",
+    "type": "hangout",
+    "title": "Hangout: Kaeya • Shenanigans and Sweet Wine",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Kaeya",
+    "id": "sumeru-hangout-hangout-kaeya-shenanigans-and-sweet-wine"
+  },
+  {
+    "order": 188,
+    "era": "3.x",
+    "update": "3.8",
+    "updateLabel": "3.8",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Dodoco's Bombtastic Adventure",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-event-event-dodoco-s-bombtastic-adventure"
+  },
+  {
+    "order": 189,
+    "era": "3.x",
+    "update": "3.8",
+    "updateLabel": "3.8",
+    "region": "sumeru",
+    "type": "world",
+    "title": "WQ: Recollections of a Fontainian",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-wq-recollections-of-a-fontainian"
+  },
+  {
+    "order": 190,
+    "era": "3.x",
+    "update": "3.8",
+    "updateLabel": "3.8",
+    "region": "sumeru",
+    "type": "world",
+    "title": "Proceed to Fontaine",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "sumeru-world-proceed-to-fontaine"
+  },
+  {
+    "order": 191,
+    "era": "4.x",
+    "update": "4.0",
+    "updateLabel": "4.0",
+    "region": "fontaine",
+    "type": "archon",
+    "title": "Fontaine Archon Quest Act I: Prelude of Blancheur and Noirceur",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "fontaine-archon-fontaine-archon-quest-act-i-prelude-of-blancheur-and-noirceur"
+  },
+  {
+    "order": 192,
+    "era": "4.x",
+    "update": "4.0",
+    "updateLabel": "4.0",
+    "region": "fontaine",
+    "type": "event",
+    "title": "Event: Mega Meka Melee",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "fontaine-event-event-mega-meka-melee"
+  },
+  {
+    "order": 193,
+    "era": "4.x",
+    "update": "4.0",
+    "updateLabel": "4.0",
+    "region": "fontaine",
+    "type": "archon",
+    "title": "Act II: As Light Rain Falls Without Reason",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "fontaine-archon-act-ii-as-light-rain-falls-without-reason"
+  },
+  {
+    "order": 194,
+    "era": "4.x",
+    "update": "4.0",
+    "updateLabel": "4.0",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Lyney • The Forgotten Thief",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Lyney",
+    "id": "fontaine-story-sq-lyney-the-forgotten-thief"
+  },
+  {
+    "order": 195,
+    "era": "4.x",
+    "update": "4.1",
+    "updateLabel": "4.1",
+    "region": "fontaine",
+    "type": "archon",
+    "title": "Act III-IV: To the Stars Shining in the Depths & Cataclysm's Quickening",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "fontaine-archon-act-iii-iv-to-the-stars-shining-in-the-depths-cataclysm-s-quicke"
+  },
+  {
+    "order": 196,
+    "era": "4.x",
+    "update": "4.1",
+    "updateLabel": "4.1",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Wriothesley • Reborn in the Land of Grievances",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Wriothesley",
+    "id": "fontaine-story-sq-wriothesley-reborn-in-the-land-of-grievances"
+  },
+  {
+    "order": 197,
+    "era": "4.x",
+    "update": "4.1",
+    "updateLabel": "4.1",
+    "region": "cross-region",
+    "type": "event",
+    "title": "Event: Waterborn Poetry",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "cross-region-event-event-waterborn-poetry"
+  },
+  {
+    "order": 198,
+    "era": "4.x",
+    "update": "4.2",
+    "updateLabel": "4.2",
+    "region": "fontaine",
+    "type": "archon",
+    "title": "Act V: Masquerade of the Guilty",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "fontaine-archon-act-v-masquerade-of-the-guilty"
+  },
+  {
+    "order": 199,
+    "era": "4.x",
+    "update": "4.2",
+    "updateLabel": "4.2",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Furina • Animula Choragi",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Furina",
+    "id": "fontaine-story-sq-furina-animula-choragi"
+  },
+  {
+    "order": 200,
+    "era": "4.x",
+    "update": "4.2",
+    "updateLabel": "4.2",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Neuvillette • The Remains of the Past Day",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Neuvillette",
+    "id": "fontaine-story-sq-neuvillette-the-remains-of-the-past-day"
+  },
+  {
+    "order": 201,
+    "era": "4.x",
+    "update": "4.2",
+    "updateLabel": "4.2",
+    "region": "fontaine",
+    "type": "event",
+    "title": "Event: Thelxie's Fantastic Adventures",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=zt1Mu6uFNS8"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=qsrd4YByGjI"
+      }
+    ],
+    "id": "fontaine-event-event-thelxie-s-fantastic-adventures"
+  },
+  {
+    "order": 202,
+    "era": "4.x",
+    "update": "4.2",
+    "updateLabel": "4.2",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Navia • Braving the Tides Together",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Navia",
+    "id": "fontaine-story-sq-navia-braving-the-tides-together"
+  },
+  {
+    "order": 203,
+    "era": "4.x",
+    "update": "4.3",
+    "updateLabel": "4.3",
+    "region": "fontaine",
+    "type": "event",
+    "title": "Event: Roses and Muskets",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=MMUCVWdV8PE"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=O9QtKZEU6js"
+      }
+    ],
+    "id": "fontaine-event-event-roses-and-muskets"
+  },
+  {
+    "order": 204,
+    "era": "4.x",
+    "update": "4.3",
+    "updateLabel": "4.3",
+    "region": "fontaine",
+    "type": "event",
+    "title": "Event: Arataki Blazing Armor Beetle Battle Boot Camp",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=13pJIs1glo4"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=q4BGyXDXbkQ"
+      }
+    ],
+    "id": "fontaine-event-event-arataki-blazing-armor-beetle-battle-boot-camp"
+  },
+  {
+    "order": 205,
+    "era": "4.x",
+    "update": "4.3",
+    "updateLabel": "4.3",
+    "region": "liyue",
+    "type": "story",
+    "title": "SQ: Xianyun • A Thousand Moonlit Miles",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Xianyun",
+    "id": "liyue-story-sq-xianyun-a-thousand-moonlit-miles"
+  },
+  {
+    "order": 206,
+    "era": "4.x",
+    "update": "4.4",
+    "updateLabel": "4.4",
+    "region": "liyue",
+    "type": "event",
+    "title": "Event: Lantern Rite • Vibrant Harriers Aloft in Spring Breeze",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Male Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=5jtgo_8R3AA"
+      },
+      {
+        "label": "Female Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=YfKX4vHATJ0"
+      }
+    ],
+    "id": "liyue-event-event-lantern-rite-vibrant-harriers-aloft-in-spring-breeze"
+  },
+  {
+    "order": 207,
+    "era": "4.x",
+    "update": "4.4",
+    "updateLabel": "4.4",
+    "region": "fontaine",
+    "type": "event",
+    "title": "Event: Receiver of Friends From Afar",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=spxwe_MuqQw"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=43KmyorTWP4"
+      }
+    ],
+    "id": "fontaine-event-event-receiver-of-friends-from-afar"
+  },
+  {
+    "order": 208,
+    "era": "4.x",
+    "update": "4.5",
+    "updateLabel": "4.5",
+    "region": "fontaine",
+    "type": "event",
+    "title": "Event: Alchemical Ascension",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "fontaine-event-event-alchemical-ascension"
+  },
+  {
+    "order": 209,
+    "era": "4.x",
+    "update": "4.5",
+    "updateLabel": "4.5",
+    "region": "fontaine",
+    "type": "event",
+    "title": "Event: Feline Fortress Furrdyssey",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "fontaine-event-event-feline-fortress-furrdyssey"
+  },
+  {
+    "order": 210,
+    "era": "4.x",
+    "update": "4.5",
+    "updateLabel": "4.5",
+    "region": "fontaine",
+    "type": "event",
+    "title": "Event: Iridescent Arataki Rockin' For Life Tour de Force of Awesomeness",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=1Ms3g0fJHxk"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=hiiw9amQZ4A"
+      }
+    ],
+    "id": "fontaine-event-event-iridescent-arataki-rockin-for-life-tour-de-force-of-awesom"
+  },
+  {
+    "order": 211,
+    "era": "4.x",
+    "update": "4.5",
+    "updateLabel": "4.5",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Chiori • When They Talk About Tonight",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Chiori",
+    "id": "fontaine-story-sq-chiori-when-they-talk-about-tonight"
+  },
+  {
+    "order": 212,
+    "era": "4.x",
+    "update": "4.5",
+    "updateLabel": "4.5",
+    "region": "fontaine",
+    "type": "hangout",
+    "title": "H: Lynette • Checks & Cats",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Lynette",
+    "id": "fontaine-hangout-h-lynette-checks-cats"
+  },
+  {
+    "order": 213,
+    "era": "4.x",
+    "update": "4.6",
+    "updateLabel": "4.6",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Arlecchino • When the Hearth-Flame Goes Out",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Arlecchino",
+    "id": "fontaine-story-sq-arlecchino-when-the-hearth-flame-goes-out"
+  },
+  {
+    "order": 214,
+    "era": "4.x",
+    "update": "4.6",
+    "updateLabel": "4.6",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Cyno Act II • Oathkeeper",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Cyno",
+    "id": "fontaine-story-sq-cyno-act-ii-oathkeeper"
+  },
+  {
+    "order": 215,
+    "era": "4.x",
+    "update": "4.6",
+    "updateLabel": "4.6",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Emilie • Floral Debt, Blood Due",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Emilie",
+    "id": "fontaine-story-sq-emilie-floral-debt-blood-due"
+  },
+  {
+    "order": 216,
+    "era": "4.x",
+    "update": "4.7",
+    "updateLabel": "4.7",
+    "region": "fontaine",
+    "type": "archon",
+    "title": "Act VI: Bedtime Story",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "fontaine-archon-act-vi-bedtime-story"
+  },
+  {
+    "order": 217,
+    "era": "4.x",
+    "update": "4.8",
+    "updateLabel": "4.8",
+    "region": "cross-region",
+    "type": "event",
+    "title": "Event: Summertide Scales and Tales",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=ALGvfU_pwZs"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=0xYsruf-pME"
+      }
+    ],
+    "id": "cross-region-event-event-summertide-scales-and-tales"
+  },
+  {
+    "order": 218,
+    "era": "4.x",
+    "update": "4.8",
+    "updateLabel": "4.8",
+    "region": "fontaine",
+    "type": "event",
+    "title": "Event: Sabzeruz Festival • Chromatic Ode of Candies and Roses",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=P6LbUUxewgM"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=ev6z8kZiBlg"
+      }
+    ],
+    "id": "fontaine-event-event-sabzeruz-festival-chromatic-ode-of-candies-and-roses"
+  },
+  {
+    "order": 219,
+    "era": "4.x",
+    "update": "4.8",
+    "updateLabel": "4.8",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Skirk • Whispers Betwixt Stars and Night",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Skirk",
+    "id": "fontaine-story-sq-skirk-whispers-betwixt-stars-and-night"
+  },
+  {
+    "order": 220,
+    "era": "4.x",
+    "update": "4.8",
+    "updateLabel": "4.8",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Sigewinne • The Warmth of Lies",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Sigewinne",
+    "id": "fontaine-story-sq-sigewinne-the-warmth-of-lies"
+  },
+  {
+    "order": 221,
+    "era": "4.x",
+    "update": "4.8",
+    "updateLabel": "4.8",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Escoffier • Treasured Above All",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Escoffier",
+    "id": "fontaine-story-sq-escoffier-treasured-above-all"
+  },
+  {
+    "order": 222,
+    "era": "4.x",
+    "update": "4.8",
+    "updateLabel": "4.8",
+    "region": "fontaine",
+    "type": "event",
+    "title": "Event: Mementos of Teyvat",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "fontaine-event-event-mementos-of-teyvat"
+  },
+  {
+    "order": 223,
+    "era": "4.x",
+    "update": "4.8",
+    "updateLabel": "4.8",
+    "region": "fontaine",
+    "type": "story",
+    "title": "SQ: Clorinde • Silent Night",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Clorinde",
+    "id": "fontaine-story-sq-clorinde-silent-night"
+  },
+  {
+    "order": 224,
+    "era": "4.x",
+    "update": "4.8",
+    "updateLabel": "4.8",
+    "region": "fontaine",
+    "type": "story",
+    "title": "Proceed to Natlan",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "fontaine-story-proceed-to-natlan"
+  },
+  {
+    "order": 225,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "archon",
+    "title": "Natlan Archon Quest Act I-II: Flowers Resplendent on the Sun-Scorched Sojourn & Black Stone Under a White Stone",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-archon-natlan-archon-quest-act-i-ii-flowers-resplendent-on-the-sun-scor"
+  },
+  {
+    "order": 226,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Lost in the Woods",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-lost-in-the-woods"
+  },
+  {
+    "order": 227,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "story",
+    "title": "Tribal Chronicles: People of the Springs",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Tribal Chronicles",
+    "id": "natlan-story-tribal-chronicles-people-of-the-springs"
+  },
+  {
+    "order": 228,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "story",
+    "title": "Tribal Chronicles: Scions of the Canopy",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Tribal Chronicles",
+    "id": "natlan-story-tribal-chronicles-scions-of-the-canopy"
+  },
+  {
+    "order": 229,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Between Pledge and Forgettance",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-between-pledge-and-forgettance"
+  },
+  {
+    "order": 230,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Shadows of the Mountains",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-shadows-of-the-mountains"
+  },
+  {
+    "order": 231,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Tale of Dreams Plucked From Fire",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-tale-of-dreams-plucked-from-fire"
+  },
+  {
+    "order": 232,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: The Road Ahead",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-the-road-ahead"
+  },
+  {
+    "order": 233,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: The Case of the Crafting Bench",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-the-case-of-the-crafting-bench"
+  },
+  {
+    "order": 234,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Ripe for Trouble",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-ripe-for-trouble"
+  },
+  {
+    "order": 235,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: To Wish Upon a Star",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-to-wish-upon-a-star"
+  },
+  {
+    "order": 236,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: To the Night, What is the Night's",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-to-the-night-what-is-the-night-s"
+  },
+  {
+    "order": 237,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: In the Footsteps of the Chosen of Dragons",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-in-the-footsteps-of-the-chosen-of-dragons"
+  },
+  {
+    "order": 238,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Lights, Kamera, Action!",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-lights-kamera-action"
+  },
+  {
+    "order": 239,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Gifts and Gifts in Return",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-gifts-and-gifts-in-return"
+  },
+  {
+    "order": 240,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Waiting For Seeds to Sprout",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-waiting-for-seeds-to-sprout"
+  },
+  {
+    "order": 241,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Tepetlisaurus Hide-and-Seek",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-tepetlisaurus-hide-and-seek"
+  },
+  {
+    "order": 242,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Treasures and Collectors",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-treasures-and-collectors"
+  },
+  {
+    "order": 243,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Special Friends",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-special-friends"
+  },
+  {
+    "order": 244,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Lies and Promises",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-lies-and-promises"
+  },
+  {
+    "order": 245,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: A Saurian Lover's Ordinary Days",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-a-saurian-lover-s-ordinary-days"
+  },
+  {
+    "order": 246,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Weighty Wings",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-weighty-wings"
+  },
+  {
+    "order": 247,
+    "era": "5.x",
+    "update": "5.0",
+    "updateLabel": "5.0",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Feeling Like Fish Today!",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-feeling-like-fish-today"
+  },
+  {
+    "order": 248,
+    "era": "5.x",
+    "update": "5.1",
+    "updateLabel": "5.1",
+    "region": "natlan",
+    "type": "archon",
+    "title": "Act III-IV: Beyond the Smoke and Mirrors & Rainbow Destined to Burn",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-archon-act-iii-iv-beyond-the-smoke-and-mirrors-rainbow-destined-to-burn"
+  },
+  {
+    "order": 249,
+    "era": "5.x",
+    "update": "5.1",
+    "updateLabel": "5.1",
+    "region": "natlan",
+    "type": "story",
+    "title": "Tribal Chronicles: Children of Echoes",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Tribal Chronicles",
+    "id": "natlan-story-tribal-chronicles-children-of-echoes"
+  },
+  {
+    "order": 250,
+    "era": "5.x",
+    "update": "5.1",
+    "updateLabel": "5.1",
+    "region": "natlan",
+    "type": "event",
+    "title": "Event: Aphid Treasure Trace",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-event-event-aphid-treasure-trace"
+  },
+  {
+    "order": 251,
+    "era": "5.x",
+    "update": "5.1",
+    "updateLabel": "5.1",
+    "region": "natlan",
+    "type": "story",
+    "title": "Tribal Chronicles: Flower-Feather Clan",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Tribal Chronicles",
+    "id": "natlan-story-tribal-chronicles-flower-feather-clan"
+  },
+  {
+    "order": 252,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "archon",
+    "title": "Interlude: All Fires Fuel the Flame",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Interlude",
+    "id": "natlan-archon-interlude-all-fires-fuel-the-flame"
+  },
+  {
+    "order": 253,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "event",
+    "title": "Event: Iktomi Spiritseeking Scrolls",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=XzkcxBH0Wu0"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=45hU8GX4Hk0"
+      }
+    ],
+    "id": "natlan-event-event-iktomi-spiritseeking-scrolls"
+  },
+  {
+    "order": 254,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "story",
+    "title": "Tribal Chronicles: Masters of the Night-wind • Act I & Act II",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Tribal Chronicles",
+    "id": "natlan-story-tribal-chronicles-masters-of-the-night-wind-act-i-act-ii"
+  },
+  {
+    "order": 255,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Dancin' in the Moonlight",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-dancin-in-the-moonlight"
+  },
+  {
+    "order": 256,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: From One Case to Another",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-from-one-case-to-another"
+  },
+  {
+    "order": 257,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: A Saurian Returns to the Nest",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-a-saurian-returns-to-the-nest"
+  },
+  {
+    "order": 258,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Charge Forward! Go, Go, Go!",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-charge-forward-go-go-go"
+  },
+  {
+    "order": 259,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Molting Season",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-molting-season"
+  },
+  {
+    "order": 260,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Every Aspect of a Warrior",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-every-aspect-of-a-warrior"
+  },
+  {
+    "order": 261,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: The Mystery of Tecoloapan Beach",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-the-mystery-of-tecoloapan-beach"
+  },
+  {
+    "order": 262,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Lost Traveler in the Ashen Realm",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-lost-traveler-in-the-ashen-realm"
+  },
+  {
+    "order": 263,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Open Your Heart to Me",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-open-your-heart-to-me"
+  },
+  {
+    "order": 264,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Twisted Extension",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-twisted-extension"
+  },
+  {
+    "order": 265,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: In the Footsteps of the Chosen of Dragons (continued)",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-in-the-footsteps-of-the-chosen-of-dragons-continued"
+  },
+  {
+    "order": 266,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Friends of Fire and Water",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-friends-of-fire-and-water"
+  },
+  {
+    "order": 267,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Stones, Coconuts, and Saurian Traffickers",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-stones-coconuts-and-saurian-traffickers"
+  },
+  {
+    "order": 268,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Sauro-Vet's Dilemma",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-sauro-vet-s-dilemma"
+  },
+  {
+    "order": 269,
+    "era": "5.x",
+    "update": "5.2",
+    "updateLabel": "5.2",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: The Lone Isle Named Night",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-the-lone-isle-named-night"
+  },
+  {
+    "order": 270,
+    "era": "5.x",
+    "update": "5.3",
+    "updateLabel": "5.3",
+    "region": "natlan",
+    "type": "archon",
+    "title": "Act V - Incandescent Ode of Resurrection",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-archon-act-v-incandescent-ode-of-resurrection"
+  },
+  {
+    "order": 271,
+    "era": "5.x",
+    "update": "5.3",
+    "updateLabel": "5.3",
+    "region": "natlan",
+    "type": "story",
+    "title": "SQ: Mavuika • As the Blazing Sun",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "character": "Mavuika",
+    "id": "natlan-story-sq-mavuika-as-the-blazing-sun"
+  },
+  {
+    "order": 272,
+    "era": "5.x",
+    "update": "5.3",
+    "updateLabel": "5.3",
+    "region": "natlan",
+    "type": "story",
+    "title": "Tribal Chronicles: Masters of the Night-wind",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Tribal Chronicles",
+    "id": "natlan-story-tribal-chronicles-masters-of-the-night-wind"
+  },
+  {
+    "order": 273,
+    "era": "5.x",
+    "update": "5.3",
+    "updateLabel": "5.3",
+    "region": "natlan",
+    "type": "event",
+    "title": "Event: Emblem of Steadfast Valor",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-event-event-emblem-of-steadfast-valor"
+  },
+  {
+    "order": 274,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "archon",
+    "title": "Act VI: A Space and Time for You",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-archon-act-vi-a-space-and-time-for-you"
+  },
+  {
+    "order": 275,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "story",
+    "title": "Tribal Chronicles: Collective of Plenty",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Tribal Chronicles",
+    "id": "natlan-story-tribal-chronicles-collective-of-plenty"
+  },
+  {
+    "order": 276,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: The Way Into the Mountain",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-the-way-into-the-mountain"
+  },
+  {
+    "order": 277,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: A Brief History of Rocks & Investigator of Ancient Ruins",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-a-brief-history-of-rocks-investigator-of-ancient-ruins"
+  },
+  {
+    "order": 278,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Attack of the... Purple Tepetlisaurus?",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-attack-of-the-purple-tepetlisaurus"
+  },
+  {
+    "order": 279,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Sing, Ho, For the Greatness of Fat!",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-sing-ho-for-the-greatness-of-fat"
+  },
+  {
+    "order": 280,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Is \"Intensity\" Really the Key?",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-is-intensity-really-the-key"
+  },
+  {
+    "order": 281,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Path to the Flaming Peaks",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-path-to-the-flaming-peaks"
+  },
+  {
+    "order": 282,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Chronicler of the Crumbling City",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-chronicler-of-the-crumbling-city"
+  },
+  {
+    "order": 283,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: A Finale Emberforged",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-a-finale-emberforged"
+  },
+  {
+    "order": 284,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Someday, We All Must Walk Alone",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-someday-we-all-must-walk-alone"
+  },
+  {
+    "order": 285,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "event",
+    "title": "Event: Tournament of Glory in Bloom",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=dcBcgb0KGGQ"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=Roq1f1o4r4w"
+      }
+    ],
+    "id": "natlan-event-event-tournament-of-glory-in-bloom"
+  },
+  {
+    "order": 286,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "liyue",
+    "type": "event",
+    "title": "Event: Lantern Rite • Springtime Charms",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Male Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=5jtgo_8R3AA"
+      },
+      {
+        "label": "Female Traveler Version",
+        "pov": "neutral",
+        "url": "https://www.youtube.com/watch?v=YfKX4vHATJ0"
+      }
+    ],
+    "id": "liyue-event-event-lantern-rite-springtime-charms"
+  },
+  {
+    "order": 287,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "event",
+    "title": "Event: Shuyu's Baffling Beetle Battle Bowl",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-event-event-shuyu-s-baffling-beetle-battle-bowl"
+  },
+  {
+    "order": 288,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "event",
+    "title": "Event: Tracing Vanishing Trails",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=PladCwsNfi8"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=7SaDBcywmnU"
+      }
+    ],
+    "id": "natlan-event-event-tracing-vanishing-trails"
+  },
+  {
+    "order": 289,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "event",
+    "title": "Event: Reel Ad-Venture",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-event-event-reel-ad-venture"
+  },
+  {
+    "order": 290,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "natlan",
+    "type": "event",
+    "title": "Event: Whirling Waltz",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=iZCqte_ZyQ8"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=_wCrKnvt3II"
+      }
+    ],
+    "id": "natlan-event-event-whirling-waltz"
+  },
+  {
+    "order": 291,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "inazuma",
+    "type": "event",
+    "title": "Event: Enchanted Tales of the Mikawa Festival",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx",
+      "google-site"
+    ],
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=MdPC0sApskU"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=ouOuzqHEBlo"
+      }
+    ],
+    "id": "inazuma-event-event-enchanted-tales-of-the-mikawa-festival"
+  },
+  {
+    "order": 292,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "mondstadt",
+    "type": "archon",
+    "title": "Archon Quest Interlude Act IV: Paralogism",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "subtype": "Interlude",
+    "id": "mondstadt-archon-archon-quest-interlude-act-iv-paralogism"
+  },
+  {
+    "order": 293,
+    "era": "5.x",
+    "update": "5.7",
+    "updateLabel": "5.7",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "WQ: The Festering Fang",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "mondstadt-world-wq-the-festering-fang"
+  },
+  {
+    "order": 294,
+    "era": "5.x",
+    "update": "5.8",
+    "updateLabel": "5.8",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Nord-Krai Archon Quest: A Song of the Welkin Moon Prelude: The Journey Home",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "nod-krai-archon-nord-krai-archon-quest-a-song-of-the-welkin-moon-prelude-the-jou"
+  },
+  {
+    "order": 295,
+    "era": "5.x",
+    "update": "5.8",
+    "updateLabel": "5.8",
+    "region": "natlan",
+    "type": "event",
+    "title": "Permanent Event: Sunspray Summer Resort",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-event-permanent-event-sunspray-summer-resort"
+  },
+  {
+    "order": 296,
+    "era": "5.x",
+    "update": "5.8",
+    "updateLabel": "5.8",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Encounters Always Happen on a Holiday & All Good Reunions Follow a Search",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-encounters-always-happen-on-a-holiday-all-good-reunions-follo"
+  },
+  {
+    "order": 297,
+    "era": "5.x",
+    "update": "5.8",
+    "updateLabel": "5.8",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Traces of Chroma",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-traces-of-chroma"
+  },
+  {
+    "order": 298,
+    "era": "5.x",
+    "update": "5.8",
+    "updateLabel": "5.8",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: Dreamy Paititi",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-dreamy-paititi"
+  },
+  {
+    "order": 299,
+    "era": "5.x",
+    "update": "5.8",
+    "updateLabel": "5.8",
+    "region": "natlan",
+    "type": "world",
+    "title": "WQ: The Last Survivor of Tenochtzitoc",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-world-wq-the-last-survivor-of-tenochtzitoc"
+  },
+  {
+    "order": 300,
+    "era": "5.x",
+    "update": "5.8",
+    "updateLabel": "5.8",
+    "region": "natlan",
+    "type": "event",
+    "title": "Event: Mementos of Teyvat",
+    "availability": "limited-event",
+    "importance": "filler",
+    "importanceSource": "spreadsheet",
+    "sources": [
+      "xlsx"
+    ],
+    "id": "natlan-event-event-mementos-of-teyvat"
+  },
+  {
+    "order": 301,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Song of the Welkin Moon: Act I — A Dance of Snowy Tides and Hoarfrost Groves",
+    "availability": "integrated-in-aq",
+    "importance": "core",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Lauma's Story Quest is integrated directly into this Archon Quest.",
+    "id": "nod-krai-archon-song-of-the-welkin-moon-act-i-a-dance-of-snowy-tides-and-hoarfro"
+  },
+  {
+    "order": 302,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Song of the Welkin Moon: Act II — Elegy of Dust and Lamplight",
+    "availability": "integrated-in-aq",
+    "importance": "core",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Flins' Story Quest is integrated directly into this Archon Quest.",
+    "id": "nod-krai-archon-song-of-the-welkin-moon-act-ii-elegy-of-dust-and-lamplight"
+  },
+  {
+    "order": 303,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "event",
+    "title": "Event: Clink Clank Clash",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Version Luna I / 6.0 Flagship Event.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=oC_PXbVhWQM"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=Le9dLrawwxc"
+      }
+    ],
+    "id": "nod-krai-event-event-clink-clank-clash"
+  },
+  {
+    "order": 304,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "hangout",
+    "title": "Silvermoon Hall: Selenic Chronicles (Part 1)",
+    "availability": "time-gated",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Selenic Chronicles",
+    "character": "Columbina",
+    "notes": "Weekly interactions with Columbina. Recommended before advancing past Act II so interactions make sense (6 weeks in-game).",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=7JM_AMKyY_Q"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=Cl1Ga-nCo_U&list=PL1x6-CR9wo-75tMxXRKpif-KlUaQjl4qt&index=1"
+      }
+    ],
+    "id": "nod-krai-hangout-silvermoon-hall-selenic-chronicles-part-1"
+  },
+  {
+    "order": 305,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "East of the Moon, West of the Sun",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Five parts scattered throughout Nod-Krai (three accessible in Luna I).",
+    "id": "nod-krai-world-east-of-the-moon-west-of-the-sun"
+  },
+  {
+    "order": 306,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Colors of Emptiness",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Go to Nothing Passage and complete the quest on each side.",
+    "id": "nod-krai-world-colors-of-emptiness"
+  },
+  {
+    "order": 307,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Polkka Beneath the Moon's Oracle",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Five parts across Hiisi Island; referenced in a later Nod-Krai World Quest.",
+    "id": "nod-krai-world-polkka-beneath-the-moon-s-oracle"
+  },
+  {
+    "order": 308,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Problem-Sorting Robot",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Meeting Point",
+    "notes": "Nod-Krai Meeting Point voiced mini World Quest (includes epilogue at max level).",
+    "id": "nod-krai-world-problem-sorting-robot"
+  },
+  {
+    "order": 309,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Blessings of the Frost Moon",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Meeting Point",
+    "notes": "Nod-Krai Meeting Point voiced mini World Quest (includes epilogue at max level).",
+    "id": "nod-krai-world-blessings-of-the-frost-moon"
+  },
+  {
+    "order": 310,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "To the Lighthouse",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Meeting Point",
+    "notes": "Nod-Krai Meeting Point voiced mini World Quest (includes epilogue at max level).",
+    "id": "nod-krai-world-to-the-lighthouse"
+  },
+  {
+    "order": 311,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Team Rigor, or Team Intuition?",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Minor Nod-Krai World Quest.",
+    "id": "nod-krai-world-team-rigor-or-team-intuition"
+  },
+  {
+    "order": 312,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Priorities First",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Minor Nod-Krai World Quest.",
+    "id": "nod-krai-world-priorities-first"
+  },
+  {
+    "order": 313,
+    "era": "6.x",
+    "update": "6.0",
+    "updateLabel": "6.0 / Luna I",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Drifting Toward a Promised Sky",
+    "availability": "permanent",
+    "importance": "filler",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Minor Nod-Krai World Quest.",
+    "id": "nod-krai-world-drifting-toward-a-promised-sky"
+  },
+  {
+    "order": 314,
+    "era": "6.x",
+    "update": "6.1",
+    "updateLabel": "6.1 / Luna II",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Song of the Welkin Moon: Act III — A Nation That Doesn't Exist",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "id": "nod-krai-archon-song-of-the-welkin-moon-act-iii-a-nation-that-doesn-t-exist"
+  },
+  {
+    "order": 315,
+    "era": "6.x",
+    "update": "6.1",
+    "updateLabel": "6.1 / Luna II",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Song of the Welkin Moon: Act IV — An Elegy For Faded Moonlight",
+    "availability": "integrated-in-aq",
+    "importance": "core",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Nefer's Story Quest is integrated directly into this quest. Good time to finish Luna I World Quests afterward before Act V.",
+    "id": "nod-krai-archon-song-of-the-welkin-moon-act-iv-an-elegy-for-faded-moonlight"
+  },
+  {
+    "order": 316,
+    "era": "6.x",
+    "update": "6.1",
+    "updateLabel": "6.1 / Luna II",
+    "region": "nod-krai",
+    "type": "hangout",
+    "title": "Silvermoon Hall: Selenic Chronicles (Part 2)",
+    "availability": "time-gated",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Selenic Chronicles",
+    "character": "Columbina",
+    "notes": "Second phase of weekly interactions with Columbina.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=8curzfRaFOs"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=N6qL0P5KdgY&list=PL1x6-CR9wo-6L3jMk8J-gBuXuslQmL_f4&index=1"
+      }
+    ],
+    "id": "nod-krai-hangout-silvermoon-hall-selenic-chronicles-part-2"
+  },
+  {
+    "order": 317,
+    "era": "6.x",
+    "update": "6.1",
+    "updateLabel": "6.1 / Luna II",
+    "region": "sumeru",
+    "type": "event",
+    "title": "Event: Ruins Exploration",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Version Luna II / 6.1 Flagship Event set in Sumeru; placed in Nod-Krai timeline between Act IV and Act V.",
+    "placementNote": "Set in Sumeru, placed here chronologically during 6.1 / Luna II.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=R4i1cV7ge20"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=HQy14R8dhYs"
+      }
+    ],
+    "id": "sumeru-event-event-ruins-exploration"
+  },
+  {
+    "order": 318,
+    "era": "6.x",
+    "update": "6.2",
+    "updateLabel": "6.2 / Luna III",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Song of the Welkin Moon: Act V — A Nocturne of the Far North",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Immediately flows into Act VI (~20 min before next stopping point).",
+    "id": "nod-krai-archon-song-of-the-welkin-moon-act-v-a-nocturne-of-the-far-north"
+  },
+  {
+    "order": 319,
+    "era": "6.x",
+    "update": "6.2",
+    "updateLabel": "6.2 / Luna III",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Song of the Welkin Moon: Act VI — Melting Moonlight in the Morning Mist",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Short time skip between Act VI and Act VII.",
+    "id": "nod-krai-archon-song-of-the-welkin-moon-act-vi-melting-moonlight-in-the-morning"
+  },
+  {
+    "order": 320,
+    "era": "6.x",
+    "update": "6.2",
+    "updateLabel": "6.2 / Luna III",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "The Empty Courtyard",
+    "availability": "missable",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Voiced epilogue World Quest to Act VI at Silvermoon Hall. Permanently missable if you advance the Archon Quest first.",
+    "id": "nod-krai-world-the-empty-courtyard"
+  },
+  {
+    "order": 321,
+    "era": "6.x",
+    "update": "6.2",
+    "updateLabel": "6.2 / Luna III",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "Draco Rubedo Chapter: Act I — The Magic Known as Storytelling",
+    "availability": "time-gated",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "character": "Durin",
+    "notes": "Durin's Story Quest (takes 5 real-time days to complete).",
+    "id": "mondstadt-story-draco-rubedo-chapter-act-i-the-magic-known-as-storytelling"
+  },
+  {
+    "order": 322,
+    "era": "6.x",
+    "update": "6.2",
+    "updateLabel": "6.2 / Luna III",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "Witch's Homework (Hexerei Tasks — Batch 1)",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Witch's Homework",
+    "notes": "Intro quest plus character tasks for Fischl, Sucrose, Razor, Albedo, Venti, Mona, Klee, and Durin (after his SQ). Requires owning the character to play.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=iNpD0cAksIQ"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=j7LxnA8U6ow"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=UTvXyEyLIFQ"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=tF5r230uuy4"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=y5LNbbDieFU"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=kIEmslw-y_Y"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=PjFqwsYQrDQ"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=ga_nKT77Olg"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=VbNvhcTdKQs"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=npoQmcZ2pag"
+      }
+    ],
+    "id": "mondstadt-story-witch-s-homework-hexerei-tasks-batch-1"
+  },
+  {
+    "order": 323,
+    "era": "6.x",
+    "update": "6.2",
+    "updateLabel": "6.2 / Luna III",
+    "region": "mondstadt",
+    "type": "event",
+    "title": "Event: Soulblazers' Snowbound Journey",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Version Luna III / 6.2 Flagship Event.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=Ttq6Pl5FsUY"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=eC4XNJ9LEf0"
+      }
+    ],
+    "id": "mondstadt-event-event-soulblazers-snowbound-journey"
+  },
+  {
+    "order": 324,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Song of the Welkin Moon: Act VII — A Traveler on a Winter's Night",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "No pause between Act VII and Act VIII.",
+    "id": "nod-krai-archon-song-of-the-welkin-moon-act-vii-a-traveler-on-a-winter-s-night"
+  },
+  {
+    "order": 325,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Song of the Welkin Moon: Act VIII — True Moon",
+    "availability": "integrated-in-aq",
+    "importance": "core",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Final act of the main Nod-Krai Archon Quest arc; Columbina's Story Quest is integrated.",
+    "id": "nod-krai-archon-song-of-the-welkin-moon-act-viii-true-moon"
+  },
+  {
+    "order": 326,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "nod-krai",
+    "type": "hangout",
+    "title": "Silvermoon Hall: Selenic Chronicles (Part 3)",
+    "availability": "time-gated",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Selenic Chronicles",
+    "character": "Columbina",
+    "notes": "Final phase of Columbina's Selenic Chronicles.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=pF8-1Akl2RY"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=gA1sOMRQUug&list=PL1x6-CR9wo-4R92MeroDwEb6zb3D8VcXG&index=1"
+      }
+    ],
+    "id": "nod-krai-hangout-silvermoon-hall-selenic-chronicles-part-3"
+  },
+  {
+    "order": 327,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "To Turn Each Sin Against the Sinner",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Talk to Janusz or purify a Sealing Pillar in Dreadshade Mire.",
+    "id": "nod-krai-world-to-turn-each-sin-against-the-sinner"
+  },
+  {
+    "order": 328,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Nightingale's Song",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "character": "Illuga",
+    "notes": "Unvoiced World Quest that functions as Illuga's Story Quest; auto-triggers near Piramida.",
+    "id": "nod-krai-world-nightingale-s-song"
+  },
+  {
+    "order": 329,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Echoes of a Forsaken Song",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Play the lyre at the center of Lake Amsvartnir.",
+    "id": "nod-krai-world-echoes-of-a-forsaken-song"
+  },
+  {
+    "order": 330,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Reverberation of Heroic Spirits",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Approach the camp north of the Pillar of Embla.",
+    "id": "nod-krai-world-reverberation-of-heroic-spirits"
+  },
+  {
+    "order": 331,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Witch's Lodge",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Meeting Point",
+    "notes": "Northern Nod-Krai Meeting Point World Quest.",
+    "id": "nod-krai-world-witch-s-lodge"
+  },
+  {
+    "order": 332,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "On This Intoxicating Night",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Meeting Point",
+    "notes": "Northern Nod-Krai Meeting Point World Quest.",
+    "id": "nod-krai-world-on-this-intoxicating-night"
+  },
+  {
+    "order": 333,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "The Moonlit Watcher",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Meeting Point",
+    "notes": "Northern Nod-Krai Meeting Point World Quest.",
+    "id": "nod-krai-world-the-moonlit-watcher"
+  },
+  {
+    "order": 334,
+    "era": "6.x",
+    "update": "6.3",
+    "updateLabel": "6.3 / Luna IV",
+    "region": "liyue",
+    "type": "event",
+    "title": "A Lanternlit Ode to the Silver Moon",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "character": "Zibai",
+    "notes": "Version Luna IV / 6.3 permanent Flagship Event. Doubles as the 6th Lantern Rite and Zibai's Story Quest.",
+    "id": "liyue-event-a-lanternlit-ode-to-the-silver-moon"
+  },
+  {
+    "order": 335,
+    "era": "6.x",
+    "update": "6.4",
+    "updateLabel": "6.4 / Luna V",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "Lupus Majoris Chapter: Act I — To Those Who Embark on the Expedition",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "character": "Varka",
+    "notes": "Varka's Story Quest.",
+    "id": "mondstadt-story-lupus-majoris-chapter-act-i-to-those-who-embark-on-the-expeditio"
+  },
+  {
+    "order": 336,
+    "era": "6.x",
+    "update": "6.4",
+    "updateLabel": "6.4 / Luna V",
+    "region": "mondstadt",
+    "type": "event",
+    "title": "Event: Homeward, He Who Caught the Wind",
+    "availability": "limited-event",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Version Luna V / 6.4 Flagship Event.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=zmPvu3JcwsI"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=3AGZxu1IgIE"
+      }
+    ],
+    "id": "mondstadt-event-event-homeward-he-who-caught-the-wind"
+  },
+  {
+    "order": 337,
+    "era": "6.x",
+    "update": "6.4",
+    "updateLabel": "6.4 / Luna V",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "Witch's Homework: The Untitled Question",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Witch's Homework",
+    "character": "Varka",
+    "notes": "Varka's Hexerei Task.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=iNpD0cAksIQ"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=j7LxnA8U6ow"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=UTvXyEyLIFQ"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=tF5r230uuy4"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=y5LNbbDieFU"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=kIEmslw-y_Y"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=PjFqwsYQrDQ"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=ga_nKT77Olg"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=VbNvhcTdKQs"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=npoQmcZ2pag"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=Uw7oNb85Zoo"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=r9O_lSgx6aQ"
+      }
+    ],
+    "id": "mondstadt-story-witch-s-homework-the-untitled-question"
+  },
+  {
+    "order": 338,
+    "era": "6.x",
+    "update": "6.4",
+    "updateLabel": "6.4 / Luna V",
+    "region": "mondstadt",
+    "type": "world",
+    "title": "A Long Day in the Mountains",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Dornman Port Mondstadt expansion main World Quest.",
+    "id": "mondstadt-world-a-long-day-in-the-mountains"
+  },
+  {
+    "order": 339,
+    "era": "6.x",
+    "update": "6.5",
+    "updateLabel": "6.5 / Luna VI",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Beyond Silver and Fine Gold",
+    "availability": "time-gated",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Meeting Point",
+    "character": "Nicole",
+    "notes": "Four-week quest at Nicole's meeting point.",
+    "id": "nod-krai-world-beyond-silver-and-fine-gold"
+  },
+  {
+    "order": 340,
+    "era": "6.x",
+    "update": "6.5",
+    "updateLabel": "6.5 / Luna VI",
+    "region": "nod-krai",
+    "type": "story",
+    "title": "Alcyon Chapter: Act I — Up! Towards Homecoming Wings",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "character": "Linnea",
+    "notes": "Linnea's Story Quest. Finish Little One follow-up in Natlan first for best context.",
+    "id": "nod-krai-story-alcyon-chapter-act-i-up-towards-homecoming-wings"
+  },
+  {
+    "order": 341,
+    "era": "6.x",
+    "update": "6.5",
+    "updateLabel": "6.5 / Luna VI",
+    "region": "nod-krai",
+    "type": "event",
+    "title": "Event: Where Waves Meet the Reef",
+    "availability": "limited-event",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Version Luna VI / 6.5 Flagship Event.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=uESWy53AsM8"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=e1o6rzsPC7k"
+      }
+    ],
+    "id": "nod-krai-event-event-where-waves-meet-the-reef"
+  },
+  {
+    "order": 342,
+    "era": "6.x",
+    "update": "6.6",
+    "updateLabel": "6.6 / Luna VII",
+    "region": "nod-krai",
+    "type": "event",
+    "title": "Event: Phantasmal Pals",
+    "availability": "limited-event",
+    "importance": "low",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Version Luna VII / 6.6 Flagship Event; placed right after Lantern Rite in the Google Site guide.",
+    "placementNote": "Released in 6.6 / Luna VII; placed earlier right after 6.3 Lantern Rite in Ch 37.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=rgDce8zCmLc"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=2lcHBCwBxkE"
+      }
+    ],
+    "id": "nod-krai-event-event-phantasmal-pals"
+  },
+  {
+    "order": 343,
+    "era": "6.x",
+    "update": "6.6",
+    "updateLabel": "6.6 / Luna VII",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Song of the Welkin Moon: Act IX — As All Falls to Emptiness",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Return to Sumeru storyline inside the Song of the Welkin Moon arc.",
+    "id": "nod-krai-archon-song-of-the-welkin-moon-act-ix-as-all-falls-to-emptiness"
+  },
+  {
+    "order": 344,
+    "era": "6.x",
+    "update": "6.6",
+    "updateLabel": "6.6 / Luna VII",
+    "region": "nod-krai",
+    "type": "archon",
+    "title": "Song of the Welkin Moon: Act X — Of Myriad Paths, Flux, and Dissolution",
+    "availability": "permanent",
+    "importance": "core",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Continuous follow-up to Act IX.",
+    "id": "nod-krai-archon-song-of-the-welkin-moon-act-x-of-myriad-paths-flux-and-dissoluti"
+  },
+  {
+    "order": 345,
+    "era": "6.x",
+    "update": "6.7",
+    "updateLabel": "6.7 / Luna VIII",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "Lepus Miles Chapter: Act I — A Knight's Legacy",
+    "availability": "permanent",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "character": "Lohen",
+    "notes": "Lohen's Story Quest.",
+    "id": "mondstadt-story-lepus-miles-chapter-act-i-a-knight-s-legacy"
+  },
+  {
+    "order": 346,
+    "era": "6.x",
+    "update": "6.7",
+    "updateLabel": "6.7 / Luna VIII",
+    "region": "mondstadt",
+    "type": "story",
+    "title": "Witch's Homework (Prune, Nicole, Lohen)",
+    "availability": "permanent",
+    "importance": "low",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Witch's Homework",
+    "notes": "Hexerei Tasks for Prune, Nicole, and Lohen.",
+    "videoLinks": [
+      {
+        "label": "Aether Version",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=iNpD0cAksIQ"
+      },
+      {
+        "label": "Lumine Version",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=j7LxnA8U6ow"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=UTvXyEyLIFQ"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=tF5r230uuy4"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=y5LNbbDieFU"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=kIEmslw-y_Y"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=PjFqwsYQrDQ"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=ga_nKT77Olg"
+      },
+      {
+        "label": "Aether",
+        "pov": "aether",
+        "url": "https://www.youtube.com/watch?v=VbNvhcTdKQs"
+      },
+      {
+        "label": "Lumine",
+        "pov": "lumine",
+        "url": "https://www.youtube.com/watch?v=npoQmcZ2pag"
+      }
+    ],
+    "id": "mondstadt-story-witch-s-homework-prune-nicole-lohen"
+  },
+  {
+    "order": 347,
+    "era": "6.x",
+    "update": "6.7",
+    "updateLabel": "6.7 / Luna VIII",
+    "region": "nod-krai",
+    "type": "world",
+    "title": "Moon Gazing",
+    "availability": "permanent",
+    "importance": "very-important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Main World Quest unlocking Dunanna Pit.",
+    "id": "nod-krai-world-moon-gazing"
+  },
+  {
+    "order": 348,
+    "era": "6.x",
+    "update": "6.7",
+    "updateLabel": "6.7 / Luna VIII",
+    "region": "nod-krai",
+    "type": "event",
+    "title": "Sunny Summer Fontinalia",
+    "availability": "permanent",
+    "importance": "important",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "notes": "Version Luna VIII / 6.7 permanent event quest.",
+    "id": "nod-krai-event-sunny-summer-fontinalia"
+  },
+  {
+    "order": 349,
+    "era": "6.x",
+    "update": "6.7",
+    "updateLabel": "6.7 / Luna VIII",
+    "region": "nod-krai",
+    "type": "hangout",
+    "title": "Sandrone's Tea Parties",
+    "availability": "missable",
+    "importance": "medium",
+    "importanceSource": "inferred",
+    "sources": [
+      "google-site"
+    ],
+    "subtype": "Anecdotes",
+    "character": "Sandrone",
+    "notes": "Character-gated interactions with Snezhnaya lore crumbs (especially Arlecchino); watch video if you don't own Sandrone.",
+    "id": "nod-krai-hangout-sandrone-s-tea-parties"
+  }
+]

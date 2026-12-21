@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "cutoffUpdate": "6.7",
+  "eras": [
+    {
+      "id": "1.x",
+      "label": "1.x — Mondstadt & Liyue",
+      "order": 1,
+      "regionSummary": "Mondstadt, Liyue"
+    },
+    {
+      "id": "2.x",
+      "label": "2.x — Inazuma",
+      "order": 2,
+      "regionSummary": "Inazuma, Liyue (Chasm)"
+    },
+    {
+      "id": "3.x",
+      "label": "3.x — Sumeru",
+      "order": 3,
+      "regionSummary": "Sumeru"
+    },
+    {
+      "id": "4.x",
+      "label": "4.x — Fontaine",
+      "order": 4,
+      "regionSummary": "Fontaine, Liyue (Chenyu Vale)"
+    },
+    {
+      "id": "5.x",
+      "label": "5.x — Natlan",
+      "order": 5,
+      "regionSummary": "Natlan, Mondstadt"
+    },
+    {
+      "id": "6.x",
+      "label": "6.x — Nod-Krai (Song of the Welkin Moon)",
+      "order": 6,
+      "regionSummary": "Nod-Krai, Mondstadt (Dornman Port)"
+    }
+  ],
+  "updates": [
+    {
+      "id": "1.0",
+      "era": "1.x",
+      "label": "1.0",
+      "order": 1,
+      "chapterRef": "Ch 1–2"
+    },
+    {
+      "id": "1.1",
+      "era": "1.x",
+      "label": "1.1",
+      "order": 2,
+      "chapterRef": "Ch 3"
+    },
+    {
+      "id": "1.2",
+      "era": "1.x",
+      "label": "1.2",
+      "order": 3,
+      "chapterRef": "Ch 4"
+    },
+    {
+      "id": "1.3",
+      "era": "1.x",
+      "label": "1.3",
+      "order": 4,
+      "chapterRef": "Ch 4–5"
+    },
+    {
+      "id": "1.4",
+      "era": "1.x",
+      "label": "1.4",
+      "order": 5,
+      "chapterRef": "Ch 5"
+    },
+    {
+      "id": "1.5",
+      "era": "1.x",
+      "label": "1.5",
+      "order": 6,
+      "chapterRef": "Ch 5"
+    },
+    {
+      "id": "1.6",
+      "era": "1.x",
+      "label": "1.6",
+      "order": 7,
+      "chapterRef": "Ch 6"
+    },
+    {
+      "id": "2.0",
+      "era": "2.x",
+      "label": "2.0",
+      "order": 8,
+      "chapterRef": "Ch 7"
+    },
+    {
+      "id": "2.1",
+      "era": "2.x",
+      "label": "2.1",
+      "order": 9,
+      "chapterRef": "Ch 8"
+    },
+    {
+      "id": "2.2",
+      "era": "2.x",
+      "label": "2.2",
+      "order": 10,
+      "chapterRef": "Ch 9"
+    },
+    {
+      "id": "2.3",
+      "era": "2.x",
+      "label": "2.3",
+      "order": 11,
+      "chapterRef": "Ch 10"
+    },
+    {
+      "id": "2.4",
+      "era": "2.x",
+      "label": "2.4",
+      "order": 12,
+      "chapterRef": "Ch 11"
+    },
+    {
+      "id": "2.5",
+      "era": "2.x",
+      "label": "2.5",
+      "order": 13,
+      "chapterRef": "Ch 11"
+    },
+    {
+      "id": "2.6",
+      "era": "2.x",
+      "label": "2.6",
+      "order": 14,
+      "chapterRef": "Ch 12–13"
+    },
+    {
+      "id": "2.7",
+      "era": "2.x",
+      "label": "2.7",
+      "order": 15,
+      "chapterRef": "Ch 12"
+    },
+    {
+      "id": "2.8",
+      "era": "2.x",
+      "label": "2.8",
+      "order": 16,
+      "chapterRef": "Ch 14"
+    },
+    {
+      "id": "3.0",
+      "era": "3.x",
+      "label": "3.0",
+      "order": 17,
+      "chapterRef": "Ch 15"
+    },
+    {
+      "id": "3.1",
+      "era": "3.x",
+      "label": "3.1",
+      "order": 18,
+      "chapterRef": "Ch 15"
+    },
+    {
+      "id": "3.2",
+      "era": "3.x",
+      "label": "3.2",
+      "order": 19,
+      "chapterRef": "Ch 15"
+    },
+    {
+      "id": "3.3",
+      "era": "3.x",
+      "label": "3.3",
+      "order": 20,
+      "chapterRef": "Ch 16"
+    },
+    {
+      "id": "3.4",
+      "era": "3.x",
+      "label": "3.4",
+      "order": 21,
+      "chapterRef": "Ch 17"
+    },
+    {
+      "id": "3.5",
+      "era": "3.x",
+      "label": "3.5",
+      "order": 22,
+      "chapterRef": "Ch 18"
+    },
+    {
+      "id": "3.6",
+      "era": "3.x",
+      "label": "3.6",
+      "order": 23,
+      "chapterRef": "Ch 19"
+    },
+    {
+      "id": "3.7",
+      "era": "3.x",
+      "label": "3.7",
+      "order": 24,
+      "chapterRef": "Ch 19"
+    },
+    {
+      "id": "3.8",
+      "era": "3.x",
+      "label": "3.8",
+      "order": 25,
+      "chapterRef": "Ch 20"
+    },
+    {
+      "id": "4.0",
+      "era": "4.x",
+      "label": "4.0",
+      "order": 26,
+      "chapterRef": "Ch 21"
+    },
+    {
+      "id": "4.1",
+      "era": "4.x",
+      "label": "4.1",
+      "order": 27,
+      "chapterRef": "Ch 21"
+    },
+    {
+      "id": "4.2",
+      "era": "4.x",
+      "label": "4.2",
+      "order": 28,
+      "chapterRef": "Ch 21"
+    },
+    {
+      "id": "4.3",
+      "era": "4.x",
+      "label": "4.3",
+      "order": 29,
+      "chapterRef": "Ch 22"
+    },
+    {
+      "id": "4.4",
+      "era": "4.x",
+      "label": "4.4",
+      "order": 30,
+      "chapterRef": "Ch 23"
+    },
+    {
+      "id": "4.5",
+      "era": "4.x",
+      "label": "4.5",
+      "order": 31,
+      "chapterRef": "Ch 23"
+    },
+    {
+      "id": "4.6",
+      "era": "4.x",
+      "label": "4.6",
+      "order": 32,
+      "chapterRef": "Ch 24"
+    },
+    {
+      "id": "4.7",
+      "era": "4.x",
+      "label": "4.7",
+      "order": 33,
+      "chapterRef": "Ch 25"
+    },
+    {
+      "id": "4.8",
+      "era": "4.x",
+      "label": "4.8",
+      "order": 34,
+      "chapterRef": "Ch 26"
+    },
+    {
+      "id": "5.0",
+      "era": "5.x",
+      "label": "5.0",
+      "order": 35,
+      "chapterRef": "Ch 27"
+    },
+    {
+      "id": "5.1",
+      "era": "5.x",
+      "label": "5.1",
+      "order": 36,
+      "chapterRef": "Ch 27"
+    },
+    {
+      "id": "5.2",
+      "era": "5.x",
+      "label": "5.2",
+      "order": 37,
+      "chapterRef": "Ch 27"
+    },
+    {
+      "id": "5.3",
+      "era": "5.x",
+      "label": "5.3",
+      "order": 38,
+      "chapterRef": "Ch 28"
+    },
+    {
+      "id": "5.4",
+      "era": "5.x",
+      "label": "5.4",
+      "order": 39,
+      "chapterRef": "Ch 29"
+    },
+    {
+      "id": "5.5",
+      "era": "5.x",
+      "label": "5.5",
+      "order": 40,
+      "chapterRef": "Ch 29"
+    },
+    {
+      "id": "5.6",
+      "era": "5.x",
+      "label": "5.6",
+      "order": 41,
+      "chapterRef": "Ch 30"
+    },
+    {
+      "id": "5.7",
+      "era": "5.x",
+      "label": "5.7",
+      "order": 42,
+      "chapterRef": "Ch 31–32"
+    },
+    {
+      "id": "5.8",
+      "era": "5.x",
+      "label": "5.8",
+      "order": 43,
+      "chapterRef": "Ch 33"
+    },
+    {
+      "id": "6.0",
+      "era": "6.x",
+      "label": "6.0 / Luna I",
+      "order": 44,
+      "chapterRef": "Ch 34"
+    },
+    {
+      "id": "6.1",
+      "era": "6.x",
+      "label": "6.1 / Luna II",
+      "order": 45,
+      "chapterRef": "Ch 34"
+    },
+    {
+      "id": "6.2",
+      "era": "6.x",
+      "label": "6.2 / Luna III",
+      "order": 46,
+      "chapterRef": "Ch 35–36"
+    },
+    {
+      "id": "6.3",
+      "era": "6.x",
+      "label": "6.3 / Luna IV",
+      "order": 47,
+      "chapterRef": "Ch 36–37"
+    },
+    {
+      "id": "6.4",
+      "era": "6.x",
+      "label": "6.4 / Luna V",
+      "order": 48,
+      "chapterRef": "Ch 36"
+    },
+    {
+      "id": "6.5",
+      "era": "6.x",
+      "label": "6.5 / Luna VI",
+      "order": 49,
+      "chapterRef": "Ch 38"
+    },
+    {
+      "id": "6.6",
+      "era": "6.x",
+      "label": "6.6 / Luna VII",
+      "order": 50,
+      "chapterRef": "Ch 37, 39"
+    },
+    {
+      "id": "6.7",
+      "era": "6.x",
+      "label": "6.7 / Luna VIII",
+      "order": 51,
+      "chapterRef": "Ch 40"
+    }
+  ]
+}
