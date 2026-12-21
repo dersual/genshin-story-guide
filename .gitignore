@@ -1,0 +1,18 @@
+# Raw source spreadsheet (405 MB, mostly embedded xl/media images)
+Genshin Story & Quest Order Guide.xlsx
+*.xlsx
+
+# Node / Vite build outputs
+node_modules/
+dist/
+.vite/
+
+# Local extraction cache / raw scraped HTML
+data-raw/
+*.tmp
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
