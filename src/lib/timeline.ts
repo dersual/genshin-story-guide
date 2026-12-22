@@ -1,6 +1,9 @@
-import type { TimelineIndex, StoryEntry, TimelineEra } from "../types/story";
+import type { TimelineIndex, StoryEntry } from "../types/story";
 
-export function readTimeline(timeline: TimelineEra[]) {
+import { assertTimeline } from "./validateData";
+
+export function readTimeline(timeline: unknown) {
+  assertTimeline(timeline);
   const timelineIndex: TimelineIndex = { eras: [], updates: [] };
   const entries: StoryEntry[] = [];
   for (const era of timeline) {

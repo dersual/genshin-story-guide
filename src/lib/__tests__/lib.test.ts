@@ -90,7 +90,7 @@ describe("committed dataset integrity", () => {
     const res = validateDataset(committedEntries, committedOverrides);
     expect(res.valid, res.errors.join("\n")).toBe(true);
 
-    const timeline = readTimeline(committedEntries as TimelineEra[]);
+    const timeline = readTimeline(committedEntries);
     const counts = new Map<string, number>();
     for (const e of timeline.entries) {
       counts.set(e.update, (counts.get(e.update) ?? 0) + 1);
@@ -161,6 +161,23 @@ describe("validateDataset", () => {
 });
 
 describe("timeline", () => {
+  it("identifies a missing updates list before building the timeline", () => {
+    expect(() => readTimeline([{ era: "1.x", label: "Mondstadt" }])).toThrow(
+      "timeline[0].updates: expected a non-empty array",
+    );
+  });
+
+  it("reports invalid fields without coercing objects or skipping empty slots", () => {
+    const era = sampleTimeline[0]!;
+    const update = era.updates[0]!;
+    expect(() => readTimeline([{ ...era, label: 42 }])).toThrow("timeline[0].label");
+    expect(() => readTimeline([{ ...era, updates: Array(1) }])).toThrow("timeline[0].updates[0]");
+    const invalidQuest = { ...update.quests[0], region: { toString: null } };
+    expect(() =>
+      readTimeline([{ ...era, updates: [{ ...update, quests: [invalidQuest] }] }]),
+    ).toThrow("timeline[0].updates[0].quests[0].region");
+  });
+
   it("numbers quests across updates and defaults ordinary quests to permanent", () => {
     expect(sampleEntries.map((e) => [e.order, e.updateLabel, e.availability])).toEqual([
       [1, "1.0", "permanent"],

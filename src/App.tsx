@@ -2,7 +2,6 @@
 import { AlertTriangle, ChevronDown, Compass, ArrowUp } from "lucide-react";
 import { readTimeline } from "./lib/timeline";
 import entriesJson from "./data/story-entries.json";
-import type { TimelineEra } from "./types/story";
 import {
   EMPTY_FILTERS,
   filterEntries,
@@ -21,7 +20,7 @@ import { FilterBar } from "./components/FilterBar";
 import { StoryEntryRow } from "./components/StoryEntryRow";
 import { ProgressModal } from "./components/ProgressModal";
 
-const { timelineIndex, entries: allEntries } = readTimeline(entriesJson as TimelineEra[]);
+const { timelineIndex, entries: allEntries } = readTimeline(entriesJson);
 const validEntryIds = new Set(allEntries.map((e) => e.id));
 
 function ToggleButton({

@@ -1,3 +1,4 @@
+import type { TimelineEra } from "../types/story";
 import { safeHttpUrl } from "./urls";
 
 const QUEST_TYPES = new Set<string>(["archon", "story", "hangout", "world", "event"]);
@@ -48,6 +49,12 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+function describeValue(value: unknown): string {
+  if (value === null) return "null";
+  if (typeof value === "object" || typeof value === "function") return typeof value;
+  return String(value);
+}
+
 export function validateDataset(timeline: unknown, rawOverrides?: unknown): ValidationResult {
   const errors: string[] = [];
   const entryIds = new Set<string>();
@@ -72,10 +79,10 @@ export function validateDataset(timeline: unknown, rawOverrides?: unknown): Vali
     }
 
     if (typeof item.region !== "string" || !REGIONS.has(item.region)) {
-      errors.push(`${prefix}.region: invalid value "${String(item.region)}"`);
+      errors.push(`${prefix}.region: invalid value "${describeValue(item.region)}"`);
     }
     if (typeof item.type !== "string" || !QUEST_TYPES.has(item.type)) {
-      errors.push(`${prefix}.type: invalid value "${String(item.type)}"`);
+      errors.push(`${prefix}.type: invalid value "${describeValue(item.type)}"`);
     }
     if (!isNonEmptyString(item.title) || item.title !== item.title.trim()) {
       errors.push(`${prefix}.title: must be a trimmed non-empty string`);
@@ -84,10 +91,10 @@ export function validateDataset(timeline: unknown, rawOverrides?: unknown): Vali
       item.availability !== undefined &&
       (typeof item.availability !== "string" || !AVAILABILITIES.has(item.availability))
     ) {
-      errors.push(`${prefix}.availability: invalid value "${String(item.availability)}"`);
+      errors.push(`${prefix}.availability: invalid value "${describeValue(item.availability)}"`);
     }
     if (typeof item.importance !== "string" || !IMPORTANCES.has(item.importance)) {
-      errors.push(`${prefix}.importance: invalid value "${String(item.importance)}"`);
+      errors.push(`${prefix}.importance: invalid value "${describeValue(item.importance)}"`);
     }
     for (const field of OPTIONAL_STRING_FIELDS) {
       const val = item[field];
@@ -101,17 +108,17 @@ export function validateDataset(timeline: unknown, rawOverrides?: unknown): Vali
         errors.push(`${prefix}.videoLinks: must be an array`);
       } else {
         const seenUrls = new Set<string>();
-        item.videoLinks.forEach((vl, vIdx) => {
+        for (const [vIdx, vl] of item.videoLinks.entries()) {
           if (!isPlainObject(vl)) {
             errors.push(`${prefix}.videoLinks[${vIdx}]: must be an object`);
-            return;
+            continue;
           }
           if (!isNonEmptyString(vl.label) || vl.label !== vl.label.trim()) {
             errors.push(`${prefix}.videoLinks[${vIdx}].label: must be a trimmed non-empty string`);
           }
           if (typeof vl.url !== "string" || safeHttpUrl(vl.url) === null) {
             errors.push(
-              `${prefix}.videoLinks[${vIdx}].url: invalid http(s) URL "${String(vl.url)}"`,
+              `${prefix}.videoLinks[${vIdx}].url: invalid http(s) URL "${describeValue(vl.url)}"`,
             );
           } else if (seenUrls.has(vl.url)) {
             errors.push(`${prefix}.videoLinks[${vIdx}].url: duplicate URL "${vl.url}"`);
@@ -119,10 +126,38 @@ export function validateDataset(timeline: unknown, rawOverrides?: unknown): Vali
             seenUrls.add(vl.url);
           }
           if (vl.pov !== undefined && (typeof vl.pov !== "string" || !VIDEO_POVS.has(vl.pov))) {
-            errors.push(`${prefix}.videoLinks[${vIdx}].pov: invalid value "${String(vl.pov)}"`);
+            errors.push(
+              `${prefix}.videoLinks[${vIdx}].pov: invalid value "${describeValue(vl.pov)}"`,
+            );
           }
-        });
+        }
       }
+    }
+  }
+
+  function checkUpdate(update: unknown, path: string) {
+    if (!isPlainObject(update)) {
+      errors.push(`${path}: expected an object`);
+      return;
+    }
+    if (!isNonEmptyString(update.update)) {
+      errors.push(`${path}.update: expected a version string`);
+    } else if (updateIds.has(update.update)) {
+      errors.push(`${path}: duplicate update ${update.update}`);
+    } else {
+      updateIds.add(update.update);
+    }
+    for (const key of ["label", "chapterRef"]) {
+      if (update[key] !== undefined && !isNonEmptyString(update[key])) {
+        errors.push(`${path}.${key}: expected text`);
+      }
+    }
+    if (!Array.isArray(update.quests) || !update.quests.length) {
+      errors.push(`${path}.quests: expected a non-empty array`);
+      return;
+    }
+    for (const [i, quest] of update.quests.entries()) {
+      checkQuest(quest, `${path}.quests[${i}]`);
     }
   }
 
@@ -131,37 +166,24 @@ export function validateDataset(timeline: unknown, rawOverrides?: unknown): Vali
   }
   for (const [index, era] of timeline.entries()) {
     const path = `timeline[${index}]`;
-    if (
-      !isPlainObject(era) ||
-      !isNonEmptyString(era.era) ||
-      !isNonEmptyString(era.label) ||
-      !Array.isArray(era.updates) ||
-      !era.updates.length
-    ) {
-      errors.push(`${path}: expected era, label and non-empty updates`);
+    if (!isPlainObject(era)) {
+      errors.push(`${path}: expected an object`);
       continue;
     }
-    if (eraIds.has(era.era)) errors.push(`${path}: duplicate era ${era.era}`);
-    eraIds.add(era.era);
+    if (!isNonEmptyString(era.era)) {
+      errors.push(`${path}.era: expected an era ID`);
+    } else if (eraIds.has(era.era)) {
+      errors.push(`${path}: duplicate era ${era.era}`);
+    } else {
+      eraIds.add(era.era);
+    }
+    if (!isNonEmptyString(era.label)) errors.push(`${path}.label: expected text`);
+    if (!Array.isArray(era.updates) || !era.updates.length) {
+      errors.push(`${path}.updates: expected a non-empty array`);
+      continue;
+    }
     for (const [i, update] of era.updates.entries()) {
-      const section = `${path}.updates[${i}]`;
-      if (
-        !isPlainObject(update) ||
-        !isNonEmptyString(update.update) ||
-        !Array.isArray(update.quests) ||
-        !update.quests.length
-      ) {
-        errors.push(`${section}: expected update and non-empty quests`);
-        continue;
-      }
-      if (updateIds.has(update.update))
-        errors.push(`${section}: duplicate update ${update.update}`);
-      updateIds.add(update.update);
-      for (const key of ["label", "chapterRef"]) {
-        if (update[key] !== undefined && !isNonEmptyString(update[key]))
-          errors.push(`${section}.${key}: expected text`);
-      }
-      update.quests.forEach((quest, j) => checkQuest(quest, `${section}.quests[${j}]`));
+      checkUpdate(update, `${path}.updates[${i}]`);
     }
   }
 
@@ -180,7 +202,7 @@ export function validateDataset(timeline: unknown, rawOverrides?: unknown): Vali
         for (const [oldId, newId] of Object.entries(idAliases)) {
           if (typeof newId !== "string" || !entryIds.has(newId)) {
             errors.push(
-              `overrides.idAliases["${oldId}"]: target "${String(newId)}" not found in entries`,
+              `overrides.idAliases["${oldId}"]: target "${describeValue(newId)}" not found in entries`,
             );
           }
         }
@@ -203,4 +225,9 @@ export function validateDataset(timeline: unknown, rawOverrides?: unknown): Vali
   }
 
   return { valid: errors.length === 0, errors };
+}
+
+export function assertTimeline(timeline: unknown): asserts timeline is TimelineEra[] {
+  const result = validateDataset(timeline);
+  if (!result.valid) throw new Error(result.errors.join("\n"));
 }
