@@ -64,7 +64,6 @@ export const StoryEntryRow = memo(function StoryEntryRow({
           {entry.notes && <p>{entry.notes}</p>}
           {entry.placementNote && <p>{entry.placementNote}</p>}
           {entry.conflictSummary && <p>{entry.conflictSummary}</p>}
-          {entry.importanceSource === "inferred" && <p>The importance rating is an estimate.</p>}
           {entry.videoLinks?.map((link) => {
             const href = safeHttpUrl(link.url);
             if (!href) return null;

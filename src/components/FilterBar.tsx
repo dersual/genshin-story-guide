@@ -12,7 +12,7 @@ import {
   QUEST_TYPE_LABELS,
   REGION_LABELS,
 } from "../lib/presentation";
-import type { Metadata, QuestType } from "../types/story";
+import type { TimelineIndex, QuestType } from "../types/story";
 function FilterChoices<T extends string>({
   label,
   options,
@@ -51,22 +51,24 @@ export function FilterBar({
   filters,
   onChange,
   count,
-  metadata,
+  timelineIndex,
 }: {
   filters: FilterState;
   onChange: (filters: FilterState) => void;
   count: number;
-  metadata: Metadata;
+  timelineIndex: TimelineIndex;
 }) {
-  const updates = metadata.updates.filter(
+  const updates = timelineIndex.updates.filter(
     (update) => !filters.eras.length || filters.eras.includes(update.era),
   );
   const eras = (
     <FilterChoices
       label="Era"
       selected={filters.eras}
-      options={metadata.eras.map((era) => [era.id, era.id])}
-      onSelect={(era) => onChange(selectEras(filters, toggleChoice(filters.eras, era), metadata))}
+      options={timelineIndex.eras.map((era) => [era.id, era.id])}
+      onSelect={(era) =>
+        onChange(selectEras(filters, toggleChoice(filters.eras, era), timelineIndex))
+      }
     />
   );
   const moreCount =
@@ -112,7 +114,7 @@ export function FilterBar({
             selected={filters.updates}
             options={updates.map((update) => [update.id, update.label])}
             onSelect={(update) =>
-              onChange(selectUpdates(filters, toggleChoice(filters.updates, update), metadata))
+              onChange(selectUpdates(filters, toggleChoice(filters.updates, update), timelineIndex))
             }
           />
           <FilterChoices

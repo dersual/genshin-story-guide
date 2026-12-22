@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import committedMeta from "../../data/metadata.json";
+import { readTimeline } from "../timeline";
 import committedEntries from "../../data/story-entries.json";
 import committedOverrides from "../../../data/overrides.json";
-import type { Metadata, StoryEntry } from "../../types/story";
+import type { TimelineEra } from "../../types/story";
 import { safeHttpUrl } from "../urls";
 import { validateDataset } from "../validateData";
 import {
@@ -22,95 +22,82 @@ import {
   STORAGE_KEY,
 } from "../progress";
 
-const sampleMeta: Metadata = {
-  schemaVersion: 1,
-  cutoffUpdate: "6.7",
-  eras: [
-    {
-      id: "1.x",
-      label: "1.x — Mondstadt",
-      order: 1,
-      regionSummary: "Mondstadt",
-    },
-    { id: "6.x", label: "6.x — Nod-Krai", order: 2, regionSummary: "Nod-Krai" },
-  ],
-  updates: [
-    { id: "1.0", era: "1.x", label: "1.0", order: 1 },
-    { id: "1.1", era: "1.x", label: "1.1", order: 2 },
-    { id: "6.7", era: "6.x", label: "6.7 / Luna VIII", order: 3 },
-  ],
-};
-
-const sampleEntries: StoryEntry[] = [
+const sampleTimeline: TimelineEra[] = [
   {
-    id: "mondstadt-archon-act-1",
-    order: 1,
     era: "1.x",
-    update: "1.0",
-    updateLabel: "1.0",
-    region: "mondstadt",
-    type: "archon",
-    title: "The Outlander Who Caught the Wind",
-    availability: "permanent",
-    importance: "core",
-    importanceSource: "spreadsheet",
-    sources: ["xlsx"],
-  },
-  {
-    id: "mondstadt-event-unreconciled-stars",
-    order: 2,
-    era: "1.x",
-    update: "1.1",
-    updateLabel: "1.1",
-    region: "mondstadt",
-    type: "event",
-    title: "Unreconciled Stars",
-    availability: "limited-event",
-    importance: "important",
-    importanceSource: "spreadsheet",
-    notes: "Scaramouche introduction",
-    videoLinks: [
+    label: "Mondstadt",
+    updates: [
       {
-        label: "Aether",
-        pov: "aether",
-        url: "https://www.youtube.com/watch?v=abc",
+        update: "1.0",
+        quests: [
+          {
+            id: "mondstadt-archon-act-1",
+            region: "mondstadt",
+            type: "archon",
+            title: "The Outlander Who Caught the Wind",
+            importance: "core",
+          },
+        ],
+      },
+      {
+        update: "1.1",
+        quests: [
+          {
+            id: "mondstadt-event-unreconciled-stars",
+            region: "mondstadt",
+            type: "event",
+            title: "Unreconciled Stars",
+            availability: "limited-event",
+            importance: "important",
+            notes: "Scaramouche introduction",
+            videoLinks: [
+              { label: "Aether", pov: "aether", url: "https://www.youtube.com/watch?v=abc" },
+            ],
+          },
+        ],
       },
     ],
-    sources: ["xlsx", "google-site"],
   },
   {
-    id: "nod-krai-hangout-selenic-part-1",
-    order: 3,
     era: "6.x",
-    update: "6.7",
-    updateLabel: "6.7 / Luna VIII",
-    region: "nod-krai",
-    type: "hangout",
-    subtype: "Selenic Chronicles",
-    title: "Silvermoon Hall: Selenic Chronicles (Part 1)",
-    character: "Columbina",
-    availability: "time-gated",
-    importance: "medium",
-    importanceSource: "inferred",
-    placementNote: "Finish before continuing Act III",
-    sources: ["google-site"],
+    label: "Nod-Krai",
+    updates: [
+      {
+        update: "6.7",
+        label: "6.7 / Luna VIII",
+        quests: [
+          {
+            id: "nod-krai-hangout-selenic-part-1",
+            region: "nod-krai",
+            type: "hangout",
+            subtype: "Selenic Chronicles",
+            title: "Silvermoon Hall: Selenic Chronicles (Part 1)",
+            character: "Columbina",
+            availability: "time-gated",
+            importance: "medium",
+            placementNote: "Finish before continuing Act III",
+          },
+        ],
+      },
+    ],
   },
 ];
-
+const { timelineIndex: sampleIndex, entries: sampleEntries } = readTimeline(sampleTimeline);
 const validIds = new Set(sampleEntries.map((e) => e.id));
 
 describe("committed dataset integrity", () => {
   it("passes canonical validation with zero errors, no empty updates, and no -event-event- IDs", () => {
-    const res = validateDataset(committedMeta, committedEntries, committedOverrides);
+    const res = validateDataset(committedEntries, committedOverrides);
     expect(res.valid, res.errors.join("\n")).toBe(true);
 
+    const timeline = readTimeline(committedEntries as TimelineEra[]);
     const counts = new Map<string, number>();
-    for (const e of committedEntries) {
+    for (const e of timeline.entries) {
       counts.set(e.update, (counts.get(e.update) ?? 0) + 1);
       expect(e.id).not.toContain("-event-event-");
       expect(/silverwing/i.test(e.title)).toBe(false);
     }
-    for (const upd of committedMeta.updates) {
+    for (const upd of timeline.timelineIndex.updates) {
       expect(counts.get(upd.id) ?? 0, `Empty update: ${upd.label}`).toBeGreaterThan(0);
     }
   });
@@ -130,8 +117,8 @@ describe("safeHttpUrl", () => {
 });
 
 describe("validateDataset", () => {
-  it("accepts valid metadata, entries, and overrides", () => {
-    const res = validateDataset(sampleMeta, sampleEntries, {
+  it("accepts a valid timeline and overrides", () => {
+    const res = validateDataset(sampleTimeline, {
       idAliases: {},
       entries: {
         "nod-krai-hangout-selenic-part-1": { importance: "very-important" },
@@ -142,45 +129,44 @@ describe("validateDataset", () => {
     expect(res.errors).toEqual([]);
   });
 
-  it("rejects string-coerced orders, invalid cutoffUpdate, bad optional fields, and bad overrides", () => {
-    const badMeta = {
-      ...sampleMeta,
-      cutoffUpdate: "9.9",
-      eras: [{ ...sampleMeta.eras[0]!, order: "1" }, sampleMeta.eras[1]!],
+  it("rejects duplicate updates, invalid quests and bad override references", () => {
+    const update = sampleTimeline[0]!.updates[0]!;
+    const badQuest = {
+      ...update.quests[0],
+      id: "BAD ID",
+      notes: 123,
+      region: "unknown",
+      videoLinks: [
+        { label: "A", url: "https://example.com" },
+        { label: "B", url: "https://example.com" },
+      ],
     };
-    const badEntries = [
-      { ...sampleEntries[0]!, order: "1", id: "BAD ID", notes: 123 },
+    const res = validateDataset(
+      [{ era: "1.x", label: "Mondstadt", updates: [update, { ...update, quests: [badQuest] }] }],
       {
-        ...sampleEntries[1]!,
-        order: 2,
-        sources: ["xlsx", "xlsx"],
-        videoLinks: [
-          { label: "A", url: "https://example.com" },
-          { label: "B", url: "https://example.com" },
-        ],
+        idAliases: { old: "missing-id" },
+        entries: { "mondstadt-archon-act-1": "not-an-object" },
+        pairingOverrides: { a: 42 },
       },
-      {
-        ...sampleEntries[2]!,
-        order: 3,
-        region: "snezhnaya",
-        updateLabel: "WRONG",
-      },
-    ];
-    const res = validateDataset(badMeta, badEntries, {
-      idAliases: { old: "missing-id" },
-      entries: { "mondstadt-event-unreconciled-stars": "not-an-object" },
-      pairingOverrides: { a: 42 },
-    });
+    );
     expect(res.valid).toBe(false);
-    expect(res.errors.some((e) => e.includes("cutoffUpdate"))).toBe(true);
-    expect(res.errors.some((e) => e.includes("positive integer"))).toBe(true);
+    expect(res.errors.some((e) => e.includes("duplicate update"))).toBe(true);
     expect(res.errors.some((e) => e.includes("lowercase ASCII"))).toBe(true);
     expect(res.errors.some((e) => e.includes(".notes"))).toBe(true);
-    expect(res.errors.some((e) => e.includes("duplicate source"))).toBe(true);
     expect(res.errors.some((e) => e.includes("duplicate URL"))).toBe(true);
     expect(res.errors.some((e) => e.includes("region"))).toBe(true);
     expect(res.errors.some((e) => e.includes("patch must be a plain object"))).toBe(true);
     expect(res.errors.some((e) => e.includes("pairingOverrides"))).toBe(true);
+  });
+});
+
+describe("timeline", () => {
+  it("numbers quests across updates and defaults ordinary quests to permanent", () => {
+    expect(sampleEntries.map((e) => [e.order, e.updateLabel, e.availability])).toEqual([
+      [1, "1.0", "permanent"],
+      [2, "1.1", "limited-event"],
+      [3, "6.7 / Luna VIII", "time-gated"],
+    ]);
   });
 });
 
@@ -244,13 +230,21 @@ describe("filters", () => {
   });
 
   it("syncs Eras and Updates cleanly and hides empty Updates when filtering", () => {
-    const afterEra = selectEras({ ...EMPTY_FILTERS, updates: ["1.0", "6.7"] }, ["6.x"], sampleMeta);
+    const afterEra = selectEras(
+      { ...EMPTY_FILTERS, updates: ["1.0", "6.7"] },
+      ["6.x"],
+      sampleIndex,
+    );
     expect(afterEra.updates).toEqual(["6.7"]);
 
-    const afterUpd = selectUpdates({ ...EMPTY_FILTERS, eras: ["6.x"] }, ["1.0", "6.7"], sampleMeta);
+    const afterUpd = selectUpdates(
+      { ...EMPTY_FILTERS, eras: ["6.x"] },
+      ["1.0", "6.7"],
+      sampleIndex,
+    );
     expect(afterUpd.eras).toEqual(["1.x", "6.x"]);
 
-    const groups = groupEntriesByEraAndUpdate([sampleEntries[2]!], sampleMeta, true);
+    const groups = groupEntriesByEraAndUpdate([sampleEntries[2]!], sampleIndex, true);
     expect(groups.length).toBe(1);
     expect(groups[0]?.era.id).toBe("6.x");
     expect(groups[0]?.updates.length).toBe(1);

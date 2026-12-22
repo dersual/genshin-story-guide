@@ -1,12 +1,12 @@
 import type {
   Availability,
-  EraMeta,
+  EraHeading,
   Importance,
-  Metadata,
+  TimelineIndex,
   QuestType,
   Region,
   StoryEntry,
-  UpdateMeta,
+  UpdateHeading,
 } from "../types/story";
 
 export type ProgressFilter = "all" | "remaining" | "completed";
@@ -34,12 +34,12 @@ export const EMPTY_FILTERS: FilterState = {
 };
 
 export interface UpdateGroup {
-  update: UpdateMeta;
+  update: UpdateHeading;
   entries: StoryEntry[];
 }
 
 export interface EraGroup {
-  era: EraMeta;
+  era: EraHeading;
   updates: UpdateGroup[];
   totalCount: number;
 }
@@ -61,13 +61,15 @@ export function hasActiveFilters(filters: FilterState): boolean {
 export function selectEras(
   current: FilterState,
   nextEras: string[],
-  metadata: Metadata,
+  timelineIndex: TimelineIndex,
 ): FilterState {
   if (nextEras.length === 0) {
     return { ...current, eras: [] };
   }
   const eraSet = new Set(nextEras);
-  const validUpdates = new Set(metadata.updates.filter((u) => eraSet.has(u.era)).map((u) => u.id));
+  const validUpdates = new Set(
+    timelineIndex.updates.filter((u) => eraSet.has(u.era)).map((u) => u.id),
+  );
   return {
     ...current,
     eras: nextEras,
@@ -79,12 +81,12 @@ export function selectEras(
 export function selectUpdates(
   current: FilterState,
   nextUpdates: string[],
-  metadata: Metadata,
+  timelineIndex: TimelineIndex,
 ): FilterState {
   if (nextUpdates.length === 0 || current.eras.length === 0) {
     return { ...current, updates: nextUpdates };
   }
-  const eraByUpdate = new Map(metadata.updates.map((u) => [u.id, u.era]));
+  const eraByUpdate = new Map(timelineIndex.updates.map((u) => [u.id, u.era]));
   const neededEras = new Set(current.eras);
   for (const updId of nextUpdates) {
     const era = eraByUpdate.get(updId);
@@ -92,7 +94,7 @@ export function selectUpdates(
   }
   return {
     ...current,
-    eras: metadata.eras.filter((e) => neededEras.has(e.id)).map((e) => e.id),
+    eras: timelineIndex.eras.filter((e) => neededEras.has(e.id)).map((e) => e.id),
     updates: nextUpdates,
   };
 }
@@ -141,7 +143,7 @@ export function filterEntries(
 
 export function groupEntriesByEraAndUpdate(
   entries: readonly StoryEntry[],
-  metadata: Metadata,
+  timelineIndex: TimelineIndex,
   hideEmptyUpdates: boolean,
 ): EraGroup[] {
   const byUpdate = new Map<string, StoryEntry[]>();
@@ -154,14 +156,11 @@ export function groupEntriesByEraAndUpdate(
     }
   }
 
-  const orderedEras = [...metadata.eras].sort((a, b) => a.order - b.order);
-  const orderedUpdates = [...metadata.updates].sort((a, b) => a.order - b.order);
-
   const groups: EraGroup[] = [];
-  for (const era of orderedEras) {
+  for (const era of timelineIndex.eras) {
     const updateGroups: UpdateGroup[] = [];
     let totalCount = 0;
-    for (const upd of orderedUpdates) {
+    for (const upd of timelineIndex.updates) {
       if (upd.era !== era.id) continue;
       const list = byUpdate.get(upd.id) ?? [];
       if (hideEmptyUpdates && list.length === 0) continue;

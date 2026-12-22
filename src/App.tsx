@@ -1,8 +1,8 @@
 ﻿import { useCallback, useMemo, useState, useEffect, type ReactNode } from "react";
 import { AlertTriangle, ChevronDown, Compass, ArrowUp } from "lucide-react";
-import metadataJson from "./data/metadata.json";
+import { readTimeline } from "./lib/timeline";
 import entriesJson from "./data/story-entries.json";
-import type { Metadata, StoryEntry } from "./types/story";
+import type { TimelineEra } from "./types/story";
 import {
   EMPTY_FILTERS,
   filterEntries,
@@ -21,8 +21,7 @@ import { FilterBar } from "./components/FilterBar";
 import { StoryEntryRow } from "./components/StoryEntryRow";
 import { ProgressModal } from "./components/ProgressModal";
 
-const metadata = metadataJson as Metadata;
-const allEntries = entriesJson as StoryEntry[];
+const { timelineIndex, entries: allEntries } = readTimeline(entriesJson as TimelineEra[]);
 const validEntryIds = new Set(allEntries.map((e) => e.id));
 
 function ToggleButton({
@@ -124,7 +123,7 @@ export function App() {
 
   const eraGroups = useMemo(
     () =>
-      groupEntriesByEraAndUpdate(filteredEntries, metadata, activeFilters).map((group) => {
+      groupEntriesByEraAndUpdate(filteredEntries, timelineIndex, activeFilters).map((group) => {
         const updates = group.updates.map((update) => ({
           ...update,
           done: update.entries.reduce(
@@ -216,7 +215,7 @@ export function App() {
       filters={filters}
       onChange={updateFilters}
       count={filteredEntries.length}
-      metadata={metadata}
+      timelineIndex={timelineIndex}
     />
   );
   const visibleUpdateIds = eraGroups
@@ -228,7 +227,7 @@ export function App() {
         <div className="era-nav-item" data-era={era.order} key={era.id}>
           <button className="era-link" onClick={() => jump("era-" + era.id, era.id)}>
             <span className="era-version">{era.id}</span>
-            <span>{era.label.split(" — ")[1]?.split(" (")[0] ?? era.regionSummary}</span>
+            <span>{era.label.split(" (")[0]}</span>
           </button>
         </div>
       ))}
@@ -268,8 +267,7 @@ export function App() {
                 onClick={() => setCollapsedEras((previous) => toggleInSet(previous, era.id))}
               >
                 <span className="era-heading-title">
-                  <span className="era-heading-version">{era.id}</span>{" "}
-                  {era.label.split(" — ")[1] ?? era.regionSummary}
+                  <span className="era-heading-version">{era.id}</span> {era.label}
                 </span>
                 <span className="section-count">
                   {done}/{totalCount} done
@@ -389,7 +387,7 @@ export function App() {
           >
             Genshin Impact Story Guide
           </a>{" "}
-          (1.0–6.7 / Luna VIII).
+          ({timelineIndex.updates[0]?.label}–{timelineIndex.updates.at(-1)?.label}).
         </footer>
       </main>
       <BackToTop />{" "}

@@ -5,8 +5,6 @@ export type Availability =
 
 export type Importance = "core" | "very-important" | "important" | "medium" | "low" | "filler";
 
-export type ImportanceSource = "spreadsheet" | "inferred";
-
 export type Region =
   | "mondstadt"
   | "liyue"
@@ -16,8 +14,6 @@ export type Region =
   | "natlan"
   | "nod-krai"
   | "cross-region";
-
-export type DataSource = "xlsx" | "google-site";
 
 export interface VideoLink {
   label: string;
@@ -38,34 +34,46 @@ export interface StoryEntry {
   character?: string;
   availability: Availability;
   importance: Importance;
-  importanceSource: ImportanceSource;
   notes?: string;
   placementNote?: string;
   conflictSummary?: string;
   videoLinks?: VideoLink[];
-  sources: DataSource[];
 }
 
-export interface EraMeta {
+export type Quest = Omit<
+  StoryEntry,
+  "order" | "era" | "update" | "updateLabel" | "availability"
+> & {
+  availability?: Availability;
+};
+
+export interface TimelineEra {
+  era: string;
+  label: string;
+  updates: {
+    update: string;
+    label?: string;
+    chapterRef?: string;
+    quests: Quest[];
+  }[];
+}
+
+export interface EraHeading {
   id: string;
   label: string;
   order: number;
-  regionSummary: string;
 }
 
-export interface UpdateMeta {
+export interface UpdateHeading {
   id: string;
   era: string;
   label: string;
-  order: number;
   chapterRef?: string;
 }
 
-export interface Metadata {
-  schemaVersion: 1;
-  cutoffUpdate: string;
-  eras: EraMeta[];
-  updates: UpdateMeta[];
+export interface TimelineIndex {
+  eras: EraHeading[];
+  updates: UpdateHeading[];
 }
 
 export interface OverridesFile {

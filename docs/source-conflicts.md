@@ -6,7 +6,7 @@ The spreadsheet covers Eras 1.x–5.x. The Google Site extends through 6.7 / Lun
 
 - The timeline ends before *Snezhnaya Teasers* in Chapter 40. *Silverwing in Pursuit of the Moon* belongs to Version 7.1 and falls outside that cutoff.
 - The spreadsheet color `FF1155CC` marks Interlude Archon Quests as `very-important`. Main-story Archon Quests are rated `core`.
-- The Google Site has no spreadsheet fill-color ratings for Era 6.x. To review the current estimates, find entries with `"era": "6.x"` and `"importanceSource": "inferred"` in the [bundled timeline](../src/data/story-entries.json). See the [contributor guide](../CONTRIBUTING.md#edit-an-existing-entry) to change a rating.
+- The Google Site has no spreadsheet fill-color ratings for Era 6.x. To review the current estimates, see the `6.x` Era in the [bundled timeline](../src/data/story-entries.json). See the [contributor guide](../CONTRIBUTING.md#edit-an-existing-entry) to change a rating.
 
 ## Placement and duplicates
 

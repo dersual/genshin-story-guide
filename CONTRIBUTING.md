@@ -2,74 +2,67 @@
 
 For a quest correction, edit [story-entries.json](src/data/story-entries.json). The app bundles this JSON array directly. Most edits only need this file. For local setup, see the [README](README.md#run-locally).
 
-## Add a Story Entry
+## Suggest a quest or question its order
 
-1. Search the array by title and character to check whether the quest already exists.
-2. Find the target Update in [metadata.json](src/data/metadata.json). Copy its `id` into `update`, its `label` into `updateLabel`, and its `era` into `era`. For example, Update `6.0` uses the label `6.0 / Luna I` and Era `6.x`.
-3. Insert one object at the intended timeline position. Give it a unique, stable `id` using lowercase ASCII letters, digits, and hyphens. Existing IDs commonly start with the region and quest type. Avoid the duplicated segment `-event-event-`.
-4. Set `order` to the entry’s position in the **whole timeline**. If you insert at position 3, the previous entry 3 becomes 4 and each later entry moves up one number. Keep the JSON array in that same order. The UI groups by Era and Update and preserves array order within each Update.
+Open a GitHub issue with the quest title and Update. For a placement question, name the quests immediately before and after it. If you have a suggested order, explain why it fits and link a source if available. A question alone is welcome. You can leave the JSON edit to a maintainer.
 
-This existing Kaeya entry shows the format. Use it as a reference when writing a new object.
+For example, “Should I play *Ruins Exploration* between Acts IV and V in Update 6.1? It takes place in Sumeru, so I'm unsure where it fits.” Check the [placement decisions](docs/source-conflicts.md) for previously discussed entries.
+
+## Timeline file structure
+
+The file is an array of Eras. Each Era contains its Updates, and each Update contains its quests. The positions in these three arrays set the play order. This shortened example shows Kaeya inside Update 1.0 with the five required quest fields.
 
 ```json
-{
-  "order": 2,
-  "era": "1.x",
-  "update": "1.0",
-  "updateLabel": "1.0",
-  "region": "mondstadt",
-  "type": "story",
-  "title": "Kaeya • Secret Pirate Treasure",
-  "availability": "permanent",
-  "importance": "medium",
-  "importanceSource": "spreadsheet",
-  "sources": ["xlsx"],
-  "character": "Kaeya",
-  "notes": "Kaeya's Story Quest is available at AR5. If you like Kaeya, let him help you with the riddles.",
-  "id": "mondstadt-story-kaeya-secret-pirate-treasure"
-}
+[
+  {
+    "era": "1.x",
+    "label": "Mondstadt & Liyue",
+    "updates": [
+      {
+        "update": "1.0",
+        "chapterRef": "Ch 1–2",
+        "quests": [
+          {
+            "title": "Kaeya • Secret Pirate Treasure",
+            "id": "mondstadt-story-kaeya-secret-pirate-treasure",
+            "type": "story",
+            "region": "mondstadt",
+            "importance": "medium"
+          }
+        ]
+      }
+    ]
+  }
+]
 ```
 
-### Required fields
+The app reads the Era and Update headings from this file to build its navigation and filter options. Edit the timeline here once.
 
-| Field | Format or accepted values |
-| --- | --- |
-| `id` | Unique slug. Saved checkmarks and JSON backups refer to this exact string. |
-| `order` | Positive integer. Across all entries, every number from 1 through the entry count appears once. |
-| `era`, `update`, `updateLabel` | Strings matching the same Update in metadata. Keep version numbers quoted. |
-| `title` | Nonempty display title with no leading or trailing whitespace. |
-| `region` | `mondstadt`, `liyue`, `inazuma`, `sumeru`, `fontaine`, `natlan`, `nod-krai`, `cross-region` |
-| `type` | `archon`, `story`, `hangout`, `world`, `event` |
-| `availability` | `permanent`, `limited-event`, `time-gated`, `integrated-in-aq`, `missable` |
-| `importance` | `core`, `very-important`, `important`, `medium`, `low`, `filler` |
-| `importanceSource` | `spreadsheet` for a rating taken from the spreadsheet legend. Use `inferred` for an estimate. |
-| `sources` | Nonempty array containing `xlsx`, `google-site`, or both. Include each supporting source once. |
+## Add a Story Entry
+
+Open [story-entries.json](src/data/story-entries.json). Each Era contains Updates. Each Update contains a `quests` list in recommended play order. Search for the title first to avoid a duplicate.
+
+Find the Update and insert the quest between the two quests players should play before and after it. Check the [guide sources](README.md#sources-and-credits) or the [placement decisions](docs/source-conflicts.md) if the position is unclear. For example, *Ruins Exploration* takes place in Sumeru but belongs in Update 6.1 after *Silvermoon Hall: Selenic Chronicles (Part 2)*.
+
+- `title` is the displayed quest name. Use a single, stable ID in the format `region-type-title` for each new quest. Use lowercase ASCII letters, digits, and hyphens. Existing IDs are save keys. Keep them when correcting a title, type, or region.
+- `type` accepts `archon`, `story`, `hangout`, `world`, or `event`.
+- `region` accepts `mondstadt`, `liyue`, `inazuma`, `sumeru`, `fontaine`, `natlan`, `nod-krai`, or `cross-region`.
+- `importance` accepts `core`, `very-important`, `important`, `medium`, `low`, or `filler`.
 
 ### Optional fields
 
-Use `character` and `subtype` for character names and more specific quest classifications. Use `notes` for player guidance, `placementNote` for why an entry occurs here, and `conflictSummary` when the sources disagree. These five fields take strings.
+Permanent availability is the default. For a limited event, add `"availability": "limited-event"`. Other exceptions are `time-gated`, `integrated-in-aq`, and `missable`.
 
-Use `videoLinks` for recordings. Each object needs a trimmed, nonempty `label` and an absolute HTTP or HTTPS `url`. An optional `pov` identifies `aether`, `lumine`, or `neutral`. List each URL once per entry. Omit optional fields that do not apply. See the [Story Entry types](src/types/story.ts) and [data validator](src/lib/validateData.ts) for the exact contract.
+Add `character` when a name helps players search. Add `notes` for player guidance, such as an unlock requirement. Use `subtype` for a more specific classification, `placementNote` to explain an unusual position, or `conflictSummary` to explain a source disagreement. For recordings, supply `videoLinks` with a label and an HTTP or HTTPS URL for each link. An optional `pov` accepts `aether`, `lumine`, or `neutral`.
 
 ## Edit an existing entry
 
-- **Correct a title, note, or rating.** Find the object by `id` and change the relevant fields in place. Keep the same ID even if the title or region changes. The app matches saved progress and imported backups against current IDs.
-- **Move a quest.** Move the object to its new position and renumber the affected range. For a move across Updates, also copy the destination’s `era`, `update`, and `updateLabel`.
-- **Resolve a disagreement.** Explain the placement in `placementNote` or the source difference in `conflictSummary` if it helps players. Record a reusable editorial decision in the [source notes](docs/source-conflicts.md).
-- **Work with overrides.** The validator checks references in [overrides.json](data/overrides.json). The app reads the bundled entries directly, and its progress loader does not apply ID aliases. An override alone cannot change a displayed entry or migrate a renamed ID.
+Edit the quest in place. To change play order, move the quest to the intended position. To move it to a different Update, move it into that Update's list. The guide calculates the displayed numbers from the complete timeline.
 
-### If the Update is missing
+## Add an Update or Era
 
-The current coverage ends at `6.7 / Luna VIII`. For an in-scope Update, add its `id`, `era`, `label`, and numeric `order` to `metadata.updates`. Include at least one Story Entry for it. `chapterRef` is optional. Update orders form their own sequence from 1 across all Eras. If coverage is being extended, also update `cutoffUpdate`, the displayed version range, and the documented cutoff. A new Era needs a unique `id`, a `label`, a `regionSummary`, and the next Era `order`.
+Insert an Update in its Era's `updates` list. Give it an `update` version string and a nonempty `quests` list. Use `label` when the displayed version includes a name such as `6.0 / Luna I`. Use `chapterRef` for a guide chapter reference. For a new Era, add an object with `era` (such as `6.x`), `label` (the Era name), and `updates`. Update the documented coverage when extending the timeline.
 
 ## Verify and submit
 
-```sh
-npm run validate:data
-npm test
-npm run dev
-```
-
-In the local guide, find the entry under its Update. Check its neighbors, filters, expanded notes, and any recording links. For example, a `duplicate order value` means two entries share a position. An `updateLabel: expected` error gives the exact label to copy from metadata.
-
-In the pull request, identify the affected entry and Update, link the source for the change, and list the checks you ran. For changes to the app, also run `npm run lint`, `npm run format:check`, `npm run typecheck`, and `npm run build`. See the [coding standards](CODING_STANDARDS.md).
+Run `npm run validate:data` and `npm test`. Open the guide with `npm run dev` and check the quest's neighbors, filters, and details. In the pull request, identify the quest and Update, link the source for the change, and list your checks. For code changes, see the [coding standards](CODING_STANDARDS.md).

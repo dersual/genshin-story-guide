@@ -25,7 +25,7 @@ Whether a Story Entry can still be played in-game (`permanent`, `limited-event`,
 _Avoid_: Status, State (reserved for user completion progress)
 
 **Importance**:
-A story-relevance rating derived from the spreadsheet's color legend (`core`, `very-important`, `important`, `medium`, `low`, `filler`), paired with its provenance (`spreadsheet` or `inferred`).
+A story-relevance rating derived from the spreadsheet's color legend (`core`, `very-important`, `important`, `medium`, `low`, `filler`).
 _Avoid_: Priority, Rank, Weight
 
 **Conflict Report**:
