@@ -69,7 +69,7 @@ Run `npm run validate:data` and `npm test`. Open the guide with `npm run dev` an
 
 ## Commit titles
 
-Use `type: short description`. Start the description with a verb and say what changed.
+Use `type: short description`. Start the description with a verb and say what changed. Add a scope when it helps, as in `fix(timeline): keep quest order`.
 
 | Prefix | Use it for | Example |
 | --- | --- | --- |
@@ -80,4 +80,4 @@ Use `type: short description`. Start the description with a verb and say what ch
 | `refactor` | Code changes that preserve behavior | `refactor: simplify quest grouping` |
 | `style` | Code formatting | `style: format timeline helpers` |
 
-Run `npm ci` to install the local commit title hook. If the hook rejects a title, correct the first line of the commit message and try again. Git's generated merge, revert, fixup, and squash titles are accepted.
+Run `npm ci` to install the local commit title hook. Commitlint checks the title when you commit and uses its usual exceptions for titles such as merges and fixups. If it reports an error, correct the title and try again.
