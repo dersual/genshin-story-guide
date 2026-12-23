@@ -57,7 +57,10 @@ export function hasActiveFilters(filters: FilterState): boolean {
   );
 }
 
-/** Reconcile Era selections by dropping any Updates outside the newly chosen Eras. */
+/**
+ * Drop selected Updates outside the selected Eras.
+ * Clearing the Era filter keeps any selected Updates.
+ */
 export function selectEras(
   current: FilterState,
   nextEras: string[],
@@ -77,7 +80,10 @@ export function selectEras(
   };
 }
 
-/** Narrow active Era selection when choosing Updates so Era + Update filters never contradict. */
+/**
+ * If the Era filter is already active, include the Era of each selected Update.
+ * This keeps a selected Update from being excluded by the Era filter.
+ */
 export function selectUpdates(
   current: FilterState,
   nextUpdates: string[],
@@ -99,7 +105,10 @@ export function selectUpdates(
   };
 }
 
-/** OR within a facet, AND across facets, case-insensitive substring search. */
+/**
+ * Match any selected value within one filter and require a match across all active filters.
+ * Search matches text anywhere in the searchable fields and ignores case.
+ */
 export function filterEntries(
   entries: readonly StoryEntry[],
   filters: FilterState,
@@ -141,6 +150,10 @@ export function filterEntries(
   });
 }
 
+/**
+ * Use the timeline's Era and Update order and keep Story Entries in input order.
+ * With `hideEmptyUpdates` enabled, omit Updates with no matches and Eras with no remaining Updates.
+ */
 export function groupEntriesByEraAndUpdate(
   entries: readonly StoryEntry[],
   timelineIndex: TimelineIndex,

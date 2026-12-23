@@ -53,6 +53,11 @@ function resolveStorage(explicit?: Storage | null): {
   }
 }
 
+/**
+ * Load checkmarks for Story Entries that still exist in the timeline.
+ * If the stored JSON is invalid, set `corruptRawPresent` so the guide can pause saves
+ * until the player chooses to clear the stored data.
+ */
 export function loadProgress(
   validIds: ReadonlySet<string>,
   explicitStorage?: Storage | null,
@@ -150,6 +155,10 @@ export function saveProgress(
   }
 }
 
+/**
+ * Delete the stored progress after the player confirms. The caller checks
+ * whether the stored data is corrupt before offering this action.
+ */
 export function clearCorruptProgress(explicitStorage?: Storage | null): SaveProgressResult {
   const { storage, error } = resolveStorage(explicitStorage);
   if (error || !storage) {
@@ -184,6 +193,10 @@ export function formatExportFilename(date = new Date()): string {
   return `genshin-story-progress-${yyyy}-${mm}-${dd}.json`;
 }
 
+/**
+ * Validate a backup and prepare the import preview.
+ * Report unknown IDs and count repeats so the preview can show what the guide will skip.
+ */
 export function parseProgressImport(
   rawText: string,
   validEntryIds: ReadonlySet<string>,
@@ -256,6 +269,10 @@ export function parseProgressImport(
   };
 }
 
+/**
+ * Return the next set of checkmarks. Merge keeps current checkmarks and adds
+ * imported ones. Replace keeps only the checkmarks from the backup.
+ */
 export function applyProgressImport(
   current: ReadonlySet<string>,
   importedValidIds: readonly string[],
