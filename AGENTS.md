@@ -1,9 +1,30 @@
 # AGENTS.md — Repository Operating Manual
 
+## Stack and checks
+
+This is a React and TypeScript site built with Vite. Use Node.js 22 and npm. Run `npm ci` from the repository root to install dependencies.
+
+- App code lives in `src/`. The quest timeline is in [src/data/story-entries.json](src/data/story-entries.json).
+- Vitest tests live in `src/lib/__tests__/` and `src/components/__tests__/`.
+- Use `npm run dev` to open the site locally.
+
+The [PR workflow](.github/workflows/pull-request.yml) runs these checks:
+
+```sh
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
+npm run build
+```
+
+The build validates the quest data first. To validate the data on its own, run `npm run validate:data`.
+
 ## 1. Technical English & Communication (ASD-STE100)
 
 - Write short, direct sentences with one main action per sentence.
 - Use active voice and consistent technical terms. Avoid conversational filler.
+- Write commit titles as `type: short description`. See [Commit titles](CONTRIBUTING.md#commit-titles) for the prefixes and examples.
 - Format code and file references as clickable links (`file:///path#L10-L20`).
 - **Surface Ambiguity**: If multiple interpretations or simpler approaches exist, state them explicitly before implementing.
 

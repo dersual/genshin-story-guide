@@ -66,3 +66,18 @@ Insert an Update in its Era's `updates` list. Give it an `update` version string
 ## Verify and submit
 
 Run `npm run validate:data` and `npm test`. Open the guide with `npm run dev` and check the quest's neighbors, filters, and details. In the pull request, identify the quest and Update, link the source for the change, and list your checks. For code changes, see the [coding standards](CODING_STANDARDS.md).
+
+## Commit titles
+
+Use `type: short description`. Start the description with a verb and say what changed. Add a scope when it helps, as in `fix(timeline): keep quest order`.
+
+| Prefix | Use it for | Example |
+| --- | --- | --- |
+| `feat` | New behavior | `feat: filter quests by completion` |
+| `fix` | Corrections to code or quest data | `fix: move Ruins Exploration to Update 6.1` |
+| `docs` | Documentation | `docs: explain how to add a quest` |
+| `chore` | Maintenance and tooling | `chore: update development dependencies` |
+| `refactor` | Code changes that preserve behavior | `refactor: simplify quest grouping` |
+| `style` | Code formatting | `style: format timeline helpers` |
+
+Run `npm ci` to install the local commit title hook. Commitlint checks the title when you commit and uses its usual exceptions for titles such as merges and fixups. If it reports an error, correct the title and try again.
