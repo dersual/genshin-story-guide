@@ -26,8 +26,9 @@ const { timelineIndex, entries: allEntries } = readTimeline(entriesJson);
 const validEntryIds = new Set(allEntries.map((e) => e.id));
 
 /**
- * Focus a quest or section after a checkmark changes the list.
- * Fall back to the start of the timeline if that target has disappeared.
+ * Restore keyboard focus after a checkmark changes the filtered list.
+ *
+ * @param id - The target element's ID. If it is missing, focus the start of the timeline.
  */
 function focusTimeline(id: string) {
   const target = document.getElementById(id) ?? document.getElementById("timeline-start");

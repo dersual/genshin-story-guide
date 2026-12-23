@@ -57,6 +57,10 @@ function resolveStorage(explicit?: Storage | null): {
  * Load checkmarks for Story Entries that still exist in the timeline.
  * If the stored JSON is invalid, set `corruptRawPresent` so the guide can pause saves
  * until the player chooses to clear the stored data.
+ *
+ * @param validIds - The quest IDs in the current timeline. Ignore stored IDs outside this set.
+ * @param explicitStorage - The storage to read. Omit to use browser storage or pass `null` to disable it.
+ * @returns The restored checkmarks, any storage warning, and whether the original data needs to be preserved.
  */
 export function loadProgress(
   validIds: ReadonlySet<string>,
@@ -156,8 +160,10 @@ export function saveProgress(
 }
 
 /**
- * Delete the stored progress after the player confirms. The caller checks
- * whether the stored data is corrupt before offering this action.
+ * Delete the stored progress after the player chooses to clear it.
+ *
+ * @param explicitStorage - The storage to clear. Omit to use browser storage.
+ * @returns Whether the deletion succeeded and a warning if it failed.
  */
 export function clearCorruptProgress(explicitStorage?: Storage | null): SaveProgressResult {
   const { storage, error } = resolveStorage(explicitStorage);
@@ -195,7 +201,10 @@ export function formatExportFilename(date = new Date()): string {
 
 /**
  * Validate a backup and prepare the import preview.
- * Report unknown IDs and count repeats so the preview can show what the guide will skip.
+ *
+ * @param rawText - The contents of the selected backup file.
+ * @param validEntryIds - The quest IDs in the current timeline.
+ * @returns The IDs to import, the unknown IDs, and the duplicate count, or an error for an invalid backup.
  */
 export function parseProgressImport(
   rawText: string,
@@ -270,8 +279,12 @@ export function parseProgressImport(
 }
 
 /**
- * Return the next set of checkmarks. Merge keeps current checkmarks and adds
- * imported ones. Replace keeps only the checkmarks from the backup.
+ * Calculate the checkmarks to apply after the player confirms an import.
+ *
+ * @param current - The checkmarks already in the guide.
+ * @param importedValidIds - The quest IDs accepted by the backup parser.
+ * @param mode - Merge keeps current checkmarks. Replace uses only the backup.
+ * @returns A new set of checkmarks to save.
  */
 export function applyProgressImport(
   current: ReadonlySet<string>,

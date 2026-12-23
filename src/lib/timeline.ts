@@ -3,10 +3,11 @@ import type { TimelineIndex, StoryEntry } from "../types/story";
 import { assertTimeline } from "./validateData";
 
 /**
- * Build the site's headings and Story Entries from the nested timeline.
- * The order of Eras, Updates, and quests in the file determines play order.
- * Assign quest numbers here so they stay the same when players filter the list.
+ * Build the guide's timeline in file order. Assign quest numbers before
+ * filtering so each quest keeps the same number in every view.
  *
+ * @param timeline - The nested Era, Update, and quest data read from JSON.
+ * @returns The Era and Update headings and a flat list of numbered Story Entries.
  * @throws If the timeline fails validation.
  */
 export function readTimeline(timeline: unknown) {
