@@ -20,6 +20,7 @@ import { FilterBar } from "./components/FilterBar";
 import { EraNavigation } from "./components/EraNavigation";
 import { StoryEntryRow } from "./components/StoryEntryRow";
 import { ProgressModal } from "./components/ProgressModal";
+import type { StoryEntry } from "./types/story";
 
 const { timelineIndex, entries: allEntries } = readTimeline(entriesJson);
 const validEntryIds = new Set(allEntries.map((e) => e.id));
@@ -31,16 +32,18 @@ function focusTimeline(id: string) {
 }
 
 function ToggleButton({
+  id,
   open,
   onClick,
   children,
 }: {
+  id: string;
   open: boolean;
   onClick: () => void;
   children: ReactNode;
 }) {
   return (
-    <button className="section-toggle" aria-expanded={open} onClick={onClick}>
+    <button id={id} className="section-toggle" aria-expanded={open} onClick={onClick}>
       {children}
       <ChevronDown size={17} aria-hidden="true" />
     </button>
@@ -116,7 +119,7 @@ export function App() {
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [compact, setCompact] = useState(false);
   const [lastCheckoff, setLastCheckoff] = useState<{
-    id: string;
+    entry: StoryEntry;
     checked: boolean;
     nextFocusId: string;
   } | null>(null);
@@ -181,30 +184,38 @@ export function App() {
   );
 
   const handleToggleEntry = useCallback(
-    (id: string, input: HTMLInputElement) => {
+    (entry: StoryEntry, input: HTMLInputElement) => {
       const checked = input.checked;
       const leavesResults =
         (filters.progress === "remaining" && checked) ||
         (filters.progress === "completed" && !checked);
       if (leavesResults) {
-        const checkboxes = [
-          ...document.querySelectorAll<HTMLInputElement>(".completion-toggle input"),
+        const targets = [
+          ...document.querySelectorAll<HTMLElement>(
+            '.completion-toggle input, .section-toggle[aria-expanded="false"]',
+          ),
         ];
-        const index = checkboxes.indexOf(input);
-        const nextFocusId =
-          (checkboxes[index + 1] ?? checkboxes[index - 1])?.id ?? "no-matching-entries";
+        const index = targets.indexOf(input);
+        const neighbors = [...targets.slice(index + 1), ...targets.slice(0, index).reverse()];
+        const nextTarget =
+          neighbors.find((target) => target instanceof HTMLInputElement) ?? neighbors[0];
+        const nextFocusId = nextTarget?.id ?? "no-matching-entries";
         pendingFocus.current = nextFocusId;
-        setLastCheckoff({ id, checked, nextFocusId });
+        setLastCheckoff({ entry, checked, nextFocusId });
       }
-      setEntryCompleted(id, checked);
+      setEntryCompleted(entry.id, checked);
     },
     [filters.progress, setEntryCompleted],
   );
 
   function undoCheckoff() {
     if (!lastCheckoff) return;
-    pendingFocus.current = `completion-${lastCheckoff.id}`;
-    setEntryCompleted(lastCheckoff.id, !lastCheckoff.checked);
+    const { entry, checked } = lastCheckoff;
+    if (collapsedEras.has(entry.era)) setCollapsedEras(toggleInSet(collapsedEras, entry.era));
+    if (collapsedUpdates.has(entry.update))
+      setCollapsedUpdates(toggleInSet(collapsedUpdates, entry.update));
+    pendingFocus.current = `completion-${entry.id}`;
+    setEntryCompleted(entry.id, !checked);
     setLastCheckoff(null);
   }
 
@@ -297,6 +308,7 @@ export function App() {
           >
             <h2 className="era-heading">
               <ToggleButton
+                id={`toggle-era-${era.id}`}
                 open={open}
                 onClick={() => setCollapsedEras((previous) => toggleInSet(previous, era.id))}
               >
@@ -320,6 +332,7 @@ export function App() {
                   >
                     <h3 className="update-heading">
                       <ToggleButton
+                        id={`toggle-update-${update.id}`}
                         open={updateOpen}
                         onClick={() =>
                           setCollapsedUpdates((previous) => toggleInSet(previous, update.id))
@@ -434,6 +447,7 @@ export function App() {
       <div className={lastCheckoff ? "completion-feedback" : "sr-only"}>
         <span role="status">
           {lastCheckoff && (lastCheckoff.checked ? "Marked complete" : "Marked incomplete")}
+          {lastCheckoff && <span className="sr-only">: {lastCheckoff.entry.title}</span>}
         </span>
         {lastCheckoff && (
           <>

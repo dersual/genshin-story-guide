@@ -2,6 +2,8 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
 import { App } from "../../App";
+import entriesJson from "../../data/story-entries.json";
+import { readTimeline } from "../../lib/timeline";
 import { loadProgress } from "../../lib/progress";
 import { ProgressModal } from "../ProgressModal";
 import * as urls from "../../lib/urls";
@@ -50,7 +52,9 @@ it("keeps Progress visible and lets players undo a checkoff in Remaining", async
     expect(progress.closest("details")).toBeNull();
     const [all, remaining] = progress.querySelectorAll("button");
     expect(all?.getAttribute("aria-pressed")).toBe("true");
-    expect(container.querySelector(".result-count")?.textContent).toBe("344 entries");
+    expect(container.querySelector(".result-count")?.textContent).toBe(
+      `${readTimeline(entriesJson).entries.length} entries`,
+    );
     const hangout = [
       ...container.querySelectorAll<HTMLButtonElement>('[data-facet="Quest Type"] button'),
     ].find((button) => button.textContent === "Hangout")!;
@@ -67,6 +71,13 @@ it("keeps Progress visible and lets players undo a checkoff in Remaining", async
     expect(document.activeElement).toBe(next);
     const id = first!.id.slice("completion-".length);
     expect(loadProgress(new Set([id])).completedIds.has(id)).toBe(true);
+    const firstTitle = first!.getAttribute("aria-label")!.slice("Complete ".length);
+    expect(container.querySelector(".completion-feedback [role=status]")?.textContent).toContain(
+      firstTitle,
+    );
+    const eraButton = container.querySelector<HTMLButtonElement>(".era-heading button")!;
+    await act(() => next!.closest(".update")!.querySelector("button")!.click());
+    await act(() => eraButton.click());
 
     const undo = container.querySelector<HTMLButtonElement>(".completion-feedback button")!;
     expect(undo.textContent).toBe("Undo");
@@ -75,6 +86,20 @@ it("keeps Progress visible and lets players undo a checkoff in Remaining", async
     expect(restored).toBeInstanceOf(HTMLInputElement);
     expect(document.activeElement).toBe(restored);
     expect(loadProgress(new Set([id])).completedIds.size).toBe(0);
+
+    const collapseUpdates = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "Collapse Updates",
+    )!;
+    await act(() => collapseUpdates.click());
+    const [firstUpdate, nextUpdate] =
+      container.querySelectorAll<HTMLButtonElement>(".update-heading button");
+    await act(() => firstUpdate!.click());
+    for (const checkbox of container.querySelectorAll<HTMLInputElement>(
+      ".completion-toggle input",
+    )) {
+      await act(() => checkbox.click());
+    }
+    expect(document.activeElement).toBe(nextUpdate);
 
     const chip = container.querySelector<HTMLButtonElement>(
       'button[aria-label="Remove Progress: Remaining"]',

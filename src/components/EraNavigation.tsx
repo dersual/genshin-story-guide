@@ -12,15 +12,19 @@ export function EraNavigation({
   const navigation = useRef<HTMLElement>(null);
   const picker = useRef<HTMLDetailsElement>(null);
   const [currentId, setCurrentId] = useState<string>();
+  const visibleEraKey = JSON.stringify(eras.map(({ id }) => id));
 
   useEffect(() => {
     const bar = navigation.current;
     if (!bar) return;
 
-    const sections = eras.flatMap(({ id }) => {
-      const element = document.getElementById(`era-${id}`);
-      return element ? [{ id, element }] : [];
-    });
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>(".timeline > .era"),
+      (element) => ({
+        id: element.id.slice("era-".length),
+        element,
+      }),
+    );
     let frame: number | null = null;
 
     const findCurrentEra = () => {
@@ -58,7 +62,7 @@ export function EraNavigation({
       window.removeEventListener("scroll", scheduleRead);
       if (frame !== null) cancelAnimationFrame(frame);
     };
-  }, [eras]);
+  }, [visibleEraKey]);
 
   const current = eras.find(({ id }) => id === currentId) ?? eras[0];
   if (!current) return null;
