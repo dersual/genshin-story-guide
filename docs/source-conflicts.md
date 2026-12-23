@@ -1,20 +1,20 @@
-# Story order and source decisions
+# Why quests appear where they do
 
-The spreadsheet covers Eras 1.x–5.x. The Google Site extends through 6.7 / Luna VIII. These decisions explain how the guide reconciles their coverage.
+The guide groups quests by Update. A quest’s Region tells you where it takes place. The examples below explain a few placements that can look odd if you compare the guide with its [sources](../README.md#sources-and-credits).
 
-## Coverage and ratings
+## Why is this quest here?
 
-- The timeline ends before *Snezhnaya Teasers* in Chapter 40. *Silverwing in Pursuit of the Moon* belongs to Version 7.1 and falls outside that cutoff.
-- The spreadsheet color `FF1155CC` marks Interlude Archon Quests as `very-important`. Main-story Archon Quests are rated `core`.
-- The Google Site has no spreadsheet fill-color ratings for Era 6.x. To review the current estimates, see the `6.x` Era in the [bundled timeline](../src/data/story-entries.json). See the [contributor guide](../CONTRIBUTING.md#edit-an-existing-entry) to change a rating.
+- **We Will Be Reunited (1.4).** Some spreadsheet rows list this Archon Quest after 1.6 content. The guide puts it in 1.4, when it came out.
+- **A Teapot to Call Home (1.5).** The spreadsheet lists Yanfei’s quest early in the Liyue section. The guide puts it in 1.5, its release Update.
+- **Ruins Exploration (6.1 / Luna II).** This event takes place in Sumeru. In the timeline, it falls between Acts IV and V of the Nod-Krai Archon Quest.
+- **Phantasmal Pals (6.6 / Luna VII).** The web guide lists this event right after the 6.3 Lantern Rite in Chapter 37. This timeline puts it in 6.6, its release Update.
 
-## Placement and duplicates
+## Where does the guide stop?
 
-| Update | Entry | Note |
-| :--- | :--- | :--- |
-| `1.5` | *Yanfei • A Teapot to Call Home* | Placed early in the spreadsheet's Liyue block; grouped under release patch `1.5`. |
-| `1.4` | *Archon Quest Chapter I: Act IV - We Will Be Reunited.* | Listed after `1.6` content in some spreadsheet rows; grouped under release patch `1.4`. |
-| `6.1 / Luna II` | *Ruins Exploration* | Set in Sumeru, placed inside the Nod-Krai arc between Act IV and Act V. |
-| `6.6 / Luna VII` | *Phantasmal Pals* | Listed in Chapter 37 right after `6.3` Lantern Rite on the Google Site; grouped under `6.6`. |
-| `xlsx` | `2.x` duplicate skipped: *Ganyu • Sea of Clouds, Sea of People* | Removed duplicate cross-sheet row. |
-| `xlsx` | `5.x` duplicate skipped: *Mementos of Teyvat* | Removed duplicate cross-sheet row. |
+The spreadsheet covers Eras 1.x through 5.x. The web guide supplies the 6.x coverage. This timeline ends at **6.7 / Luna VIII**, before Snezhnaya.
+
+## Where do the Importance ratings come from?
+
+The early Eras draw on the spreadsheet’s ratings. Main-story Archon Quests use **Core**, and Interlude Archon Quests use **Very Important**. The guide estimates the 6.x ratings from the web guide. You can find those ratings in the [timeline data](../src/data/story-entries.json).
+
+If a quest seems out of place, see [how to ask about its order or suggest a correction](../CONTRIBUTING.md#suggest-a-quest-or-question-its-order).
