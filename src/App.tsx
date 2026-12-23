@@ -25,6 +25,11 @@ import type { StoryEntry } from "./types/story";
 const { timelineIndex, entries: allEntries } = readTimeline(entriesJson);
 const validEntryIds = new Set(allEntries.map((e) => e.id));
 
+/**
+ * Restore keyboard focus after a checkmark changes the filtered list.
+ *
+ * @param id - The target element's ID. If it is missing, focus the start of the timeline.
+ */
 function focusTimeline(id: string) {
   const target = document.getElementById(id) ?? document.getElementById("timeline-start");
   target?.focus({ preventScroll: true });
@@ -208,6 +213,10 @@ export function App() {
     [filters.progress, setEntryCompleted],
   );
 
+  /**
+   * Restore the previous checkmark and reopen its Era and Update if needed.
+   * This lets keyboard focus return to the quest itself.
+   */
   function undoCheckoff() {
     if (!lastCheckoff) return;
     const { entry, checked } = lastCheckoff;

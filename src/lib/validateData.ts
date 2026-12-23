@@ -55,6 +55,13 @@ function describeValue(value: unknown): string {
   return String(value);
 }
 
+/**
+ * Report timeline and override errors together so contributors can fix them in one pass.
+ *
+ * @param timeline - The nested timeline data to validate.
+ * @param rawOverrides - Optional override data to check against the timeline's quest IDs.
+ * @returns Whether the data passed validation and the list of errors found.
+ */
 export function validateDataset(timeline: unknown, rawOverrides?: unknown): ValidationResult {
   const errors: string[] = [];
   const entryIds = new Set<string>();
@@ -227,6 +234,12 @@ export function validateDataset(timeline: unknown, rawOverrides?: unknown): Vali
   return { valid: errors.length === 0, errors };
 }
 
+/**
+ * Verify the timeline before callers use it as typed data.
+ *
+ * @param timeline - The nested timeline data to validate.
+ * @throws If validation finds errors. The message lists each error on a separate line.
+ */
 export function assertTimeline(timeline: unknown): asserts timeline is TimelineEra[] {
   const result = validateDataset(timeline);
   if (!result.valid) throw new Error(result.errors.join("\n"));

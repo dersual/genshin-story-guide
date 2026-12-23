@@ -57,7 +57,14 @@ export function hasActiveFilters(filters: FilterState): boolean {
   );
 }
 
-/** Reconcile Era selections by dropping any Updates outside the newly chosen Eras. */
+/**
+ * Keep the Update filter consistent when the selected Eras change.
+ *
+ * @param current - The filters before the change.
+ * @param nextEras - The Era IDs to select. An empty list clears the Era filter.
+ * @param timelineIndex - The list of Updates and their Eras.
+ * @returns The next filters. If Eras are selected, Updates outside them are removed.
+ */
 export function selectEras(
   current: FilterState,
   nextEras: string[],
@@ -77,7 +84,15 @@ export function selectEras(
   };
 }
 
-/** Narrow active Era selection when choosing Updates so Era + Update filters never contradict. */
+/**
+ * If the Era filter is already active, include the Era of each selected Update.
+ * This keeps a selected Update from being excluded by the Era filter.
+ *
+ * @param current - The filters before the change.
+ * @param nextUpdates - The Update IDs to select. An empty list clears the Update filter.
+ * @param timelineIndex - The list of Updates and their Eras.
+ * @returns The next filters. An empty Era selection stays empty.
+ */
 export function selectUpdates(
   current: FilterState,
   nextUpdates: string[],
@@ -99,7 +114,15 @@ export function selectUpdates(
   };
 }
 
-/** OR within a facet, AND across facets, case-insensitive substring search. */
+/**
+ * Match any selected value within one filter and require a match across all active filters.
+ * Search matches text anywhere in the searchable fields and ignores case.
+ *
+ * @param entries - The Story Entries in play order.
+ * @param filters - The selected values, search text, and progress view.
+ * @param completedIds - The quest IDs used by the Remaining and Completed filters.
+ * @returns Matching Story Entries in their original order.
+ */
 export function filterEntries(
   entries: readonly StoryEntry[],
   filters: FilterState,
@@ -141,6 +164,14 @@ export function filterEntries(
   });
 }
 
+/**
+ * Group Story Entries for display while preserving quest order within each Update.
+ *
+ * @param entries - The Story Entries to show, in play order.
+ * @param timelineIndex - The headings in timeline order.
+ * @param hideEmptyUpdates - Omit Updates with no matches and Eras with no remaining Updates.
+ * @returns The Era and Update groups, with entry totals for each Era.
+ */
 export function groupEntriesByEraAndUpdate(
   entries: readonly StoryEntry[],
   timelineIndex: TimelineIndex,
