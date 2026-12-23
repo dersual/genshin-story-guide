@@ -20,7 +20,7 @@ export const StoryEntryRow = memo(function StoryEntryRow({
   compact: boolean;
   completed: boolean;
   expanded: boolean;
-  onToggle: (id: string) => void;
+  onToggle: (id: string, input: HTMLInputElement) => void;
   onExpand: (id: string) => void;
 }) {
   const availability =
@@ -30,9 +30,10 @@ export const StoryEntryRow = memo(function StoryEntryRow({
       <div className="entry-line">
         <label className="completion-toggle">
           <input
+            id={`completion-${entry.id}`}
             type="checkbox"
             checked={completed}
-            onChange={() => onToggle(entry.id)}
+            onChange={(event) => onToggle(entry.id, event.currentTarget)}
             aria-label={`Complete ${entry.title}`}
           />
         </label>

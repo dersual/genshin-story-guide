@@ -1,5 +1,5 @@
-﻿import { useCallback, useMemo, useState, useEffect, type ReactNode } from "react";
-import { AlertTriangle, ChevronDown, Compass, ArrowUp } from "lucide-react";
+﻿import { useCallback, useMemo, useRef, useState, useEffect, type ReactNode } from "react";
+import { AlertTriangle, ChevronDown, Compass, ArrowUp, X } from "lucide-react";
 import { readTimeline } from "./lib/timeline";
 import entriesJson from "./data/story-entries.json";
 import {
@@ -17,11 +17,18 @@ import {
   type ImportMode,
 } from "./lib/progress";
 import { FilterBar } from "./components/FilterBar";
+import { EraNavigation } from "./components/EraNavigation";
 import { StoryEntryRow } from "./components/StoryEntryRow";
 import { ProgressModal } from "./components/ProgressModal";
 
 const { timelineIndex, entries: allEntries } = readTimeline(entriesJson);
 const validEntryIds = new Set(allEntries.map((e) => e.id));
+
+function focusTimeline(id: string) {
+  const target = document.getElementById(id) ?? document.getElementById("timeline-start");
+  target?.focus({ preventScroll: true });
+  (target?.closest(".entry") ?? target)?.scrollIntoView({ block: "nearest" });
+}
 
 function ToggleButton({
   open,
@@ -108,7 +115,12 @@ export function App() {
   );
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [compact, setCompact] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [lastCheckoff, setLastCheckoff] = useState<{
+    id: string;
+    checked: boolean;
+    nextFocusId: string;
+  } | null>(null);
+  const pendingFocus = useRef<string | null>(null);
   const [collapsedEras, setCollapsedEras] = useState<Set<string>>(() => new Set());
   const [collapsedUpdates, setCollapsedUpdates] = useState<Set<string>>(() => new Set());
 
@@ -134,6 +146,14 @@ export function App() {
       }),
     [filteredEntries, activeFilters, completedIds],
   );
+  const visibleEras = useMemo(() => eraGroups.map(({ era }) => era), [eraGroups]);
+
+  useEffect(() => {
+    if (!pendingFocus.current) return;
+    const id = pendingFocus.current;
+    pendingFocus.current = null;
+    focusTimeline(id);
+  }, [completedIds]);
 
   const persist = useCallback(
     (next: Set<string>) => {
@@ -147,15 +167,12 @@ export function App() {
     [corruptRawPresent],
   );
 
-  const handleToggleEntry = useCallback(
-    (id: string) => {
+  const setEntryCompleted = useCallback(
+    (id: string, checked: boolean) => {
       setCompletedIds((prev) => {
         const next = new Set(prev);
-        if (next.has(id)) {
-          next.delete(id);
-        } else {
-          next.add(id);
-        }
+        if (checked) next.add(id);
+        else next.delete(id);
         persist(next);
         return next;
       });
@@ -163,11 +180,40 @@ export function App() {
     [persist],
   );
 
+  const handleToggleEntry = useCallback(
+    (id: string, input: HTMLInputElement) => {
+      const checked = input.checked;
+      const leavesResults =
+        (filters.progress === "remaining" && checked) ||
+        (filters.progress === "completed" && !checked);
+      if (leavesResults) {
+        const checkboxes = [
+          ...document.querySelectorAll<HTMLInputElement>(".completion-toggle input"),
+        ];
+        const index = checkboxes.indexOf(input);
+        const nextFocusId =
+          (checkboxes[index + 1] ?? checkboxes[index - 1])?.id ?? "no-matching-entries";
+        pendingFocus.current = nextFocusId;
+        setLastCheckoff({ id, checked, nextFocusId });
+      }
+      setEntryCompleted(id, checked);
+    },
+    [filters.progress, setEntryCompleted],
+  );
+
+  function undoCheckoff() {
+    if (!lastCheckoff) return;
+    pendingFocus.current = `completion-${lastCheckoff.id}`;
+    setEntryCompleted(lastCheckoff.id, !lastCheckoff.checked);
+    setLastCheckoff(null);
+  }
+
   const handleExpandEntry = useCallback((id: string) => {
     setExpandedEntries((previous) => toggleInSet(previous, id));
   }, []);
 
   function handleApplyImport(ids: readonly string[], mode: ImportMode) {
+    setLastCheckoff(null);
     setCompletedIds((prev) => {
       const next = applyProgressImport(prev, ids, mode);
       persist(next);
@@ -187,15 +233,16 @@ export function App() {
   }
 
   function updateFilters(next: FilterState) {
+    setLastCheckoff(null);
     setFilters(next);
     setCollapsedEras(new Set());
     setCollapsedUpdates(new Set());
   }
 
-  function jump(id: string, era: string) {
+  function jump(era: string) {
     if (collapsedEras.has(era)) setCollapsedEras((previous) => toggleInSet(previous, era));
     requestAnimationFrame(() => {
-      const heading = document.getElementById(id);
+      const heading = document.getElementById(`era-${era}`);
       heading?.focus({ preventScroll: true });
       heading?.scrollIntoView({ block: "start" });
     });
@@ -220,18 +267,6 @@ export function App() {
   const visibleUpdateIds = eraGroups
     .filter(({ era }) => !collapsedEras.has(era.id))
     .flatMap(({ updates }) => updates.map(({ update }) => update.id));
-  const navigation = (
-    <nav className="era-navigation" aria-label="Jump to Era">
-      {eraGroups.map(({ era }) => (
-        <div className="era-nav-item" data-era={era.order} key={era.id}>
-          <button className="era-link" onClick={() => jump("era-" + era.id, era.id)}>
-            <span className="era-version">{era.id}</span>
-            <span>{era.label.split(" (")[0]}</span>
-          </button>
-        </div>
-      ))}
-    </nav>
-  );
   const sectionActions = eraGroups.length > 0 && (
     <div className="section-actions">
       <BulkToggle
@@ -323,7 +358,9 @@ export function App() {
     </div>
   ) : (
     <div className="empty">
-      <h2>No matching Story Entries</h2>
+      <h2 id="no-matching-entries" tabIndex={-1}>
+        No matching Story Entries
+      </h2>
       <button onClick={() => updateFilters(EMPTY_FILTERS)}>Clear filters</button>
     </div>
   );
@@ -346,7 +383,11 @@ export function App() {
             <button aria-pressed={!compact} onClick={() => setCompact(false)}>
               Detailed
             </button>
-            <button onClick={() => setModalOpen(true)}>Backup</button>
+            <ProgressModal
+              completedIds={completedIds}
+              validIds={validEntryIds}
+              onApplyImport={handleApplyImport}
+            />
           </div>
         </div>
       </header>
@@ -372,7 +413,7 @@ export function App() {
           </div>
         )}
 
-        {navigation}
+        <EraNavigation eras={visibleEras} onJump={jump} />
         {filtersPanel}
         {sectionActions}
         <div id="timeline-start" tabIndex={-1}>
@@ -389,14 +430,30 @@ export function App() {
           ({timelineIndex.updates[0]?.label}–{timelineIndex.updates.at(-1)?.label}).
         </footer>
       </main>
-      <BackToTop />{" "}
-      <ProgressModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        completedIds={completedIds}
-        validIds={validEntryIds}
-        onApplyImport={handleApplyImport}
-      />
+      <BackToTop />
+      <div className={lastCheckoff ? "completion-feedback" : "sr-only"}>
+        <span role="status">
+          {lastCheckoff && (lastCheckoff.checked ? "Marked complete" : "Marked incomplete")}
+        </span>
+        {lastCheckoff && (
+          <>
+            <button type="button" onClick={undoCheckoff}>
+              Undo
+            </button>
+            <button
+              type="button"
+              aria-label="Dismiss progress message"
+              className="dismiss-checkoff"
+              onClick={() => {
+                focusTimeline(lastCheckoff.nextFocusId);
+                setLastCheckoff(null);
+              }}
+            >
+              <X size={16} aria-hidden="true" />
+            </button>
+          </>
+        )}
+      </div>
     </div>
   );
 }

@@ -10,28 +10,31 @@ import {
 } from "../lib/progress";
 
 interface ProgressModalProps {
-  open: boolean;
-  onClose: () => void;
   completedIds: ReadonlySet<string>;
   validIds: ReadonlySet<string>;
   onApplyImport: (ids: readonly string[], mode: ImportMode) => void;
 }
 
-export function ProgressModal({
-  open,
-  onClose,
-  completedIds,
-  validIds,
-  onApplyImport,
-}: ProgressModalProps) {
+export function ProgressModal({ completedIds, validIds, onApplyImport }: ProgressModalProps) {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const fileRequest = useRef(0);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<ParsedImport | null>(null);
   const [mode, setMode] = useState<ImportMode>("merge");
   const [confirmReplace, setConfirmReplace] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  if (!open) return null;
+  function handleClose() {
+    fileRequest.current += 1;
+    setError(null);
+    setPending(null);
+    setConfirmReplace(false);
+    setSuccessMsg(null);
+    triggerRef.current?.focus();
+  }
 
   function handleDownload() {
     const payload = buildProgressExport(completedIds);
@@ -51,21 +54,23 @@ export function ProgressModal({
   }
 
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const request = ++fileRequest.current;
     setError(null);
     setSuccessMsg(null);
     setPending(null);
     setConfirmReplace(false);
-    const file = event.target.files?.[0];
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = "";
     if (!file) return;
     if (file.size > MAX_IMPORT_BYTES) {
       setError(
         `File is too large (${(file.size / 1024 / 1024).toFixed(2)} MB). Max allowed is 1 MB.`,
       );
-      event.target.value = "";
       return;
     }
     try {
       const text = await file.text();
+      if (request !== fileRequest.current) return;
       const parsed = parseProgressImport(text, validIds);
       if (!parsed.ok) {
         setError(parsed.error);
@@ -74,9 +79,8 @@ export function ProgressModal({
         setMode("merge");
       }
     } catch {
-      setError("Could not read the selected file.");
+      if (request === fileRequest.current) setError("Could not read the selected file.");
     }
-    event.target.value = "";
   }
 
   function handleConfirmApply() {
@@ -98,13 +102,24 @@ export function ProgressModal({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="progress-modal-title"
-    >
-      <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#bbc7b6] bg-[#f4f1e5] p-5 shadow-2xl">
+    <>
+      <button
+        type="button"
+        ref={triggerRef}
+        aria-haspopup="dialog"
+        onClick={() => {
+          dialogRef.current?.showModal();
+          closeRef.current?.focus();
+        }}
+      >
+        Backup
+      </button>
+      <dialog
+        ref={dialogRef}
+        className="progress-dialog overflow-y-auto rounded-2xl border border-[#bbc7b6] bg-[#f4f1e5] p-5"
+        aria-labelledby="progress-modal-title"
+        onClose={handleClose}
+      >
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="progress-modal-title" className="text-lg font-semibold text-[#233e34]">
@@ -116,9 +131,10 @@ export function ProgressModal({
           </div>
           <button
             type="button"
-            onClick={onClose}
-            aria-label="Close modal"
-            className="rounded-lg p-1 text-[#4c6054] hover:bg-[#e7ecde] hover:text-[#233e34]"
+            ref={closeRef}
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close Backup"
+            className="grid size-11 shrink-0 place-items-center rounded-lg text-[#4c6054] hover:bg-[#e7ecde] hover:text-[#233e34]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -152,14 +168,20 @@ export function ProgressModal({
         </div>
 
         {error && (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-50 p-3 text-xs text-rose-900">
+          <div
+            role="alert"
+            className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-50 p-3 text-xs text-rose-900"
+          >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-500/40 bg-emerald-50 p-3 text-xs text-emerald-900">
+          <div
+            role="status"
+            className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-500/40 bg-emerald-50 p-3 text-xs text-emerald-900"
+          >
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{successMsg}</span>
           </div>
@@ -243,7 +265,7 @@ export function ProgressModal({
             </div>
           </div>
         )}
-      </div>
-    </div>
+      </dialog>
+    </>
   );
 }
