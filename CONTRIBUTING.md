@@ -77,3 +77,7 @@ Use `type: short description`. Start the description with a verb and say what ch
 | `fix` | Corrections to code or quest data | `fix: move Ruins Exploration to Update 6.1` |
 | `docs` | Documentation | `docs: explain how to add a quest` |
 | `chore` | Maintenance and tooling | `chore: update development dependencies` |
+| `refactor` | Code changes that preserve behavior | `refactor: simplify quest grouping` |
+| `style` | Code formatting | `style: format timeline helpers` |
+
+Run `npm ci` to install the local commit title hook. If the hook rejects a title, correct the first line of the commit message and try again. Git's generated merge, revert, fixup, and squash titles are accepted.
