@@ -66,3 +66,14 @@ Insert an Update in its Era's `updates` list. Give it an `update` version string
 ## Verify and submit
 
 Run `npm run validate:data` and `npm test`. Open the guide with `npm run dev` and check the quest's neighbors, filters, and details. In the pull request, identify the quest and Update, link the source for the change, and list your checks. For code changes, see the [coding standards](CODING_STANDARDS.md).
+
+## Commit titles
+
+Use `type: short description`. Start the description with a verb and say what changed.
+
+| Prefix | Use it for | Example |
+| --- | --- | --- |
+| `feat` | New behavior | `feat: filter quests by completion` |
+| `fix` | Corrections to code or quest data | `fix: move Ruins Exploration to Update 6.1` |
+| `docs` | Documentation | `docs: explain how to add a quest` |
+| `chore` | Maintenance and tooling | `chore: update development dependencies` |
