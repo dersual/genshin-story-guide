@@ -13,7 +13,35 @@
             "type": "archon",
             "region": "mondstadt",
             "importance": "core",
-            "notes": "Play this until the game stops you. Don't worry about progressing too far, the game will progression gate you soon, and don't worry about exploration just yet. Just start the game. Talk to the NPC next to the campfire next to the bridge leading into Mondstadt."
+            "notes": "Follow the quest until the game stops you. Talk to the person at the campfire near the bridge into Mondstadt. You can explore more of the area later."
+          },
+          {
+            "title": "The Art of Cooking",
+            "id": "mondstadt-world-the-art-of-cooking",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "low"
+          },
+          {
+            "title": "Scent on the Wind",
+            "id": "mondstadt-world-scent-on-the-wind",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "filler"
+          },
+          {
+            "title": "Sharpening the Axe Won't Hinder the Work",
+            "id": "mondstadt-world-sharpening-the-axe-wont-hinder-the-work",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "filler"
+          },
+          {
+            "title": "The Blessings of the Seven",
+            "id": "mondstadt-world-the-blessings-of-the-seven",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "low"
           },
           {
             "title": "Kaeya • Secret Pirate Treasure",
@@ -47,7 +75,14 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "low",
-            "notes": "Accept Break the Sword Cemetery Seal by talking to Dr. Livingstone in Dapaupa Gorge, the area Act II leads you through."
+            "notes": "Talk to Dr. Livingstone in Dadaupa Gorge to start Break the Sword Cemetery Seal. Act II takes you through the area."
+          },
+          {
+            "title": "Welcome to the Adventurers' Guild",
+            "id": "mondstadt-world-welcome-to-the-adventurers-guild",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "low"
           },
           {
             "title": "Every Day a New Adventure",
@@ -55,7 +90,21 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "important",
-            "notes": "This quest will automatically show up in your quest log at AR12. Do it ASAP. It unlocks Daily Commissions. Tip: kill the ducks for an achievement the next day."
+            "notes": "This quest appears in your quest log at Adventure Rank 12 and unlocks Daily Commissions."
+          },
+          {
+            "title": "Collector of Anemo Sigils",
+            "id": "mondstadt-world-collector-of-anemo-sigils",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "filler"
+          },
+          {
+            "title": "Busy Adventurers' Guild",
+            "id": "mondstadt-world-busy-adventurers-guild",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "low"
           },
           {
             "title": "Not to be Missed",
@@ -63,7 +112,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "filler",
-            "notes": "This is more or less a filler quest. These kinds of quests are very rarely covered by the guide, just do them when you're in the area and in the mood to clean up your quest log. About this specific quest: if you choose to unlock this quest by talking to Cyrus in the city, go complete it right away or it will block the"
+            "notes": "This quest is optional. If you accept it from Cyrus in Mondstadt, finish it before When the Wind Dies Down. Leaving it active can block that quest."
           },
           {
             "title": "Xiangling • Mondstadt Gastronomy Trip",
@@ -114,7 +163,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "important",
-            "notes": "Start Time and Wind by flying to the Nameless Island (link) that you can see from the cliffs to the east of Mondstadt and interacting with the sundial."
+            "notes": "Glide to the nameless island east of Mondstadt and interact with the sundial to start Time and Wind."
           },
           {
             "title": "New Horizons of Adventure",
@@ -122,7 +171,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "medium",
-            "notes": "It's finally time to go to Liyue! Accept both the quests above (The Call of Mystical Martial Arts is near the Statue overlooking the Dawn Winery) and follow The Call of Mystical Martial Arts. Try to be between AR 23 and AR26 when you reach the city, for the best flow. There are a couple of minor world quests on the way"
+            "notes": "Accept this quest and The Call of Mystical Martial Arts before heading to Liyue. Follow the latter toward the harbor. The guide suggests reaching Liyue Harbor between Adventure Ranks 23 and 26. Side quests along the road can help if you need Adventure EXP."
           },
           {
             "title": "The Call of Mystical Martial Arts",
@@ -130,7 +179,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "filler",
-            "notes": "It's finally time to go to Liyue! Accept both the quests above (The Call of Mystical Martial Arts is near the Statue overlooking the Dawn Winery) and follow The Call of Mystical Martial Arts. Try to be between AR 23 and AR26 when you reach the city, for the best flow. There are a couple of minor world quests on the way"
+            "notes": "Pick up this quest near the Statue of the Seven overlooking Dawn Winery. Follow it into Liyue. The guide suggests reaching Liyue Harbor between Adventure Ranks 23 and 26. Side quests along the road can help if you need Adventure EXP."
           },
           {
             "title": "Perfect Shot",
@@ -138,7 +187,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "low",
-            "notes": "The Kamera is a gadget that allows you to take quick screenshots. You will be able to unlock a better one (without the weird glowy effect) at AR25, that quest is called Snapshots."
+            "notes": "Talk to Ji Tong in Liyue Harbor to get the Special Kamera, which adds a color effect to photos. Snapshots unlocks the regular Kamera."
           },
           {
             "title": "The Long-Failed \"Graph Adversarial Technology\"...",
@@ -162,7 +211,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "important",
-            "notes": "Mondtstadt Reputation Level 5 unlocks the gadget that allows you to assign food to a hotkey so you don't have to go into the menu to heal."
+            "notes": "Mondstadt Reputation Level 5 unlocks a gadget that lets you assign food to a shortcut and heal without opening the inventory."
           },
           {
             "title": "Adventure Ascension Rank 1",
@@ -178,7 +227,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "medium",
-            "notes": "Start Snapshots by talking to Xu near the northern teleport point in Liyue Harbor, this quest unlocks the better Kamera gadget which you can equip to take quick screenshots."
+            "notes": "Talk to Xu near the northern Teleport Waypoint in Liyue Harbor. This quest unlocks a Kamera you can equip to take quick screenshots."
           },
           {
             "title": "No Restoring This Past Land of Beauty",
@@ -270,7 +319,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "low",
-            "notes": "If you are curious about what the original dialogue in The Secret of Nantianmen was, you can read it here (wiki link), scroll down to Change History."
+            "notes": "For the original dialogue, see the Change History section on The Secret of Nantianmen's wiki page."
           },
           {
             "title": "Will of Stone",
@@ -278,7 +327,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "filler",
-            "notes": "If you are curious about what the original dialogue in The Secret of Nantianmen was, you can read it here (wiki link), scroll down to Change History."
+            "notes": "Talk to Jiayi near the souvenir shop in Liyue Harbor to start this quest."
           },
           {
             "title": "Garcia's Paean",
@@ -286,7 +335,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "low",
-            "notes": "A Dish Beyond Mortal Ken also takes place in Wangshu Inn, talk to Smiley Yanxiao, the cook. Do this quest to prevent it from blocking future quests and events."
+            "notes": "Talk to Garcia in the outdoor dining area at Wangshu Inn. This quest leads to his Daily Commission series in Sumeru."
           },
           {
             "title": "A Dish Beyond Mortal Ken",
@@ -294,7 +343,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "filler",
-            "notes": "A Dish Beyond Mortal Ken also takes place in Wangshu Inn, talk to Smiley Yanxiao, the cook. Do this quest to prevent it from blocking future quests and events."
+            "notes": "Talk to Smiley Yanxiao, the cook at Wangshu Inn. Finish this quest if it blocks another quest or event at the Inn."
           },
           {
             "title": "The Adventurers' Guild's Affairs",
@@ -399,7 +448,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "medium",
-            "notes": "And This Treasure Goes To... is a prerequisite to a long series of world quests across several regions. Investigate Lingju Pass and free Alrani. Endless Research is its first follow-up quest, talk to Alrani in Liyue Harbor."
+            "notes": "Investigate Lingju Pass and free Alrani. This starts her World Quest series, which continues with Endless Research in Liyue Harbor."
           },
           {
             "title": "Endless Research",
@@ -407,7 +456,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "medium",
-            "notes": "And This Treasure Goes To... is a prerequisite to a long series of world quests across several regions. Investigate Lingju Pass and free Alrani. Endless Research is its first follow-up quest, talk to Alrani in Liyue Harbor."
+            "notes": "Talk to Alrani in Liyue Harbor after freeing her at Lingju Pass during And This Treasure Goes To..."
           },
           {
             "title": "Treasure Lost, Treasure Found",
@@ -415,7 +464,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "medium",
-            "notes": "And This Treasure Goes To... is a prerequisite to a long series of world quests across several regions. Investigate Lingju Pass and free Alrani. Endless Research is its first follow-up quest, talk to Alrani in Liyue Harbor."
+            "notes": "Talk to Soraya near the ruins at the south end of Guili Plains."
           },
           {
             "title": "The Yaksha's Wish",
@@ -423,7 +472,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "medium",
-            "notes": "Start The Yaksha's Wish by interacting with a Ruin Tablet in Minlin, in the ruins to the east of Jueyun Karst, exact location (wiki link). Read the Ruin Tablet. Alatus is Xiao's Yaksha name. Start An Adeptal Summons by offering Jewelry Soup at Mt Aocang. This quest requires completing the puzzle with the three cranes o"
+            "notes": "Read the Ruin Tablet in the Minlin ruins east of Jueyun Karst to start this quest. Alatus is Xiao's Yaksha name."
           },
           {
             "title": "An Adeptal Summons",
@@ -431,7 +480,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "medium",
-            "notes": "Start The Yaksha's Wish by interacting with a Ruin Tablet in Minlin, in the ruins to the east of Jueyun Karst, exact location (wiki link). Read the Ruin Tablet. Alatus is Xiao's Yaksha name. Start An Adeptal Summons by offering Jewelry Soup at Mt Aocang. This quest requires completing the puzzle with the three cranes o"
+            "notes": "Offer Delicious Jewelry Soup at Mt. Aocang to start the quest. Solve the three-crane puzzle on Qingyun Peak to reach the Dwelling in the Clouds."
           },
           {
             "title": "The Nameless Treasures of Liyue",
@@ -439,7 +488,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "low",
-            "notes": "These are Hidden Exploration Objectives. Hidden Exploration Objectives are World Quests that never show up in your quest log. The game still rewards you for completing them."
+            "notes": "This Hidden Exploration Objective grants rewards when you complete it. It stays off the quest log."
           },
           {
             "title": "A Disciple's Ruin Treasures",
@@ -447,7 +496,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "low",
-            "notes": "These are Hidden Exploration Objectives. Hidden Exploration Objectives are World Quests that never show up in your quest log. The game still rewards you for completing them."
+            "notes": "This Hidden Exploration Objective grants rewards when you complete it. It stays off the quest log."
           },
           {
             "title": "The Tree who Stands Alone",
@@ -455,7 +504,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "low",
-            "notes": "The Tree who Stands Alone is a quest designed to help explore the Mingyun Village area of the map. Start the quest by talking to the suspicious looking NPC in the village."
+            "notes": "Talk to the suspicious-looking person in Mingyun Village. The quest takes you around the village and its mines."
           },
           {
             "title": "The Ocean Pearl",
@@ -463,7 +512,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "filler",
-            "notes": "The Tree who Stands Alone is a quest designed to help explore the Mingyun Village area of the map. Start the quest by talking to the suspicious looking NPC in the village."
+            "notes": "Board the Pearl Galley off Liyue Harbor to start the quest. You can glide to the ship from the nearby cliffs."
           },
           {
             "title": "A Lone Ship in Guyun",
@@ -471,7 +520,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "filler",
-            "notes": "The Tree who Stands Alone is a quest designed to help explore the Mingyun Village area of the map. Start the quest by talking to the suspicious looking NPC in the village."
+            "notes": "Board the Alcor off Guyun Stone Forest to start the quest."
           },
           {
             "title": "Nine Pillars of Peace",
@@ -479,7 +528,7 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "low",
-            "notes": "Try to fully level both Mondstadt and Liyue Statues of the Seven before moving on Note: There are no Anemoculus on Dragonspine and there are no Geoculus in the Chasm area or in Chenyu Vale. Once this is done, you might as well do the Nine Pillars of Peace World Quest. It requires a fully levelled Liyue Statue of the Se"
+            "notes": "Fully upgrade Liyue's Statue of the Seven, then interact with the tablet in the darkened area at Cuijue Slope."
           }
         ]
       },
@@ -512,7 +561,7 @@
             "region": "liyue",
             "importance": "important",
             "character": "Zhongli",
-            "notes": "The Story Quests of certain characters are important, please don't skip them. That said, Zhongli's 1st Story Quest is mostly important because it's a prerequisite to his 2nd Story Quest, which you should ideally do before Inazuma."
+            "notes": "Zhongli's first Story Quest unlocks his second. The guide recommends playing both before going to Inazuma."
           },
           {
             "title": "Childe • Mighty Cyclops' Adventure!",
@@ -536,6 +585,36 @@
             "region": "mondstadt",
             "importance": "important",
             "character": "Albedo"
+          },
+          {
+            "title": "In the Mountains",
+            "id": "mondstadt-world-in-the-mountains",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "important",
+            "notes": "Complete this quest to unlock the Peak of Vindagnyr domain in Dragonspine."
+          },
+          {
+            "title": "Lost in the Snow",
+            "id": "mondstadt-world-lost-in-the-snow",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "medium"
+          },
+          {
+            "title": "Ah, Fresh Meat!",
+            "id": "mondstadt-world-ah-fresh-meat",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "medium",
+            "notes": "Complete this quest to unlock the Goulash recipe, which slows the buildup of Sheer Cold."
+          },
+          {
+            "title": "The Great Mountain Survey",
+            "id": "mondstadt-world-the-great-mountain-survey",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "low"
           },
           {
             "title": "The Chalk Prince and the Dragon",
@@ -565,7 +644,7 @@
             "region": "liyue",
             "importance": "filler",
             "character": "Ganyu",
-            "notes": "This quest takes place now. However, we cannot play it because it's being blocked by the Archon Quest Interlude Act I, which I strongly suggest you delay. If you decided to play the Interlude anyway, feel free to also play Ganyu's Story Quest now so it's in order and check out the links on the next sheet (link). Watch",
+            "notes": "Ganyu's Story Quest fits here in the story, but Archon Quest Interlude Act I can block it. If you're saving the Interlude for later, save Ganyu's quest for then too. Watch her character teaser before starting.",
             "conflictSummary": "Listed twice in the spreadsheet (1.x and 2.x sheets); deduplicated to its first appearance."
           }
         ]
@@ -635,7 +714,7 @@
             "type": "archon",
             "region": "mondstadt",
             "importance": "core",
-            "notes": "The Dainsleif quest is marked as a World Quest, but make no mistake: it's part of the Archon Quest and the next chapter of the main story. Watch any Collected Miscellany trailer before starting it. Pick the one for your favorite character, none of them have story spoilers. Note: If you hear a female voice narrating, pi"
+            "notes": "The game lists this as a World Quest, and it leads into Archon Quest Act IV. For an introduction to Dainsleif's voice, watch a Collected Miscellany narrated by him before you start."
           }
         ]
       },
@@ -658,7 +737,7 @@
             "region": "mondstadt",
             "importance": "filler",
             "character": "Diona",
-            "notes": "Hangouts are character focused side-quests for 4✰ characters featuring branching paths. To accept one, go to the Quests menu, then to Story Quests. The quest is \"done\" when you have finished all 5-6 branching paths."
+            "notes": "Hangouts are side quests with branching paths. Open the Story Quests section of the Quest menu to start one. Check it off once you've seen all its endings."
           },
           {
             "title": "Noelle • Chivalric Training",
@@ -676,7 +755,7 @@
             "region": "mondstadt",
             "importance": "filler",
             "character": "Noelle II",
-            "notes": "Requires Noelle's Hangout Act I and it's the only \"Hangout Act II\" in the game so far. This quest is filler and safe to postpone."
+            "notes": "Complete Noelle's Hangout Act I to unlock this act. You can save it for later."
           },
           {
             "title": "Invitation of Windblume",
@@ -714,7 +793,7 @@
             "region": "mondstadt",
             "importance": "filler",
             "character": "Barbara",
-            "notes": "This quest is filler and safe to postpone. In case you didn't watch the Windblume Event: Barbara is Jean's sister. This topic is not covered by the hangout, so feel free to check out her Character Stories or the lore summary video mentioned below."
+            "notes": "Barbara and Jean are sisters. The Windblume event and Barbara's Character Stories give more context about their relationship."
           },
           {
             "title": "Archon Quest Chapter I: Act IV - We Will Be Reunited.",
@@ -755,7 +834,7 @@
             "region": "mondstadt",
             "importance": "filler",
             "availability": "limited-event",
-            "notes": "We try to track down the Unusual Hilichurl by... asking other hilichurls where he is. We are helped by Ella Musk and her Hilichurlian Dictionary. While overall not a very important event, it's good for new players to be aware that it existed. Check out the \"9 things we learned during\" summary video linked before contin"
+            "notes": "Ella Musk helps the Traveler ask hilichurls about the Unusual Hilichurl. This event is optional. A recap can catch you up before you continue the main story."
           },
           {
             "title": "Zhongli Act II • No Mere Stone",
@@ -839,7 +918,23 @@
             "type": "archon",
             "region": "inazuma",
             "importance": "core",
-            "notes": "As of version 6.0, when the game asks you to go to the Grand Narukami Shrine, the step is blocked by a world quest Travelers' Tales: Destiny Drawn. See notes below."
+            "notes": "The objective at the Grand Narukami Shrine can be blocked by Travelers' Tales: Destiny Drawn, a World Quest added in 6.0. Complete it if it interrupts this act."
+          },
+          {
+            "title": "Chisato's Letter",
+            "id": "inazuma-world-chisatos-letter",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "medium",
+            "notes": "This quest starts after Ritou Escape Plan in Inazuma Archon Quest Act I. Complete it before Ayato's Story Quest."
+          },
+          {
+            "title": "The Gourmet Supremos",
+            "id": "inazuma-world-the-gourmet-supremos",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low",
+            "notes": "Play through the Inazuma Gourmet Supremos quest series. Its later quests and commissions connect to the group's adventures in Sumeru."
           },
           {
             "title": "Ayaka • The Whispers of the Crane and the White Rabbit",
@@ -865,7 +960,84 @@
             "type": "archon",
             "region": "inazuma",
             "importance": "core",
-            "notes": "I strongly recommend exploring as you progress the Archon Quest, Inazuma is very deliberately set up with this in mind. Don't just rush through the Archon Quest while in this region. At the same time, you don't actually have to 100% explore or do all (or even most) objectives the moment the Archon Quest sends you to a"
+            "notes": "Explore Inazuma as the Archon Quest takes you to new places. You can leave side quests and other objectives for later and return at your own pace."
+          },
+          {
+            "title": "Tatara Tales",
+            "id": "inazuma-world-tatara-tales",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "availability": "time-gated",
+            "notes": "Speak with Toranosuke and Miyuki at Kujou Encampment. The follow-up quests unlock across several daily resets."
+          },
+          {
+            "title": "Dreams of Sword Art",
+            "id": "inazuma-world-dreams-of-sword-art",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low"
+          },
+          {
+            "title": "Sakura Arborism",
+            "id": "inazuma-world-sakura-arborism",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low"
+          },
+          {
+            "title": "The Seventh Samurai",
+            "id": "inazuma-world-the-seventh-samurai",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low",
+            "notes": "Finish Tatara Tales before looking for Xavier outside Inazuma City."
+          },
+          {
+            "title": "Orobashi's Legacy",
+            "id": "inazuma-world-orobashis-legacy",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important"
+          },
+          {
+            "title": "Gazing Three Thousand Miles Away",
+            "id": "inazuma-world-gazing-three-thousand-miles-away",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low"
+          },
+          {
+            "title": "Sacred Sakura Cleansing Ritual",
+            "id": "inazuma-world-sacred-sakura-cleansing-ritual",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "very-important",
+            "notes": "Start the chain in Konda Village with A Strange Story in Konda."
+          },
+          {
+            "title": "Yae Publishing House's Invitation",
+            "id": "inazuma-world-yae-publishing-houses-invitation",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low",
+            "notes": "Pick up the invitation in Inazuma and follow it to Liyue."
+          },
+          {
+            "title": "Home Lies Over the Ocean",
+            "id": "inazuma-world-home-lies-over-the-ocean",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low",
+            "notes": "Speak to Atsuko in Liyue Harbor before visiting her family in Inazuma."
+          },
+          {
+            "title": "In Another Land",
+            "id": "inazuma-world-in-another-land",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low",
+            "notes": "Follow Alrani's story in Inazuma after her World Quests in Liyue."
           },
           {
             "title": "Act III: Omnipresence Over Mortals",
@@ -897,6 +1069,46 @@
             "importance": "important",
             "character": "Kokomi",
             "notes": "Kokomi's Story Quest is available after you finish Raiden's Story Quest Act I. This acts as a Watatsumi epilogue to the Inazuma Archon Quest and shows the resolution of the Civil War. It's also an indirect prerequisite for the Archon Quest Interlude Act II."
+          },
+          {
+            "title": "The Moon-Bathed Deep",
+            "id": "inazuma-world-the-moon-bathed-deep",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "notes": "Start at Sangonomiya Shrine. Complete this chain before The Still Water's Flow."
+          },
+          {
+            "title": "Solitary Sea-Beast",
+            "id": "inazuma-world-solitary-sea-beast",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low"
+          },
+          {
+            "title": "Seirai Stormchasers",
+            "id": "inazuma-world-seirai-stormchasers",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "notes": "Complete this before Through the Mists and Neko Is a Cat."
+          },
+          {
+            "title": "Neko Is a Cat",
+            "id": "inazuma-world-neko-is-a-cat",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low",
+            "availability": "time-gated",
+            "notes": "Speak to Neko at Asase Shrine after Seirai Stormchasers. The parts unlock over daily resets."
+          },
+          {
+            "title": "Fertilizer... Salesperson?",
+            "id": "inazuma-world-fertilizer-salesperson",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low",
+            "notes": "Continue Alrani's Inazuma story after In Another Land."
           }
         ]
       },
@@ -974,7 +1186,7 @@
             "region": "inazuma",
             "importance": "filler",
             "availability": "limited-event",
-            "notes": "Eight Locales (also known as \"that tanuki event\") was an unvoiced filler event where we show a tanuki around Liyue and Mondstadt. Skippable unless you really like the tanuki / Inazuma youkai lore or are completionist. It originally came out during 2.4 but I'm placing it here for consistency. After this the Traveller le"
+            "notes": "This optional, unvoiced event follows a tanuki on a trip through Liyue and Mondstadt. It first ran in Update 2.4. The guide places it here before the Traveler leaves Inazuma for a while."
           },
           {
             "title": "Tuned to the World's Sounds",
@@ -983,7 +1195,24 @@
             "region": "inazuma",
             "importance": "filler",
             "availability": "limited-event",
-            "notes": "A brief Kazuha event. He left Inazuma to travel and we meet him in Liyue to play rhythm games on a zither he found. The whole event cutscene is only 10 minutes, worth a watch."
+            "notes": "Kazuha travels to Liyue, where he invites the Traveler to try rhythm games on a zither he found. The event cutscenes take about 10 minutes to watch."
+          },
+          {
+            "title": "Through the Mists",
+            "id": "inazuma-world-through-the-mists",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "availability": "time-gated",
+            "notes": "Start after Seirai Stormchasers. Return to Tsurumi Island as new parts unlock over daily resets."
+          },
+          {
+            "title": "The Saga of Mr. Forgetful",
+            "id": "inazuma-world-the-saga-of-mr-forgetful",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "medium",
+            "notes": "Play this during the Through the Mists quest series."
           }
         ]
       },
@@ -1030,13 +1259,21 @@
             ]
           },
           {
+            "title": "Snowy Silhouette: Hope & Reunion",
+            "id": "mondstadt-world-snowy-silhouette-hope-reunion",
+            "type": "world",
+            "region": "mondstadt",
+            "importance": "medium",
+            "notes": "Finish Lost in the Snow and check back with Joel at the Dragonspine camp after the daily reset. This follow-up covers part of the story from Shadows Amidst Snowstorms."
+          },
+          {
             "title": "A Study in Potions",
             "id": "inazuma-event-a-study-in-potions",
             "type": "event",
             "region": "inazuma",
             "importance": "filler",
             "availability": "limited-event",
-            "notes": "The backstory to how Timaeus met and fell in love with Ying'er. The event is unvoiced. This was a combat event, we help Timaeus complete some alchemical research by fighting monsters. The combat part isn't important.",
+            "notes": "This unvoiced combat event shows how Timaeus met Ying'er. Help him with his alchemical research by fighting monsters.",
             "videoLinks": [
               {
                 "label": "Aether Version",
@@ -1057,7 +1294,7 @@
             "region": "inazuma",
             "importance": "very-important",
             "subtype": "Interlude",
-            "notes": "This quest is an interlude. You can also think of it as Shenhe's Story Quest and possibly also Yunjin's Story Quest to a lesser extent. It's a pre-requisite to many Liyue stories and events, so don't skip it."
+            "notes": "This interlude is a major part of Shenhe's story and also introduces Yun Jin. It unlocks several later Liyue stories and events."
           },
           {
             "title": "Beidou • When the Crux Shines Bright",
@@ -1067,6 +1304,14 @@
             "importance": "filler",
             "character": "Beidou",
             "notes": "Unlike the other Hangouts so far that were just fluff, Beidou's Hangout has a tiny bit of fresh Liyue lore (nothing too significant but interesting nonetheless)."
+          },
+          {
+            "title": "Omni-Ubiquity Net",
+            "id": "inazuma-world-omni-ubiquity-net",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "medium",
+            "notes": "This World Quest unlocks the gadget used to capture wildlife for the Serenitea Pot."
           }
         ]
       },
@@ -1120,6 +1365,96 @@
             "importance": "filler",
             "character": "Yun Jin",
             "notes": "Requires the Archon Quest Interlude Act I and the first few steps of Act IV. This quest is filler and safe to postpone."
+          },
+          {
+            "title": "The Still Water's Flow",
+            "id": "inazuma-world-the-still-waters-flow",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "notes": "Finish The Moon-Bathed Deep and Inazuma Archon Quest Act III. This quest opens the way to Enkanomiya."
+          },
+          {
+            "title": "From Dusk to Dawn in Byakuyakoku",
+            "id": "inazuma-world-from-dusk-to-dawn-in-byakuyakoku",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "very-important",
+            "notes": "Continue into Enkanomiya after The Still Water's Flow."
+          },
+          {
+            "title": "Hyperion's Dirge",
+            "id": "inazuma-world-hyperions-dirge",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "notes": "This quest rewards the Divine Bridle used in The Phaethons' Syrtos."
+          },
+          {
+            "title": "The Phaethons' Syrtos",
+            "id": "inazuma-world-the-phaethons-syrtos",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "notes": "Bring the Divine Bridle from Hyperion's Dirge."
+          },
+          {
+            "title": "Erebos' Secret",
+            "id": "inazuma-world-erebos-secret",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "notes": "Finish From Dusk to Dawn in Byakuyakoku before starting this follow-up."
+          },
+          {
+            "title": "Lotus Eater",
+            "id": "inazuma-world-lotus-eater",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "availability": "time-gated",
+            "notes": "Wait until after the next daily reset for the Dragonbone Orb to ripen."
+          },
+          {
+            "title": "Tricolor File",
+            "id": "inazuma-world-tricolor-file",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "notes": "This quest provides a book for Collection of Dragons and Snakes."
+          },
+          {
+            "title": "Antigonus",
+            "id": "inazuma-world-antigonus",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "important",
+            "notes": "This quest provides a book for Collection of Dragons and Snakes."
+          },
+          {
+            "title": "Date's Challenge",
+            "id": "inazuma-world-dates-challenge",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "medium",
+            "notes": "This quest provides a book for Collection of Dragons and Snakes."
+          },
+          {
+            "title": "Collection of Dragons and Snakes",
+            "id": "inazuma-world-collection-of-dragons-and-snakes",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "very-important",
+            "notes": "Tricolor File, Antigonus, and Date's Challenge each provide one of the books."
+          },
+          {
+            "title": "The Very Special Fortune Slip",
+            "id": "inazuma-world-the-very-special-fortune-slip",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "very-important",
+            "availability": "time-gated",
+            "notes": "Start by investigating the Strange Fortune Slips at the Grand Narukami Shrine. The hidden steps span several daily resets."
           }
         ]
       },
@@ -1167,12 +1502,62 @@
             "availability": "limited-event"
           },
           {
+            "title": "The Chasm Delvers",
+            "id": "liyue-world-the-chasm-delvers",
+            "type": "world",
+            "region": "liyue",
+            "importance": "very-important",
+            "notes": "Start this series before Requiem of the Echoing Depths to open the Underground Mines. You can finish the remaining parts afterward."
+          },
+          {
+            "title": "The Millennial Mountains",
+            "id": "liyue-world-the-millennial-mountains",
+            "type": "world",
+            "region": "liyue",
+            "importance": "medium"
+          },
+          {
+            "title": "Says He Who Seeks Stone",
+            "id": "liyue-world-says-he-who-seeks-stone",
+            "type": "world",
+            "region": "liyue",
+            "importance": "low"
+          },
+          {
             "title": "Archon Quest Chapter 2 Act IV: Requiem of the Echoing Depths",
             "id": "liyue-archon-archon-quest-chapter-2-act-iv-requiem-of-the-echoing-depths",
             "type": "archon",
             "region": "liyue",
             "importance": "core",
             "notes": "The Dainsleif chapters of the Archon Quests are listed as \"Traveller Chapters\"."
+          },
+          {
+            "title": "The Chasm's Bounty",
+            "id": "liyue-world-the-chasms-bounty",
+            "type": "world",
+            "region": "liyue",
+            "importance": "low"
+          },
+          {
+            "title": "Dimming Mushroom's Call for Help",
+            "id": "liyue-world-dimming-mushrooms-call-for-help",
+            "type": "world",
+            "region": "liyue",
+            "importance": "low"
+          },
+          {
+            "title": "Lost in a Foreign Land",
+            "id": "liyue-world-lost-in-a-foreign-land",
+            "type": "world",
+            "region": "liyue",
+            "importance": "medium"
+          },
+          {
+            "title": "Valor's Afterglow",
+            "id": "liyue-world-valors-afterglow",
+            "type": "world",
+            "region": "liyue",
+            "importance": "medium"
           }
         ]
       },
@@ -1187,7 +1572,22 @@
             "region": "liyue",
             "importance": "very-important",
             "subtype": "Interlude",
-            "notes": "This quest is a prerequisite for all events Itto shows up in, of which there... are a lot."
+            "notes": "This interlude gives context for Itto's appearances in later events."
+          },
+          {
+            "title": "On the Stage, Behind the Stage",
+            "id": "liyue-world-on-the-stage-behind-the-stage",
+            "type": "world",
+            "region": "liyue",
+            "importance": "low"
+          },
+          {
+            "title": "The Tales Behind the Fan",
+            "id": "liyue-world-the-tales-behind-the-fan",
+            "type": "world",
+            "region": "liyue",
+            "importance": "very-important",
+            "notes": "Return to Liyue Harbor after Perilous Trail and Zhongli's second Story Quest."
           },
           {
             "title": "Kuki Shinobu • The Gang's Daily Deeds",
@@ -1196,7 +1596,7 @@
             "region": "inazuma",
             "importance": "filler",
             "character": "Kuki Shinobu",
-            "notes": "Requires Itto's Story Quest and the Archon Quest Interlude Part II to unlock."
+            "notes": "Complete Itto's Story Quest and Archon Quest Interlude Act II to unlock this Hangout."
           },
           {
             "title": "The Almighty Arataki Great and Glorious Drumalong Festival!",
@@ -1283,6 +1683,14 @@
         "chapterRef": "Ch 14",
         "quests": [
           {
+            "title": "Film Notes",
+            "id": "inazuma-world-film-notes",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "medium",
+            "notes": "Continue Xavier's story after Tatara Tales and The Seventh Samurai."
+          },
+          {
             "title": "Shikanoin Heizou • Trap 'Em by Storm",
             "id": "inazuma-hangout-shikanoin-heizou-trap-em-by-storm",
             "type": "hangout",
@@ -1343,7 +1751,7 @@
             "type": "world",
             "region": "sumeru",
             "importance": "important",
-            "notes": "Aranyaka is a ridiculously long and confusing 10 hour world quest that spans the entire Sumeru Rainforest region and the mechanics to solve half the puzzles / open half the chests are locked behind it."
+            "notes": "Aranyaka is a long World Quest series that spans the Sumeru rainforest. It unlocks tools you need for many of the area's puzzles and chests."
           },
           {
             "title": "Aranyaka Part II: Dream Nursery • Encounter in the Woods",
@@ -1351,7 +1759,7 @@
             "type": "world",
             "region": "sumeru",
             "importance": "important",
-            "notes": "Aranyaka is a ridiculously long and confusing 10 hour world quest that spans the entire Sumeru Rainforest region and the mechanics to solve half the puzzles / open half the chests are locked behind it."
+            "notes": "Continue Aranyaka as you explore the Sumeru rainforest. The series unlocks tools you need for many of the area's puzzles and chests."
           },
           {
             "title": "Sumeru Archon Quest Act I: Through Mists of Smoke and Forests Dark Second Half",
@@ -1418,7 +1826,15 @@
             "type": "world",
             "region": "sumeru",
             "importance": "important",
-            "notes": "Play through the entire quest. Do all the sidequests. Finishing Aranyaka Part II is a prerequisite for Yoimiya's 2nd Story Quest."
+            "notes": "Play through the remaining side quests in the series. The World of Aranara, from Part II, is one prerequisite for Yoimiya's second Story Quest."
+          },
+          {
+            "title": "Gourmet Supremos: Within Our Duties",
+            "id": "sumeru-world-gourmet-supremos-within-our-duties",
+            "type": "world",
+            "region": "sumeru",
+            "importance": "low",
+            "notes": "Continue the Inazuma Gourmet Supremos storyline in Sumeru. Look for the group in Port Ormos after the required Inazuma quests and commissions."
           }
         ]
       },
@@ -1449,7 +1865,7 @@
             "type": "world",
             "region": "sumeru",
             "importance": "low",
-            "notes": "The Exile will start automatically and has two timegated parts. A Gifted Rose is its equally timegated sequel, you have to talk to old man Affan to the north of Aaru Village."
+            "notes": "The Exile starts automatically when you reach Sabbah in Aaru Village. Its second part unlocks after a daily reset."
           },
           {
             "title": "A Gifted Rose",
@@ -1457,7 +1873,7 @@
             "type": "world",
             "region": "sumeru",
             "importance": "low",
-            "notes": "The Exile will start automatically and has two timegated parts. A Gifted Rose is its equally timegated sequel, you have to talk to old man Affan to the north of Aaru Village."
+            "notes": "After The Exile, speak to Affan north of Aaru Village. Later parts open across several daily resets."
           },
           {
             "title": "Outside the Canvas, Inside the Lens: Greenery Chapter",
@@ -1474,7 +1890,7 @@
             "region": "sumeru",
             "importance": "filler",
             "character": "Cyno",
-            "notes": "While this technically released before the Archon Quest Act V, it takes place after the Archon Quest when Cyno is back to his regular duties. Cyno's quest involves the desert so around the time you finish Golden Slumber is a good place to play it, timeline-wise"
+            "notes": "Although this quest came out before Archon Quest Act V, it takes place after Cyno returns to his regular duties. Play it around the time you finish Golden Slumber."
           },
           {
             "title": "Weinlesefest • Of Ballads and Brews",
@@ -1824,7 +2240,7 @@
             "region": "liyue",
             "importance": "low",
             "character": "Baizhu",
-            "notes": "Requires Hu Tao and Xiao's Story Quests. I also recommend the Liyue World Quest Chi of Yore (Ctrl+F in the 1.x sheet) and finishing Caribert before playing it. In terms of timeline, this takes place after the latest Lantern Rite, but unclear how much time passed since then."
+            "notes": "Complete Hu Tao's and Xiao's Story Quests first. The guide also recommends finishing The Chi of Yore and Caribert. Baizhu's story takes place after Lantern Rite."
           }
         ]
       },
@@ -1988,7 +2404,7 @@
             "region": "sumeru",
             "importance": "important",
             "character": "Kaeya",
-            "notes": "One of the routes is a direct follow-up to the Kaeya section of the Caribert Archon Quest, expanding on Kaeya's feelings towards his heritage. If you want to know where Kaeya got the outfit from, watch Secret Summer Paradise. If you want to know whether he knows (or rather, how he knows) about a certain character, watc"
+            "notes": "One route follows up on Kaeya's part of the Caribert Archon Quest and explores his feelings about his heritage. Secret Summer Paradise explains his outfit. Midsummer Island Adventure provides context for how he knows one of the characters."
           },
           {
             "title": "Dodoco's Bombtastic Adventure",
@@ -2050,13 +2466,109 @@
             "notes": "Lyney's Story Quest becomes available after Act II. Warning: If you activate it, it will block several daily commissions until you finish it. Talk to Katheryne after Act II to unlock Fontaine daily commissions. Talk to the NPC next to the Reputation Board to unlock the weekly reputation commissions."
           },
           {
+            "title": "Aqueous Tidemarks",
+            "id": "fontaine-world-aqueous-tidemarks",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "important"
+          },
+          {
+            "title": "A Fontainian Message",
+            "id": "fontaine-world-a-fontainian-message",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "medium",
+            "notes": "Follow up on Aqueous Tidemarks."
+          },
+          {
+            "title": "Ancient Colors",
+            "id": "fontaine-world-ancient-colors",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "very-important",
+            "notes": "Explore the Melusines' story in Merusea Village."
+          },
+          {
+            "title": "Book of Esoteric Revelations",
+            "id": "fontaine-world-book-of-esoteric-revelations",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "very-important"
+          },
+          {
+            "title": "\"Hey, This Isn't Pumpkin Soup...\"",
+            "id": "fontaine-world-hey-this-isnt-pumpkin-soup",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "medium"
+          },
+          {
+            "title": "Echoes of the Ancient World",
+            "id": "fontaine-world-echoes-of-the-ancient-world",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "medium"
+          },
+          {
+            "title": "A Certain Notice",
+            "id": "fontaine-world-a-certain-notice",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low"
+          },
+          {
+            "title": "In Expert Company?",
+            "id": "fontaine-world-in-expert-company",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low"
+          },
+          {
             "title": "Lyney • The Forgotten Thief",
             "id": "fontaine-story-lyney-the-forgotten-thief",
             "type": "story",
             "region": "fontaine",
             "importance": "low",
             "character": "Lyney",
-            "notes": "Available after you finish Act II of the Archon Quest. Don't unlock it unless you also plan to finish it, it blocks several daily commissions."
+            "notes": "This quest unlocks after Archon Quest Act II. Once unlocked, it can block several Daily Commissions until you finish it."
+          },
+          {
+            "title": "Ann of the Narzissenkreuz",
+            "id": "fontaine-world-ann-of-the-narzissenkreuz",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "very-important"
+          },
+          {
+            "title": "The Final Question",
+            "id": "fontaine-world-the-final-question",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "important",
+            "notes": "After Ancient Colors, bring Seymour to the Narzissenkreuz Ordo. Complete Aqueous Tidemarks to unlock the meeting room."
+          },
+          {
+            "title": "Unfinished Story",
+            "id": "fontaine-world-unfinished-story",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "important",
+            "notes": "After Ann of the Narzissenkreuz, bring Ann to the Narzissenkreuz Ordo. Complete Aqueous Tidemarks to unlock the meeting room."
+          },
+          {
+            "title": "The Lone Phantom Sail",
+            "id": "fontaine-world-the-lone-phantom-sail",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "medium",
+            "notes": "Finish \"Hey, This Isn't Pumpkin Soup...\" before looking for Ahes."
+          },
+          {
+            "title": "Upon a Flowery Field of Grass",
+            "id": "fontaine-world-upon-a-flowery-field-of-grass",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "medium"
           }
         ]
       },
@@ -2070,7 +2582,81 @@
             "type": "archon",
             "region": "fontaine",
             "importance": "core",
-            "notes": "Welcome to Genshin's prison era, we hope you enjoy your stay. For your own sanity, unlock the Statue of the Seven in the north-west of Fontaine before starting. Play through Act III and Act IV. Try to reserve a few hours to finish both quests in 1-2 sittings. The quest doesn't block teleportation, but teleporting out w"
+            "notes": "Unlock the Statue of the Seven in northwest Fontaine before you begin. Set aside a few hours for Acts III and IV. You can teleport out during these quests if you need a break."
+          },
+          {
+            "title": "Fontaine Research Institute Chronicles",
+            "id": "fontaine-world-fontaine-research-institute-chronicles",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "medium"
+          },
+          {
+            "title": "Treacherous Light of the Depths",
+            "id": "fontaine-world-treacherous-light-of-the-depths",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low"
+          },
+          {
+            "title": "In Search of Lost Time",
+            "id": "fontaine-world-in-search-of-lost-time",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low"
+          },
+          {
+            "title": "Villains",
+            "id": "fontaine-world-villains",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low"
+          },
+          {
+            "title": "Road to the Singularity",
+            "id": "fontaine-world-road-to-the-singularity",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low"
+          },
+          {
+            "title": "Unfinished Comedy",
+            "id": "fontaine-world-unfinished-comedy",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "very-important",
+            "notes": "Play this before In the Wake of Narcissus."
+          },
+          {
+            "title": "Riddles Awaiting Answers",
+            "id": "fontaine-world-riddles-awaiting-answers",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "important",
+            "notes": "After Unfinished Comedy, bring Caterpillar to the Narzissenkreuz Ordo."
+          },
+          {
+            "title": "Initial Facts",
+            "id": "fontaine-world-initial-facts",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "important",
+            "notes": "Finish The Final Question, Unfinished Story, and Riddles Awaiting Answers at the Narzissenkreuz Ordo to complete this quest."
+          },
+          {
+            "title": "Both Brains and Brawn",
+            "id": "fontaine-world-both-brains-and-brawn",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low"
+          },
+          {
+            "title": "Scenes from Life in Meropide",
+            "id": "fontaine-world-scenes-from-life-in-meropide",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low",
+            "notes": "Several World Quests in the Fortress of Meropide share this title."
           },
           {
             "title": "Wriothesley • Reborn in the Land of Grievances",
@@ -2111,7 +2697,73 @@
             "type": "archon",
             "region": "fontaine",
             "importance": "core",
-            "notes": "Watch Furina and Neuvillette's teasers and Neuvillette's demo before starting this quest, if you haven't yet. Rewatch the two teasers after the quest for new context. Watch Furina's Character Demo after the quest. If you want to watch her Collected Miscellany, do it after her Story Quest later."
+            "notes": "Watch Furina's and Neuvillette's teasers and Neuvillette's demo before starting. Rewatch the teasers afterward for more context. Save Furina's demo for after this act and her Collected Miscellany for after her Story Quest."
+          },
+          {
+            "title": "Questioning Melusine and Answering Machine",
+            "id": "fontaine-world-questioning-melusine-and-answering-machine",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low"
+          },
+          {
+            "title": "Free Verse",
+            "id": "fontaine-world-free-verse",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low"
+          },
+          {
+            "title": "Impromptu Poem of the Crimson Dawn",
+            "id": "fontaine-world-impromptu-poem-of-the-crimson-dawn",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low"
+          },
+          {
+            "title": "In the Wake of Narcissus",
+            "id": "fontaine-world-in-the-wake-of-narcissus",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "very-important",
+            "notes": "Finish Initial Facts at the Narzissenkreuz Ordo before starting this finale."
+          },
+          {
+            "title": "Through the Looking Glass",
+            "id": "fontaine-world-through-the-looking-glass",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "very-important"
+          },
+          {
+            "title": "Pursuit",
+            "id": "fontaine-world-pursuit",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "very-important"
+          },
+          {
+            "title": "Happy Birthday",
+            "id": "fontaine-world-happy-birthday",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "important",
+            "notes": "Continue after Through the Looking Glass and Pursuit."
+          },
+          {
+            "title": "The Wild Fairy of Erinnyes",
+            "id": "fontaine-world-the-wild-fairy-of-erinnyes",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "important"
+          },
+          {
+            "title": "An Expected Plan & An Expected Lie",
+            "id": "fontaine-world-an-expected-plan-an-expected-lie",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low",
+            "notes": "This chain follows Fontaine Research Institute Chronicles."
           },
           {
             "title": "Furina • Animula Choragi",
@@ -2195,6 +2847,14 @@
                 "url": "https://www.youtube.com/watch?v=q4BGyXDXbkQ"
               }
             ]
+          },
+          {
+            "title": "Leroy",
+            "id": "fontaine-world-leroy",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "low",
+            "notes": "Play after Questioning Melusine and Answering Machine and Impromptu Poem of the Crimson Dawn. Some parts open on a later in-game day."
           }
         ]
       },
@@ -2209,7 +2869,35 @@
             "region": "fontaine",
             "importance": "medium",
             "character": "Xianyun",
-            "notes": "There is a good chance that will quest will be required for Liyue events going forward. This might be the best-written character story quest in the game so far so I recommend playing it regardless."
+            "notes": "This is Xianyun's Story Quest. It also gives context for later Liyue events."
+          },
+          {
+            "title": "Chenyu's Blessings of Sunken Jade",
+            "id": "liyue-world-chenyus-blessings-of-sunken-jade",
+            "type": "world",
+            "region": "liyue",
+            "importance": "medium"
+          },
+          {
+            "title": "Threefold Expectations",
+            "id": "liyue-world-threefold-expectations",
+            "type": "world",
+            "region": "liyue",
+            "importance": "low"
+          },
+          {
+            "title": "A Wangshan Walk to Remember",
+            "id": "liyue-world-a-wangshan-walk-to-remember",
+            "type": "world",
+            "region": "liyue",
+            "importance": "low"
+          },
+          {
+            "title": "Silently the Butterfly Crosses the Valley",
+            "id": "liyue-world-silently-the-butterfly-crosses-the-valley",
+            "type": "world",
+            "region": "liyue",
+            "importance": "low"
           },
           {
             "title": "Lantern Rite • Vibrant Harriers Aloft in Spring Breeze",
@@ -2330,13 +3018,20 @@
             "character": "Arlecchino"
           },
           {
+            "title": "Canticles of Harmony",
+            "id": "fontaine-world-canticles-of-harmony",
+            "type": "world",
+            "region": "fontaine",
+            "importance": "important"
+          },
+          {
             "title": "Cyno Act II • Oathkeeper",
             "id": "fontaine-story-cyno-act-ii-oathkeeper",
             "type": "story",
             "region": "fontaine",
             "importance": "filler",
             "character": "Cyno",
-            "notes": "I additionally recommend reading Cyno's Character Stories before this quest, wiki link."
+            "notes": "The guide also recommends reading Cyno's Character Stories before this quest."
           }
         ]
       },
@@ -2350,7 +3045,7 @@
             "type": "archon",
             "region": "cross-region",
             "importance": "core",
-            "notes": "Watch The Road Not Taken Animated Short before this quest. Click on the spoiler field below for a translation of the letter that flashed on the screen for a few seconds:"
+            "notes": "Watch The Road Not Taken animated short before this quest."
           },
           {
             "title": "Sigewinne • The Warmth of Lies",
@@ -2368,7 +3063,7 @@
             "region": "fontaine",
             "importance": "filler",
             "character": "Clorinde",
-            "notes": "Genshin's DnD era. Requires Furina's Story Quest and I also recommend Navia's Story Quest. I recommend playing this quest after the Remuria quest. Additional soft recommendation to also check out Marechausse Hunter lore before or after this quest."
+            "notes": "Complete Furina's Story Quest first. The guide also recommends Navia's Story Quest and Canticles of Harmony before starting. Reading about the Marechaussee Hunters adds context."
           }
         ]
       },
@@ -2392,7 +3087,7 @@
             "region": "cross-region",
             "importance": "important",
             "availability": "limited-event",
-            "notes": "In the third summer event we wake up in Simulanka, a mysterious new fairytale land filled with origami animals, toy soldiers and toy blocks. As of version 5.6, parts 3 and 4 of the event are plot-important. Watch them (or the event recap) before playing the Interlude Act IV: Paralogism.",
+            "notes": "The fourth summer event takes the Traveler to Simulanka, a land of origami animals and toy soldiers. Watch Parts 3 and 4, or a recap, before Archon Quest Interlude Act IV: Paralogism.",
             "videoLinks": [
               {
                 "label": "Aether Version",
@@ -2519,7 +3214,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "medium",
-            "notes": "To unlock the next part of the main world quest, you need to first finish Shadows of the Mountains and Tale of Dreams Plucked From Fire. Start Shadows of the Mountains in Tequemecan Valley, the questgiver NPC is named Titu."
+            "notes": "Talk to Titu in Tequemecan Valley. Finish this quest and Tale of Dreams Plucked From Fire to unlock the next part of Between Pledge and Forgettance."
           },
           {
             "title": "Tale of Dreams Plucked From Fire",
@@ -2527,7 +3222,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "medium",
-            "notes": "To unlock the next part of the main world quest, you need to first finish Shadows of the Mountains and Tale of Dreams Plucked From Fire. Start Shadows of the Mountains in Tequemecan Valley, the questgiver NPC is named Titu."
+            "notes": "Talk to Chikya in the ruins east of the People of the Springs. Finish this quest and Shadows of the Mountains to unlock the next part of Between Pledge and Forgettance."
           },
           {
             "title": "The Road Ahead",
@@ -2551,7 +3246,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "medium",
-            "notes": "Start Ripe for Trouble next to the Flamegranate Trees in Tequemecan Valley, the questgiver NPC is named Poca. To Wish Upon a Star is a very short quest to the east of the Coatepec Mountain, the questgiver NPC is named Orqo. Try to do this before Natlan Act IV."
+            "notes": "Pick up the Green-Edged Paper Slip near the Scions of the Canopy Teleport Waypoint. Then talk to Poca at the cave entrance in Tequemecan Valley."
           },
           {
             "title": "To Wish Upon a Star",
@@ -2559,7 +3254,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "medium",
-            "notes": "Start Ripe for Trouble next to the Flamegranate Trees in Tequemecan Valley, the questgiver NPC is named Poca. To Wish Upon a Star is a very short quest to the east of the Coatepec Mountain, the questgiver NPC is named Orqo. Try to do this before Natlan Act IV."
+            "notes": "Talk to Orqo east of Coatepec Mountain. The guide recommends completing this before Natlan Archon Quest Act IV."
           },
           {
             "title": "To the Night, What is the Night's",
@@ -2567,7 +3262,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "medium",
-            "notes": "Start Ripe for Trouble next to the Flamegranate Trees in Tequemecan Valley, the questgiver NPC is named Poca. To Wish Upon a Star is a very short quest to the east of the Coatepec Mountain, the questgiver NPC is named Orqo. Try to do this before Natlan Act IV."
+            "notes": "Collect the three Courier's Trial Keystones. Approach the barrier at the Ancient Ritual Site in the Ancestral Temple."
           },
           {
             "title": "In the Footsteps of the Chosen of Dragons",
@@ -2582,7 +3277,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Try to catch all these quests before moving on. They're not urgent though, the 'deadline' for them (in a sense) is when you go visit the volcano later. Lights, Kamera, Action! is on top of the southern cliff of the Children of the Echoes village."
+            "notes": "Start on the southern cliff above the Children of Echoes village. The guide recommends playing this before visiting the volcano."
           },
           {
             "title": "Gifts and Gifts in Return",
@@ -2590,7 +3285,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Try to catch all these quests before moving on. They're not urgent though, the 'deadline' for them (in a sense) is when you go visit the volcano later. Lights, Kamera, Action! is on top of the southern cliff of the Children of the Echoes village."
+            "notes": "Return to the Rest Area southwest of Tepeacac Rise and follow your saurian companion. Take the gem to the jeweler in the Children of Echoes village."
           },
           {
             "title": "Waiting For Seeds to Sprout",
@@ -2598,7 +3293,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Try to catch all these quests before moving on. They're not urgent though, the 'deadline' for them (in a sense) is when you go visit the volcano later. Lights, Kamera, Action! is on top of the southern cliff of the Children of the Echoes village."
+            "notes": "Let your saurian companion dig at the scorched ground near the Ancient Watchtower domain. Return after a daily reset for the follow-up."
           },
           {
             "title": "Tepetlisaurus Hide-and-Seek",
@@ -2606,7 +3301,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Tepetlisaurus Hide-and-Seek is to the east of the top-level teleport north of the Sulfurous Veins (at the western end of the Children of the Echoes area). Treasures and Collectors is related to that one steaming hole near where the road from the main city splits from towards the Scions of the Canopy and the People of t"
+            "notes": "Head east from the upper Teleport Waypoint north of the Sulfurous Veins, near the western edge of the Children of Echoes area."
           },
           {
             "title": "Treasures and Collectors",
@@ -2614,7 +3309,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Tepetlisaurus Hide-and-Seek is to the east of the top-level teleport north of the Sulfurous Veins (at the western end of the Children of the Echoes area). Treasures and Collectors is related to that one steaming hole near where the road from the main city splits from towards the Scions of the Canopy and the People of t"
+            "notes": "Look for the steaming hole near the fork in the road from the Stadium of the Sacred Flame toward the Scions of the Canopy and the People of the Springs."
           },
           {
             "title": "Special Friends",
@@ -2622,7 +3317,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Tepetlisaurus Hide-and-Seek is to the east of the top-level teleport north of the Sulfurous Veins (at the western end of the Children of the Echoes area). Treasures and Collectors is related to that one steaming hole near where the road from the main city splits from towards the Scions of the Canopy and the People of t"
+            "notes": "From the Teleport Waypoint on the road to the Scions of the Canopy, head west to the cliff. Look for alpacas."
           },
           {
             "title": "Lies and Promises",
@@ -2630,7 +3325,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Lies and Promises is in the cave system south of the Scions of the Canopy village, keep an eye out for a Strange Yumkasaur blocking a treasure chest. A Saurian Lover's Ordinary Days can be found next to a waterfall around the river under the Scions of the Canopy village, drop down towards the north."
+            "notes": "Look for a Strange Yumkasaur blocking a chest in the caves south of the Scions of the Canopy village."
           },
           {
             "title": "A Saurian Lover's Ordinary Days",
@@ -2638,7 +3333,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Lies and Promises is in the cave system south of the Scions of the Canopy village, keep an eye out for a Strange Yumkasaur blocking a treasure chest. A Saurian Lover's Ordinary Days can be found next to a waterfall around the river under the Scions of the Canopy village, drop down towards the north."
+            "notes": "Head down from the Scions of the Canopy village toward the river to the north. Look near the waterfall."
           },
           {
             "title": "Weighty Wings",
@@ -2646,7 +3341,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Weighty Wings can be found on the mountain ridge above the Ancestral Temple (at the blue shape on the map on the north side), defeat the enemies at the camp/house. Feeling Like Fish Today! is on the beach south of the cliffs around the Ancestral Temple."
+            "notes": "Look for a camp on the ridge above the Ancestral Temple, on its north side. Defeat the enemies there to start the quest."
           },
           {
             "title": "Feeling Like Fish Today!",
@@ -2654,7 +3349,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Weighty Wings can be found on the mountain ridge above the Ancestral Temple (at the blue shape on the map on the north side), defeat the enemies at the camp/house. Feeling Like Fish Today! is on the beach south of the cliffs around the Ancestral Temple."
+            "notes": "Look on the beach south of the cliffs around the Ancestral Temple."
           }
         ]
       },
@@ -2677,7 +3372,7 @@
             "region": "natlan",
             "importance": "medium",
             "subtype": "Tribal Chronicles",
-            "notes": "Act I & II are two very short NPC quests. This is Xilonen's Story Quest. Kachina's role is very minor."
+            "notes": "Acts I and II are short quests focused on local characters. Act III is Xilonen's Story Quest."
           },
           {
             "title": "Aphid Treasure Trace",
@@ -2695,7 +3390,7 @@
             "region": "natlan",
             "importance": "medium",
             "subtype": "Tribal Chronicles",
-            "notes": "This is Chasca's Story Quest. Ifa is a later character and does not show up yet. Before starting Act V, you need to play the Interlude quest. To start the Interlude quest, you need to play the first quest of this Tribal."
+            "notes": "Act III is Chasca's Story Quest. Start the first quest in this Tribal Chronicle to unlock the interlude needed before Natlan Archon Quest Act V."
           }
         ]
       },
@@ -2740,7 +3435,7 @@
             "region": "natlan",
             "importance": "important",
             "subtype": "Tribal Chronicles",
-            "notes": "Listed here as both are world quests. Optional to do now, you can also do them before playing Act III when it becomes available."
+            "notes": "Acts I and II are World Quests. Complete them now or save them for before Act III."
           },
           {
             "title": "Dancin' in the Moonlight",
@@ -2769,7 +3464,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Charge Forward! Go, Go, Go! is to the south of the Scorchwind Trial Ground. Talk to the NPC in the floating balloon house. It's also part of the above mentioned quest chain. Molting Season is another quest in the quest chain that ends with Every Aspect of a Warrior. Head south-east from the Flower-Feather Clan along th"
+            "notes": "Speak to Matahga at the floating balloon house south of the Masters of the Night-Wind settlement. This quest leads to Every Aspect of a Warrior."
           },
           {
             "title": "Molting Season",
@@ -2777,7 +3472,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Charge Forward! Go, Go, Go! is to the south of the Scorchwind Trial Ground. Talk to the NPC in the floating balloon house. It's also part of the above mentioned quest chain. Molting Season is another quest in the quest chain that ends with Every Aspect of a Warrior. Head south-east from the Flower-Feather Clan along th"
+            "notes": "Follow the cliffs southeast from the Flower-Feather Clan until you find the saurian traffickers. This quest is part of the chain that leads to Every Aspect of a Warrior."
           },
           {
             "title": "Every Aspect of a Warrior",
@@ -2785,7 +3480,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Charge Forward! Go, Go, Go! is to the south of the Scorchwind Trial Ground. Talk to the NPC in the floating balloon house. It's also part of the above mentioned quest chain. Molting Season is another quest in the quest chain that ends with Every Aspect of a Warrior. Head south-east from the Flower-Feather Clan along th"
+            "notes": "Finish A Saurian Returns to the Nest, Charge Forward! Go, Go, Go!, and Molting Season. If the follow-up doesn't appear in your quest log, go a little farther southeast from where you played Molting Season."
           },
           {
             "title": "The Mystery of Tecoloapan Beach",
@@ -2793,7 +3488,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "medium",
-            "notes": "Before heading to the cliffs you can see from the Flower Feather Clan, let's resolve this little issue. Head towards the mist in the ocean from the Masters of the Night-Wind Area."
+            "notes": "From the Masters of the Night-Wind area, head toward the mist offshore to start the quest."
           },
           {
             "title": "Lost Traveler in the Ashen Realm",
@@ -2801,7 +3496,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "core",
-            "notes": "Head towards the cliffs visible from the Flower-Feather Clan town, the quest will start automatically. Finish Between Pledge and Forgettance and its continuation Lost Traveler in the Ashen Realm (until the quests directs you to head towards the volcano) before starting Natlan Act V."
+            "notes": "Head toward the cliffs visible from the Flower-Feather Clan settlement to start the quest. Follow Between Pledge and Forgettance and Lost Traveler in the Ashen Realm until the story sends you toward the volcano. Do this before Natlan Archon Quest Act V."
           },
           {
             "title": "Open Your Heart to Me",
@@ -2848,7 +3543,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Sauro-Vet's Dilemma is to the south-east of the Flower-Feather village, about halfway between the two bosses. The Lone Isle Named Night is on the large north-eastern island in Ochka-Natlan, it triggers after you activate the three switches and the ring."
+            "notes": "Look southeast of the Flower-Feather Clan settlement, about halfway between the two nearby bosses."
           },
           {
             "title": "The Lone Isle Named Night",
@@ -2856,7 +3551,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Sauro-Vet's Dilemma is to the south-east of the Flower-Feather village, about halfway between the two bosses. The Lone Isle Named Night is on the large north-eastern island in Ochka-Natlan, it triggers after you activate the three switches and the ring."
+            "notes": "On the large northeastern island in Ochkanatlan, activate the three switches and the ring to start the quest."
           }
         ]
       },
@@ -2879,7 +3574,7 @@
             "region": "natlan",
             "importance": "important",
             "character": "Mavuika",
-            "notes": "Before you decide to skip this quest, keep in mind that Natlan will feel incomplete without doing it. The quest also involves an ensemble cast as well as a lore relevant NPC, so not just Mavuika. If you do decide to skip, make sure to at least catch a youtube summary video of this quest."
+            "notes": "Mavuika's Story Quest brings several Natlan characters together and fills in some lore. A video recap can cover the story if you skip the quest."
           },
           {
             "title": "Tribal Chronicles: Masters of the Night-wind",
@@ -2888,7 +3583,7 @@
             "region": "natlan",
             "importance": "important",
             "subtype": "Tribal Chronicles",
-            "notes": "Act III is Citlali's Story Quest. Despite calling itself the Tribal quest for the Masters of the Nightwind, Ororon is not in it. Worth doing for some Traveller lore crumbs and talk about the nature of memories which might be important later."
+            "notes": "Act III is Citlali's Story Quest. It explores how the Masters of the Night-Wind understand memories and gives more context about the Traveler."
           },
           {
             "title": "Emblem of Steadfast Valor",
@@ -3051,7 +3746,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Talk to two NPC kids in the Collective of Plenty village to start The Way Into the Mountain."
+            "notes": "For A Brief History of Rocks, talk to Mposo near the Teleport Waypoint at the Remnants of Tetenanco. For Investigator of Ancient Ruins, approach the hilichurls at the Tephjic Ruins. Either quest advances The Way Into the Mountain."
           },
           {
             "title": "Attack of the... Purple Tepetlisaurus?",
@@ -3059,7 +3754,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "The Attack of the... Purple Tepetlisaurus? is another quest that's technically a Footsteps quest not marked as such. It's on the path towards A Brief History of Rocks, ahead of it. These are both quests that give Reputation for the area. Remember to head over to Capitano's chair to unlock the Pyro Traveller's Constella"
+            "notes": "Find this quest on the path toward A Brief History of Rocks. It counts toward In the Footsteps of the Chosen of Dragons even though the quest log doesn't group it there."
           },
           {
             "title": "Sing, Ho, For the Greatness of Fat!",
@@ -3067,7 +3762,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "The Attack of the... Purple Tepetlisaurus? is another quest that's technically a Footsteps quest not marked as such. It's on the path towards A Brief History of Rocks, ahead of it. These are both quests that give Reputation for the area. Remember to head over to Capitano's chair to unlock the Pyro Traveller's Constella"
+            "notes": "Head to the east side of the mountain, farther along the path from A Brief History of Rocks, and speak to the NPC there. An in-game step requires a real-world wait."
           },
           {
             "title": "Is \"Intensity\" Really the Key?",
@@ -3075,7 +3770,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "The Attack of the... Purple Tepetlisaurus? is another quest that's technically a Footsteps quest not marked as such. It's on the path towards A Brief History of Rocks, ahead of it. These are both quests that give Reputation for the area. Remember to head over to Capitano's chair to unlock the Pyro Traveller's Constella"
+            "notes": "Start south of Investigator of Ancient Ruins, on the west side of the mountain. This quest is part of In the Footsteps of the Chosen of Dragons."
           },
           {
             "title": "Path to the Flaming Peaks",
@@ -3091,7 +3786,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "core",
-            "notes": "This is the finale of the little saurian's questline. Enjoy. Take screenshots. Read the readables. No further tips to this quest are needed, just go with the flow."
+            "notes": "Continue the little saurian's story. Read any notes you find along the way."
           },
           {
             "title": "A Finale Emberforged",
@@ -3099,7 +3794,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "core",
-            "notes": "This is the finale of the little saurian's questline. Enjoy. Take screenshots. Read the readables. No further tips to this quest are needed, just go with the flow."
+            "notes": "This is the finale of the little saurian's story."
           },
           {
             "title": "Someday, We All Must Walk Alone",
@@ -3107,7 +3802,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "important",
-            "notes": "The finale of In the Footsteps of the Chosen of Dragons. It requires completing all Footsteps quests (including the \"technically\" ones), as well as certain other objectives mentioned in this guide as required. In a way, this quest is also the finale to Natlan (though there's some more content related to it for later)."
+            "notes": "This is the finale of In the Footsteps of the Chosen of Dragons. Complete the earlier quests in the chain first, including the ones the quest log doesn't group under that name, and finish the required exploration objectives."
           },
           {
             "title": "Shuyu's Baffling Beetle Battle Bowl",
@@ -3144,6 +3839,14 @@
             "type": "world",
             "region": "mondstadt",
             "importance": "low"
+          },
+          {
+            "title": "Tumult Subduer",
+            "id": "liyue-event-tumult-subduer",
+            "type": "event",
+            "region": "liyue",
+            "importance": "important",
+            "notes": "This quest unlocks Stygian Onslaught. Play it after Perilous Trail if you are following the story order."
           }
         ]
       },
@@ -3173,7 +3876,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Start Encounters Always Happen on a Holiday by climbing up to the right half of the island and talk to the two characters there early on in the quest."
+            "notes": "Start Encounters Always Happen on a Holiday early by climbing to the far side of the island and talking to the two characters there."
           },
           {
             "title": "Traces of Chroma",
@@ -3181,7 +3884,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "low",
-            "notes": "Dreamy Paiti is on the 2nd island, talk to the NPC next to the Brewblossoms next to the northwest teleport. After the quest, you can dig up a new chest near the beach at the northern tip of Tete Island."
+            "notes": "Indwell an Asha at Easybreeze Market and paint the wall the nearby NPC is watching. This starts Traces of Chroma."
           },
           {
             "title": "Dreamy Paititi",
@@ -3189,7 +3892,7 @@
             "type": "world",
             "region": "natlan",
             "importance": "filler",
-            "notes": "Dreamy Paiti is on the 2nd island, talk to the NPC next to the Brewblossoms next to the northwest teleport. After the quest, you can dig up a new chest near the beach at the northern tip of Tete Island."
+            "notes": "Examine the Brewblossom beside the house near the northwest Teleport Waypoint on Tete Isle. After the quest, look for a buried chest along the island's northern shore."
           },
           {
             "title": "The Last Survivor of Tenochtzitoc",
@@ -3348,6 +4051,15 @@
             "region": "nod-krai",
             "importance": "filler",
             "notes": "Minor Nod-Krai World Quest."
+          },
+          {
+            "title": "Travelers' Tales: Destiny Drawn",
+            "id": "inazuma-world-travelers-tales-destiny-drawn",
+            "type": "world",
+            "region": "inazuma",
+            "importance": "low",
+            "notes": "Unlock Travel Accounts through The Many Matters Learned in One's Travels. If this quest starts while you are visiting Grand Narukami Shrine during Inazuma Act I, you can complete it then.",
+            "placementNote": "Introduced in 6.0 / Luna I. It can appear much earlier in a new playthrough."
           }
         ]
       },
@@ -3952,7 +4664,7 @@
             "type": "world",
             "region": "nod-krai",
             "importance": "very-important",
-            "notes": "Main World Quest unlocking Dunanna Pit."
+            "notes": "Follow the kuuhenki near the Statue of the Seven in Dunanna Pit to start this quest. It unlocks the Frost Moon area."
           },
           {
             "title": "Sunny Summer Fontinalia",
